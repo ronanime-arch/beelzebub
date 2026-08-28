@@ -1,8 +1,8 @@
 # beelzebub
 
-Twenty-two command-line tools for a Canadian job search aimed at permanent residence. No LLM calls, no API keys, no accounts — every one of them answers its question from a page fetch or from data already on disk.
+Twenty-two command-line tools for working with Canadian job postings: NOC and TEER classification, Express Entry eligibility, wage bands, ATS extraction, queue triage. No LLM calls, no API keys, no accounts — every one of them answers its question from a page fetch or from data already on disk.
 
-They were written for one real search, over months, and each exists because something went wrong without it. The comments say which mistake, and on what date. That is the useful part: a filter that looks reasonable and quietly drops the postings you were looking for is worth more as a documented failure than as clean code.
+They were written against live postings over several months, and each exists because something went wrong without it. The comments say which mistake, and on what date. That is the useful part: a filter that looks reasonable and quietly drops the postings you were looking for is worth more as a documented failure than as clean code.
 
 ## The organising constraint
 

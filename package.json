@@ -1,7 +1,7 @@
 {
   "name": "beelzebub",
   "version": "0.1.0",
-  "description": "CLI tools for a Canadian job search aimed at permanent residence: NOC/TEER prescreen, posting liveness, wage-band check, relocation cost, EI rule reference, queue triage, ATS form prep",
+  "description": "CLI tools for Canadian job postings: NOC/TEER classification, Express Entry eligibility, wage bands, posting liveness, ATS extraction, queue triage",
   "type": "module",
   "license": "MIT",
   "engines": {
