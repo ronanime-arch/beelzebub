@@ -10,6 +10,20 @@ Express Entry counts only NOC **TEER 0–3** work. A posting outside that band i
 
 Job Bank publishes the NOC as a discrete field, which makes the TEER — the second digit — readable for free. At national search volume most results fall outside the band, and every one of them would otherwise be read in full to reach the same conclusion.
 
+## Why these are scripts and not prompts
+
+These are built to run **beside** an AI agent, not inside one. Every tool here does work an agent would otherwise do by reading, and reading is the expensive part. Three distinct savings, each measured on real runs rather than assumed:
+
+**1. Decide before the model reads anything.** Of the first five Job Bank postings put through a model worker, three were rejected on facts the page already states in plain HTML — a sub-floor wage, a `Languages: Bilingual` line, a years-of-experience bar. Each of those cost roughly 68k tokens to rediscover. `jobbank-prescreen` reads them for free, and `jobbank-validthrough` answers "is this still open" the same way. On a national sweep most results fall outside the target TEER band, so this is where the bulk of the budget goes if nothing catches it first.
+
+**2. Stop paying twice for text you already have.** A model has no "refer to what I read" operation — everything that lands in a file is generated again, character by character. So a quote from a job posting is billed on the way in *and* on the way out, and output tokens are the expensive side. Two evaluation reports measured 22 and 23 KB, and much of that was not judgment: the left column of a requirements table is verbatim from the posting, the right is verbatim from the CV, and half the summary fields already exist in prescreen output. `report-scaffold` assembles that mechanical half from disk; the model then writes only the parts that are actually judgment. `tracker-row` does the same for a tracker line.
+
+**3. Never search for a fact that fits in a file.** `wage-check` answers a wage-band question from a local snapshot rather than a web search plus a model call. `ei-check` quotes legislation verbatim instead of recalling it — the case where a plausible paraphrase is worse than no answer at all. `relocation-cost` computes from a table.
+
+There is a fourth saving that is not about tokens: **an agent's attention.** A queue with 589 unscreened rows cannot be read by anyone, human or model. `queue-screen`, `queue-geo` and `queue-brief` reduce it to a working list, so what reaches the model is the part that needs a decision.
+
+None of this replaces the model's actual job — judging fit, weighing trade-offs, writing to a person. It removes the part that was never judgment in the first place.
+
 ## Installing
 
 Most of these read the files a [career-ops](https://github.com/santifer/career-ops) install keeps — the pending queue, the tracker, the profile. Clone into that checkout so the paths line up:
