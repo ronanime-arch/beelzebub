@@ -1,0 +1,108 @@
+# beelzebub
+
+Twenty-two command-line tools for a Canadian job search aimed at permanent residence. No LLM calls, no API keys, no accounts — every one of them answers its question from a page fetch or from data already on disk.
+
+They were written for one real search, over months, and each exists because something went wrong without it. The comments say which mistake, and on what date. That is the useful part: a filter that looks reasonable and quietly drops the postings you were looking for is worth more as a documented failure than as clean code.
+
+## The organising constraint
+
+Express Entry counts only NOC **TEER 0–3** work. A posting outside that band is not a weaker option — it does not count at all. Several tools exist purely to establish that fact before any time is spent reading the posting.
+
+Job Bank publishes the NOC as a discrete field, which makes the TEER — the second digit — readable for free. At national search volume most results fall outside the band, and every one of them would otherwise be read in full to reach the same conclusion.
+
+## Installing
+
+Most of these read the files a [career-ops](https://github.com/santifer/career-ops) install keeps — the pending queue, the tracker, the profile. Clone into that checkout so the paths line up:
+
+```
+cd career-ops
+git clone https://github.com/ronanime-arch/beelzebub tmp && \
+  cp -r tmp/scripts tmp/lib tmp/templates . && rm -rf tmp
+```
+
+Node 22+. Two npm packages, both already present in a career-ops install: `js-yaml` and `playwright`.
+
+Five tools need nothing but Node and work in any directory: `wage-check`, `relocation-cost`, `ei-check`, `jobbank-prescreen` (with `--url`), `jobbank-validthrough` (with `--url`).
+
+## Job Bank
+
+**`jobbank-prescreen.mjs`** — reads a posting and reports what the page already states in plain HTML: NOC and TEER, wage, languages, education, years of experience. Handles both page shapes — native postings with a structured Overview block, and aggregated ones (Talent.com, CareerBeacon, Indeed) carrying only free text.
+
+It is a **report, never a gate**. `verdict: fail` means a stated requirement contradicts your profile; you decide what that is worth. Anything unreadable is `unknown`, never a silent rejection. Exit code is always 0.
+
+**`jobbank-validthrough.mjs`** — reads the `validThrough` date out of the page's structured data. Generic liveness checkers get Job Bank wrong specifically because the page keeps its apply control after the posting expires, so "looks alive" and "is alive" diverge exactly where it matters.
+
+**`jobbank-local.mjs`** — radius search from a postal code, deduplicated against what you have already seen and grouped by NOC/TEER.
+
+**`jobbank-gates.mjs`** — deterministic check of hard gates from your profile against Job Bank's structured fields.
+
+**`parsers/jobbank-search.mjs`** — search-results parser, usable as a scan target.
+
+## The queue
+
+**`queue-geo.mjs`** — geographic slice. Cities match on whole word boundaries and the province is verified separately, because a plain grep for `Maple` pulls in `Maple Ridge, BC` from the other end of the country. Rows reading `2 Locations` are expanded from the JD cache — otherwise the nearby jobs are exactly the ones lost. A location field saying `Ontario` does not prove the country: `Ontario, California` exists.
+
+**`queue-brief.mjs`** — slice by TEER and archetype, so a report groups by what decides the outcome rather than by wording.
+
+**`queue-screen.mjs`** — runs the whole pending queue through the filter that belongs to it and returns a working list instead of six hundred lines.
+
+**`queue-order.mjs`** — orders a prescreen result: distance, then expiry, then rate.
+
+**`pipeline-audit.mjs`** — finds queue rows that should have been closed long ago: application already sent or report already written, row still open.
+
+## ATS
+
+**`fetch-ats-jds.mjs`** — downloads full JD text for every non-Job-Bank pending URL. Provider-aware, no browser.
+
+**`fetch-icims-jds.mjs`** — second pass for iCIMS, which answers a plain GET with HTTP 405 on every tenant and hides the JD body in an iframe, so a generic extractor recovers only the title.
+
+**`scan-ats-screened.mjs`** — ATS sweep with the agreed filter applied *before* the queue, not after.
+
+**`soft-requirements.mjs`** — text-only pass over downloaded JDs. Carve-out phrases are cut before matching, otherwise "no experience required" rejects the very postings the run exists to find.
+
+## Money and rules
+
+**`wage-check.mjs`** — checks an advertised rate against the published band, offline:
+
+```
+$ node scripts/wage-check.mjs --noc 62010 --region toronto --rate 24.00
+✅ NOC 62010 · TEER 2 · Sales supervisor - retail
+   Band:       low $17.60 · median $23.00 · high $42.31   (Job Bank, as_of 2026-08-22)
+   Advertised: $24.00/h  →  1.04x median
+   Unit check: $24.00 x 40 h x 52 = $49,920/year
+   Verdict:    PLAUSIBLE — an ordinary market rate for this occupation and area.
+```
+
+The unit check earns its place: a rate quoted per hour, per week and per year are three different offers, and annualising makes a quietly bad one visible.
+
+**`relocation-cost.mjs`** — what moving for a job actually costs, which decides whether a higher rate in another province is a raise or a loss.
+
+**`ei-check.mjs`** — local reference for Employment Insurance rules, quoting the Act and Regulations **verbatim** with section numbers. It reports what the text says and refuses everything else: never calculates a benefit, never decides eligibility. Questions that do not follow from published rules at all (why a reporting cycle shifted, amounts from a ROE) are a separate category that returns "ask the line", not a guess. **Output is in Russian**; the quoted legislation is in English.
+
+## Applications and tracking
+
+**`workday-fields.mjs`** — turns a CV into what a Workday application needs. Output is plain ASCII: long dashes break form parsers.
+
+**`workday-autofill.mjs`** — browser-console snippet filling Workday's Work Experience fields.
+
+**`report-scaffold.mjs`** — builds an evaluation-report skeleton so verbatim posting text never has to pass through a model on the way out.
+
+**`tracker-row.mjs`** — assembles the tracker TSV row from a finished report.
+
+**`tidy-output.mjs`** — files generated output into folders. Imports only read, `mkdir` and `rename` from `node:fs` — it cannot delete anything, and a name collision skips rather than overwrites.
+
+**`session-rules.mjs`** — prints the house-rule sections of your `_custom.md` at session start, as a hook.
+
+## Data freshness
+
+`scripts/data/noc-wages.json` and `templates/relocation-costs.yml` are snapshots, each stamped `as_of`. Wage bands and moving costs both drift — check the date before trusting a number. `scripts/data/ei-rules.json` quotes legislation, which moves more slowly, but carries `as_of` too.
+
+## What this is not
+
+Not a job board, not a scraper farm, not an autosubmitter. Nothing here sends an application anywhere. Tools that could write only write where told, and the one that moves files cannot delete.
+
+`lib/is-main-module.mjs` and `lib/local-today.mjs` are taken from career-ops (MIT, © 2026 Santiago Fernández de Valderrama).
+
+## License
+
+MIT.

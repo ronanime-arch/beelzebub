@@ -1,0 +1,28 @@
+{
+  "name": "beelzebub",
+  "version": "0.1.0",
+  "description": "CLI tools for a Canadian job search aimed at permanent residence: NOC/TEER prescreen, posting liveness, wage-band check, relocation cost, EI rule reference, queue triage, ATS form prep",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ronanime-arch/beelzebub.git"
+  },
+  "keywords": [
+    "canada",
+    "job-search",
+    "noc",
+    "teer",
+    "express-entry",
+    "jobbank",
+    "cli"
+  ],
+  "private": false,
+  "dependencies": {
+    "js-yaml": "^5.3.0",
+    "playwright": "1.62.1"
+  }
+}

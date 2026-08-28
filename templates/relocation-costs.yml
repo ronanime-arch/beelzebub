@@ -1,0 +1,149 @@
+# relocation-costs.yml — parametric inputs for scripts/relocation-cost.mjs
+#
+# Scoped to THIS candidate's actual move: a backpack and one large suitcase,
+# travelling by train where the route allows. No household goods, no truck, no
+# movers. That makes the ticket a minor line and the first month of housing the
+# dominant cost, which is the opposite of a normal relocation estimate.
+#
+# This produces an ESTIMATE, never a quote. Rail and bus fares move with the
+# date, the class and how far ahead you book; the bands here come from published
+# route prices and are only good for ordering destinations against each other.
+#
+# CONTRIBUTION RULE: every number carries a source. A figure without one does
+# not go in — leave it null and let the script report it missing.
+# check-table-freshness.mjs reads `as_of` and flags this file after 12 months.
+
+as_of: 2026-08-13
+
+origin:
+  name: Mississauga
+  province: ON
+  lat: 43.5890
+  lon: -79.6441
+
+# Great-circle underestimates the real route: Canadian rail and road both dip
+# around the Great Lakes. 1.25 is the high end of the usual 1.2-1.3 factor.
+road_distance_factor: 1.25
+
+# Hard routing constraint, not a preference. The candidate holds no US visa and
+# his Canadian TRV has expired, so any itinerary that leaves Canadian territory
+# — even in transit — risks not being able to re-enter. Several Ontario-Prairie
+# road and coach routes are shorter through Michigan and Minnesota and must not
+# be quoted. VIA Rail's Canadian (Toronto-Winnipeg-Vancouver) stays north of the
+# border for its whole length and is unaffected; so are domestic flights.
+constraints:
+  no_us_transit: true
+  note: "Domestic routing only. Reject any coach or driving route via the US, however much shorter."
+
+travel:
+  # Derived from the one long-distance economy fare published as a range:
+  # Toronto-Vancouver, roughly 4,400 route km, CAD 350-650 one-way in Economy.
+  # That yields ~0.08-0.15 CAD/km. Thin — it is one route — so treat the output
+  # as an order of magnitude and price the actual date on viarail.ca.
+  rail:
+    per_km_low: 0.08
+    per_km_high: 0.15
+    minimum_low: 90
+    minimum_high: 180
+    source: "VIA Rail Economy, Toronto-Vancouver CAD 350-650 one-way (2026 route guides)"
+  # Inside the GTA there is no intercity ticket. Low end is the GO Transit fare
+  # Mississauga-Union, high end a rideshare door to door; with one suitcase
+  # either works. Both are noise against a month's rent, but the row should
+  # carry a number rather than a blank.
+  local:
+    low: 10
+    high: 40
+    source: "GO Transit Erindale-Union ~CAD 10; rideshare Square One-Union ~CAD 35-38 (2026)"
+
+  baggage:
+    first_checked_bag: 0
+    second_checked_bag: 40
+    overweight_surcharge: 25
+    note: "Plus tax. Checked baggage runs on long-distance and regional routes only."
+    source: "VIA Rail baggage policy 2026"
+
+# Housing is the real cost. move_in = first month's rent + whatever the province
+# lets a landlord hold up front.
+housing:
+  deposit_rules:
+    - province: ON
+      months_up_front: 1.0
+      label: "last month's rent only; no security or damage deposit is lawful"
+      source: "Residential Tenancies Act; landlord must pay annual interest at the rent-increase guideline (2.1% for 2026)"
+    - province: MB
+      months_up_front: 0.5
+      label: "security deposit capped at half a month's rent"
+      source: "Manitoba Residential Tenancies; refundable within 14 days of tenancy end"
+    - province: AB
+      months_up_front: 1.0
+      label: "security deposit up to one month's rent"
+      source: "provincial deposit comparison, 2026; all deposits combined may not exceed one month"
+    - province: BC
+      months_up_front: 0.5
+      label: "security deposit up to half a month's rent"
+      source: "provincial deposit comparison, 2026; a pet damage deposit of another half month is separate"
+    - province: SK
+      months_up_front: 1.0
+      label: "security deposit up to one month's rent"
+      source: "provincial deposit comparison, 2026"
+    - province: NS
+      months_up_front: 0.5
+      label: "security deposit up to half a month's rent"
+      source: "provincial deposit comparison, 2026; held in trust, returned with interest within 10 days"
+    - province: NB
+      months_up_front: 1.0
+      label: "security deposit up to one month's rent on a standard lease"
+      source: "provincial deposit comparison, 2026; weekly and mobile-home leases differ"
+    - province: NL
+      months_up_front: 0.75
+      label: "security deposit up to three quarters of a month's rent"
+      source: "provincial deposit comparison, 2026"
+  # Any province absent from the list above is NOT researched. The script reports
+  # the first month alone rather than guessing a deposit rule.
+
+# rent_1br_median is the monthly asking rent for a one-bedroom. null means NOT
+# RESEARCHED — the script reports it as missing instead of inventing a number.
+# Coordinates are approximate city centres.
+cities:
+  - { name: Toronto,      province: ON, lat: 43.6532, lon: -79.3832, rent_1br_median: 2400,
+      rent_source: "rentals.ca/Zumper/PadMapper aggregate, early 2026" }
+  - { name: Brampton,     province: ON, lat: 43.7315, lon: -79.7624, rent_1br_median: 1800,
+      rent_source: "rentals.ca/Zumper/PadMapper aggregate, early 2026" }
+  - { name: Oakville,     province: ON, lat: 43.4675, lon: -79.6877, rent_1br_median: 2187,
+      rent_source: "Zumper rent research, July 2026 (apartments.com shows 1,964 for the same market)" }
+  - { name: Milton,       province: ON, lat: 43.5183, lon: -79.8774, rent_1br_median: 2014,
+      rent_source: "Milton market average, March 2026" }
+  - { name: Chatham,      province: ON, lat: 42.4048, lon: -82.1910, rent_1br_median: 1533,
+      rent_source: "Zumper, Chatham-Kent, March 2026; other listings sources put the same market at 1,521-1,588" }
+  - { name: Napanee,      province: ON, lat: 44.2501, lon: -76.9492, rent_1br_median: 2075,
+      rent_source: "ESTIMATE — listing range 1,950-2,200 for Greater Napanee, 6 Mar 2026; midpoint taken" }
+  - { name: Elginburg,    province: ON, lat: 44.3167, lon: -76.5500, rent_1br_median: 2030,
+      rent_source: "ESTIMATE — a hamlet with no published market; Kingston (15 km south) used as proxy" }
+  - { name: Kingston,     province: ON, lat: 44.2312, lon: -76.4860, rent_1br_median: 2030,
+      rent_source: "Zumper rent research, July 2026" }
+  - { name: Ottawa,       province: ON, lat: 45.4215, lon: -75.6972, rent_1br_median: 1850,
+      rent_source: "rentals.ca/Zumper/PadMapper aggregate, early 2026" }
+  - { name: Winnipeg,     province: MB, lat: 49.8951, lon: -97.1384, rent_1br_median: 1320,
+      rent_source: "CMHC / Statistics Canada based city ranking, mid-2026; a Winnipeg-specific median of 1,297 was researched 2026-08-12 for report #169" }
+  - { name: Brooks,       province: AB, lat: 50.5642, lon: -111.8989, rent_1br_median: 1050,
+      rent_source: "ESTIMATE — weakest figure here: Alberta regional dashboard gives 2-bedroom 1,053 for 2022; adjusted down for one bedroom and up for four years of growth" }
+  - { name: Calgary,      province: AB, lat: 51.0447, lon: -114.0719, rent_1br_median: 1640,
+      rent_source: "CMHC / Statistics Canada based city ranking, mid-2026" }
+  - { name: Edmonton,     province: AB, lat: 53.5461, lon: -113.4938, rent_1br_median: 1410,
+      rent_source: "CMHC / Statistics Canada based city ranking, mid-2026" }
+  - { name: Saskatoon,    province: SK, lat: 52.1332, lon: -106.6700, rent_1br_median: 1290,
+      rent_source: "CMHC / Statistics Canada based city ranking, mid-2026" }
+  - { name: Regina,       province: SK, lat: 50.4452, lon: -104.6189, rent_1br_median: 1240,
+      rent_source: "CMHC / Statistics Canada based city ranking, mid-2026" }
+  - { name: "Salmon Arm", province: BC, lat: 50.7001, lon: -119.2838, rent_1br_median: 1804,
+      rent_source: "ESTIMATE — all-unit average rental cost 1,804 (cost-of-living index); a one-bedroom sits below this, so read it as an upper bound" }
+  - { name: Vancouver,    province: BC, lat: 49.2827, lon: -123.1207, rent_1br_median: 2600,
+      rent_source: "rentals.ca/Zumper/PadMapper aggregate, early 2026" }
+  - { name: Halifax,      province: NS, lat: 44.6488, lon: -63.5752, rent_1br_median: 1700,
+      rent_source: "rentals.ca/Zumper/PadMapper aggregate, early 2026" }
+  - { name: Moncton,      province: NB, lat: 46.0878, lon: -64.7782, rent_1br_median: 1180,
+      rent_source: "CMHC / Statistics Canada based city ranking, mid-2026" }
+  - { name: "Saint John", province: NB, lat: 45.2733, lon: -66.0633, rent_1br_median: 1150,
+      rent_source: "Zumper rent research, August 2026" }
+  - { name: "St. John's", province: NL, lat: 47.5615, lon: -52.7126, rent_1br_median: 1050,
+      rent_source: "rentals.ca/Zumper/PadMapper aggregate, early 2026" }

@@ -1,0 +1,5102 @@
+{
+  "as_of": "2026-08-22",
+  "source": "jobbank.gc.ca /marketreport/wages-occupation",
+  "occupations": {
+    "12013": {
+      "id": "26151",
+      "title": "Supply chain supervisor",
+      "teer": 2,
+      "archetype": "Supply Chain Supervision (primary)",
+      "noc": "12013",
+      "regions": {
+        "alberta": {
+          "name": "Alberta",
+          "region": "Alberta",
+          "low": 19,
+          "median": 27.95,
+          "high": 48.08,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "british-columbia": {
+          "name": "British Columbia",
+          "region": "British Columbia",
+          "low": 22,
+          "median": 30.77,
+          "high": 43.53,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "manitoba": {
+          "name": "Manitoba",
+          "region": "Manitoba",
+          "low": 16.5,
+          "median": 27.47,
+          "high": 45.67,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "new-brunswick": {
+          "name": "New Brunswick",
+          "region": "New Brunswick",
+          "low": 17,
+          "median": 26.88,
+          "high": 40.87,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "newfoundland-and-labrador": {
+          "name": "Newfoundland and Labrador",
+          "region": "Newfoundland and Labrador",
+          "low": 17.5,
+          "median": 26.67,
+          "high": 53,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "northwest-territories": {
+          "name": "Northwest Territories",
+          "region": "Northwest Territories",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "nova-scotia": {
+          "name": "Nova Scotia",
+          "region": "Nova Scotia",
+          "low": 18,
+          "median": 28,
+          "high": 42.07,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "nunavut": {
+          "name": "Nunavut",
+          "region": "Nunavut",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "ontario": {
+          "name": "Ontario",
+          "region": "Ontario",
+          "low": 19.08,
+          "median": 27.88,
+          "high": 46.63,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "prince-edward-island": {
+          "name": "Prince Edward Island",
+          "region": "Prince Edward Island",
+          "low": 20,
+          "median": 27,
+          "high": 40.6,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "quebec": {
+          "name": "Quebec",
+          "region": "Quebec",
+          "low": 22,
+          "median": 29.32,
+          "high": 43.27,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "saskatchewan": {
+          "name": "Saskatchewan",
+          "region": "Saskatchewan",
+          "low": 19.96,
+          "median": 27.8,
+          "high": 45,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "yukon-territory": {
+          "name": "Yukon Territory",
+          "region": "Yukon Territory",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "athabasca-grande-prairie-peace-river-region": {
+          "name": "Athabasca–Grande Prairie–Peace River Region",
+          "region": "Athabasca–Grande Prairie–Peace River Region",
+          "low": 19,
+          "median": 27.95,
+          "high": 48.08,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "banff-jasper-rocky-mountain-house-region": {
+          "name": "Banff–Jasper–Rocky Mountain House Region",
+          "region": "Banff–Jasper–Rocky Mountain House Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "calgary-region": {
+          "name": "Calgary Region",
+          "region": "Calgary Region",
+          "low": 22.19,
+          "median": 30.86,
+          "high": 43.78,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "camrose-drumheller-region": {
+          "name": "Camrose–Drumheller Region",
+          "region": "Camrose–Drumheller Region",
+          "low": 19,
+          "median": 27.95,
+          "high": 48.08,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "edmonton-region": {
+          "name": "Edmonton Region",
+          "region": "Edmonton Region",
+          "low": 19.23,
+          "median": 28.85,
+          "high": 50.48,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "lethbridge-medicine-hat-region": {
+          "name": "Lethbridge–Medicine Hat Region",
+          "region": "Lethbridge–Medicine Hat Region",
+          "low": 19,
+          "median": 27.95,
+          "high": 48.08,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "red-deer-region": {
+          "name": "Red Deer Region",
+          "region": "Red Deer Region",
+          "low": 19,
+          "median": 27.95,
+          "high": 48.08,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "wood-buffalo-cold-lake-region": {
+          "name": "Wood Buffalo–Cold Lake Region",
+          "region": "Wood Buffalo–Cold Lake Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "canada": {
+          "name": "Canada",
+          "region": "Canada",
+          "low": 19.9,
+          "median": 28.85,
+          "high": 45,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "cariboo-region": {
+          "name": "Cariboo Region",
+          "region": "Cariboo Region",
+          "low": 24.65,
+          "median": 31.43,
+          "high": 46.42,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "kootenay-region": {
+          "name": "Kootenay Region",
+          "region": "Kootenay Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "lower-mainland-southwest-region": {
+          "name": "Lower Mainland–Southwest Region",
+          "region": "Lower Mainland–Southwest Region",
+          "low": 23,
+          "median": 31,
+          "high": 43.53,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "nechako-region": {
+          "name": "Nechako Region",
+          "region": "Nechako Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "north-coast-region": {
+          "name": "North Coast Region",
+          "region": "North Coast Region",
+          "low": 24.44,
+          "median": 34.12,
+          "high": 52.5,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "northeast-region": {
+          "name": "Northeast Region",
+          "region": "Northeast Region",
+          "low": 24.11,
+          "median": 30.88,
+          "high": 45.19,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "thompson-okanagan-region": {
+          "name": "Thompson–Okanagan Region",
+          "region": "Thompson–Okanagan Region",
+          "low": 24.31,
+          "median": 32.64,
+          "high": 47.18,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "vancouver-island-and-coast-region": {
+          "name": "Vancouver Island and Coast Region",
+          "region": "Vancouver Island and Coast Region",
+          "low": 19.3,
+          "median": 31,
+          "high": 38.46,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "interlake-region": {
+          "name": "Interlake Region",
+          "region": "Interlake Region",
+          "low": 22.35,
+          "median": 29.57,
+          "high": 45.84,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "north-central-region": {
+          "name": "North Central Region",
+          "region": "North Central Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "north-region": {
+          "name": "North Region",
+          "region": "North Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "parklands-region": {
+          "name": "Parklands Region",
+          "region": "Parklands Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "south-central-region": {
+          "name": "South Central Region",
+          "region": "South Central Region",
+          "low": 22.72,
+          "median": 30.67,
+          "high": 44.63,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southeast-region": {
+          "name": "Southeast Region",
+          "region": "Southeast Region",
+          "low": 19.35,
+          "median": 28.13,
+          "high": 37.72,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southwest-region": {
+          "name": "Southwest Region",
+          "region": "Southwest Region",
+          "low": 20,
+          "median": 28.09,
+          "high": 58.17,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "winnipeg-region": {
+          "name": "Winnipeg Region",
+          "region": "Winnipeg Region",
+          "low": 16,
+          "median": 26,
+          "high": 43.27,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "campbellton-miramichi-region": {
+          "name": "Campbellton–Miramichi Region",
+          "region": "Campbellton–Miramichi Region",
+          "low": 21.69,
+          "median": 28.49,
+          "high": 39.81,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "edmundston-woodstock-region": {
+          "name": "Edmundston–Woodstock Region",
+          "region": "Edmundston–Woodstock Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NB"
+        },
+        "fredericton-oromocto": {
+          "name": "Fredericton–Oromocto",
+          "region": "Fredericton–Oromocto",
+          "low": 21.1,
+          "median": 27.75,
+          "high": 39.01,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "moncton-richibucto-region": {
+          "name": "Moncton–Richibucto Region",
+          "region": "Moncton–Richibucto Region",
+          "low": 18,
+          "median": 28.85,
+          "high": 40.87,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "saint-john-st-stephen-region": {
+          "name": "Saint John–St. Stephen Region",
+          "region": "Saint John–St. Stephen Region",
+          "low": 18,
+          "median": 26.88,
+          "high": 34.62,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "avalon-peninsula-region": {
+          "name": "Avalon Peninsula Region",
+          "region": "Avalon Peninsula Region",
+          "low": 19.05,
+          "median": 26,
+          "high": 39.74,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "notre-dame-central-bonavista-bay-region": {
+          "name": "Notre Dame-Central-Bonavista Bay Region",
+          "region": "Notre Dame-Central-Bonavista Bay Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NL"
+        },
+        "south-coast-burin-peninsula-region": {
+          "name": "South Coast–Burin Peninsula Region",
+          "region": "South Coast–Burin Peninsula Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NL"
+        },
+        "west-coast-northern-peninsula-labrador-region": {
+          "name": "West Coast–Northern Peninsula–Labrador Region",
+          "region": "West Coast–Northern Peninsula–Labrador Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NL"
+        },
+        "annapolis-valley-region": {
+          "name": "Annapolis Valley Region",
+          "region": "Annapolis Valley Region",
+          "low": 16.75,
+          "median": 27.85,
+          "high": 31.88,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "cape-breton-region": {
+          "name": "Cape Breton Region",
+          "region": "Cape Breton Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NS"
+        },
+        "halifax-region": {
+          "name": "Halifax Region",
+          "region": "Halifax Region",
+          "low": 21.44,
+          "median": 29.62,
+          "high": 43.39,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "north-shore-region": {
+          "name": "North Shore Region",
+          "region": "North Shore Region",
+          "low": 21.69,
+          "median": 28.07,
+          "high": 42.11,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "southern-region": {
+          "name": "Southern Region",
+          "region": "Southern Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NS"
+        },
+        "hamilton-niagara-peninsula-region": {
+          "name": "Hamilton–Niagara Peninsula Region",
+          "region": "Hamilton–Niagara Peninsula Region",
+          "low": 19,
+          "median": 28.21,
+          "high": 42,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kingston-pembroke-region": {
+          "name": "Kingston–Pembroke Region",
+          "region": "Kingston–Pembroke Region",
+          "low": 19.08,
+          "median": 27.88,
+          "high": 46.63,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kitchener-waterloo-barrie-region": {
+          "name": "Kitchener–Waterloo–Barrie Region",
+          "region": "Kitchener–Waterloo–Barrie Region",
+          "low": 18,
+          "median": 26.82,
+          "high": 38.46,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "london-region": {
+          "name": "London Region",
+          "region": "London Region",
+          "low": 19.07,
+          "median": 25,
+          "high": 40,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "muskoka-kawarthas-region": {
+          "name": "Muskoka–Kawarthas Region",
+          "region": "Muskoka–Kawarthas Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ON"
+        },
+        "northwest-region": {
+          "name": "Northwest Region",
+          "region": "Northwest Region",
+          "low": 25.5,
+          "median": 30,
+          "high": 57.14,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "ottawa-region": {
+          "name": "Ottawa Region",
+          "region": "Ottawa Region",
+          "low": 19.08,
+          "median": 27.88,
+          "high": 46.63,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "stratford-bruce-peninsula-region": {
+          "name": "Stratford–Bruce Peninsula Region",
+          "region": "Stratford–Bruce Peninsula Region",
+          "low": 19.08,
+          "median": 27.88,
+          "high": 46.63,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "toronto-region": {
+          "name": "Toronto Region",
+          "region": "Toronto Region",
+          "low": 20.14,
+          "median": 27.86,
+          "high": 40.58,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "windsor-sarnia-region": {
+          "name": "Windsor-Sarnia Region",
+          "region": "Windsor-Sarnia Region",
+          "low": 20,
+          "median": 26.92,
+          "high": 52.4,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northern-region": {
+          "name": "Northern Region",
+          "region": "Northern Region",
+          "low": 21,
+          "median": 27.8,
+          "high": 50.96,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "prince-albert-region": {
+          "name": "Prince Albert Region",
+          "region": "Prince Albert Region",
+          "low": 21,
+          "median": 27.8,
+          "high": 50.96,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "regina-moose-mountain-region": {
+          "name": "Regina–Moose Mountain Region",
+          "region": "Regina–Moose Mountain Region",
+          "low": 21.91,
+          "median": 29.42,
+          "high": 39.28,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "saskatoon-biggar-region": {
+          "name": "Saskatoon–Biggar Region",
+          "region": "Saskatoon–Biggar Region",
+          "low": 21.21,
+          "median": 31.25,
+          "high": 47.69,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "swift-current-moose-jaw-region": {
+          "name": "Swift Current–Moose Jaw Region",
+          "region": "Swift Current–Moose Jaw Region",
+          "low": 23.9,
+          "median": 31.72,
+          "high": 48.36,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "yorkton-melville-region": {
+          "name": "Yorkton–Melville Region",
+          "region": "Yorkton–Melville Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        }
+      },
+      "jobbank_updated": "November 19, 2025",
+      "sources": [
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/ca",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/AB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/BC",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/MB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/NB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/NL",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/NS",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/ON",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/PE",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/SK",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/NT",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/NU",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26151/YT"
+      ]
+    },
+    "13110": {
+      "id": "24789",
+      "title": "Administrative assistant",
+      "teer": 3,
+      "archetype": "Office Administration (secondary)",
+      "noc": "13110",
+      "regions": {
+        "alberta": {
+          "name": "Alberta",
+          "region": "Alberta",
+          "low": 19.78,
+          "median": 26.43,
+          "high": 37,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "british-columbia": {
+          "name": "British Columbia",
+          "region": "British Columbia",
+          "low": 20,
+          "median": 28.5,
+          "high": 36.54,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "manitoba": {
+          "name": "Manitoba",
+          "region": "Manitoba",
+          "low": 17,
+          "median": 24.32,
+          "high": 34.66,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "new-brunswick": {
+          "name": "New Brunswick",
+          "region": "New Brunswick",
+          "low": 17.79,
+          "median": 25,
+          "high": 35.44,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "newfoundland-and-labrador": {
+          "name": "Newfoundland and Labrador",
+          "region": "Newfoundland and Labrador",
+          "low": 19.57,
+          "median": 26.37,
+          "high": 34.66,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "northwest-territories": {
+          "name": "Northwest Territories",
+          "region": "Northwest Territories",
+          "low": 25,
+          "median": 36,
+          "high": 42,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "nova-scotia": {
+          "name": "Nova Scotia",
+          "region": "Nova Scotia",
+          "low": 18.3,
+          "median": 25,
+          "high": 35.58,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "nunavut": {
+          "name": "Nunavut",
+          "region": "Nunavut",
+          "low": 24.62,
+          "median": 32.4,
+          "high": 48.72,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "ontario": {
+          "name": "Ontario",
+          "region": "Ontario",
+          "low": 19,
+          "median": 26.67,
+          "high": 37.95,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "prince-edward-island": {
+          "name": "Prince Edward Island",
+          "region": "Prince Edward Island",
+          "low": 17,
+          "median": 26.67,
+          "high": 34.46,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "quebec": {
+          "name": "Quebec",
+          "region": "Quebec",
+          "low": 20,
+          "median": 26,
+          "high": 36.06,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "saskatchewan": {
+          "name": "Saskatchewan",
+          "region": "Saskatchewan",
+          "low": 18.2,
+          "median": 25,
+          "high": 34.8,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "yukon-territory": {
+          "name": "Yukon Territory",
+          "region": "Yukon Territory",
+          "low": 23.08,
+          "median": 33.5,
+          "high": 39.49,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "athabasca-grande-prairie-peace-river-region": {
+          "name": "Athabasca–Grande Prairie–Peace River Region",
+          "region": "Athabasca–Grande Prairie–Peace River Region",
+          "low": 20,
+          "median": 25.27,
+          "high": 34,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "banff-jasper-rocky-mountain-house-region": {
+          "name": "Banff–Jasper–Rocky Mountain House Region",
+          "region": "Banff–Jasper–Rocky Mountain House Region",
+          "low": 20,
+          "median": 25.27,
+          "high": 34,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "calgary-region": {
+          "name": "Calgary Region",
+          "region": "Calgary Region",
+          "low": 19.78,
+          "median": 26.43,
+          "high": 37,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "camrose-drumheller-region": {
+          "name": "Camrose–Drumheller Region",
+          "region": "Camrose–Drumheller Region",
+          "low": 19.78,
+          "median": 26.43,
+          "high": 37,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "edmonton-region": {
+          "name": "Edmonton Region",
+          "region": "Edmonton Region",
+          "low": 19.23,
+          "median": 26.74,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "lethbridge-medicine-hat-region": {
+          "name": "Lethbridge–Medicine Hat Region",
+          "region": "Lethbridge–Medicine Hat Region",
+          "low": 20,
+          "median": 26.43,
+          "high": 40.38,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "red-deer-region": {
+          "name": "Red Deer Region",
+          "region": "Red Deer Region",
+          "low": 19.78,
+          "median": 26.43,
+          "high": 37,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "wood-buffalo-cold-lake-region": {
+          "name": "Wood Buffalo–Cold Lake Region",
+          "region": "Wood Buffalo–Cold Lake Region",
+          "low": 21,
+          "median": 30.77,
+          "high": 45.05,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "canada": {
+          "name": "Canada",
+          "region": "Canada",
+          "low": 19.23,
+          "median": 26.44,
+          "high": 36.88,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "cariboo-region": {
+          "name": "Cariboo Region",
+          "region": "Cariboo Region",
+          "low": 20,
+          "median": 28.5,
+          "high": 36.54,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "kootenay-region": {
+          "name": "Kootenay Region",
+          "region": "Kootenay Region",
+          "low": 20,
+          "median": 28.5,
+          "high": 36.54,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "lower-mainland-southwest-region": {
+          "name": "Lower Mainland–Southwest Region",
+          "region": "Lower Mainland–Southwest Region",
+          "low": 20,
+          "median": 28.85,
+          "high": 36.06,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "nechako-region": {
+          "name": "Nechako Region",
+          "region": "Nechako Region",
+          "low": 24.04,
+          "median": 29.14,
+          "high": 45,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "north-coast-region": {
+          "name": "North Coast Region",
+          "region": "North Coast Region",
+          "low": 24.04,
+          "median": 29.14,
+          "high": 45,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "northeast-region": {
+          "name": "Northeast Region",
+          "region": "Northeast Region",
+          "low": 24,
+          "median": 29,
+          "high": 40.66,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "thompson-okanagan-region": {
+          "name": "Thompson–Okanagan Region",
+          "region": "Thompson–Okanagan Region",
+          "low": 19,
+          "median": 27,
+          "high": 31.82,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "vancouver-island-and-coast-region": {
+          "name": "Vancouver Island and Coast Region",
+          "region": "Vancouver Island and Coast Region",
+          "low": 20,
+          "median": 28,
+          "high": 36.69,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "interlake-region": {
+          "name": "Interlake Region",
+          "region": "Interlake Region",
+          "low": 19.73,
+          "median": 26.33,
+          "high": 34.81,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "north-central-region": {
+          "name": "North Central Region",
+          "region": "North Central Region",
+          "low": 16.5,
+          "median": 21.52,
+          "high": 29,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "north-region": {
+          "name": "North Region",
+          "region": "North Region",
+          "low": 19,
+          "median": 23.08,
+          "high": 27.47,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "parklands-region": {
+          "name": "Parklands Region",
+          "region": "Parklands Region",
+          "low": 19,
+          "median": 23.08,
+          "high": 27.47,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "south-central-region": {
+          "name": "South Central Region",
+          "region": "South Central Region",
+          "low": 16.5,
+          "median": 21.52,
+          "high": 29,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southeast-region": {
+          "name": "Southeast Region",
+          "region": "Southeast Region",
+          "low": 16.73,
+          "median": 23.59,
+          "high": 30.22,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southwest-region": {
+          "name": "Southwest Region",
+          "region": "Southwest Region",
+          "low": 18,
+          "median": 23,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "winnipeg-region": {
+          "name": "Winnipeg Region",
+          "region": "Winnipeg Region",
+          "low": 18,
+          "median": 25,
+          "high": 36.92,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "campbellton-miramichi-region": {
+          "name": "Campbellton–Miramichi Region",
+          "region": "Campbellton–Miramichi Region",
+          "low": 17,
+          "median": 25,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "edmundston-woodstock-region": {
+          "name": "Edmundston–Woodstock Region",
+          "region": "Edmundston–Woodstock Region",
+          "low": 18,
+          "median": 23.71,
+          "high": 36.25,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "fredericton-oromocto": {
+          "name": "Fredericton–Oromocto",
+          "region": "Fredericton–Oromocto",
+          "low": 18,
+          "median": 25.64,
+          "high": 33.85,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "moncton-richibucto-region": {
+          "name": "Moncton–Richibucto Region",
+          "region": "Moncton–Richibucto Region",
+          "low": 17.5,
+          "median": 25.64,
+          "high": 34.66,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "saint-john-st-stephen-region": {
+          "name": "Saint John–St. Stephen Region",
+          "region": "Saint John–St. Stephen Region",
+          "low": 18.97,
+          "median": 25,
+          "high": 37.62,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "avalon-peninsula-region": {
+          "name": "Avalon Peninsula Region",
+          "region": "Avalon Peninsula Region",
+          "low": 19.96,
+          "median": 27,
+          "high": 36.1,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "notre-dame-central-bonavista-bay-region": {
+          "name": "Notre Dame-Central-Bonavista Bay Region",
+          "region": "Notre Dame-Central-Bonavista Bay Region",
+          "low": 17,
+          "median": 26,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "south-coast-burin-peninsula-region": {
+          "name": "South Coast–Burin Peninsula Region",
+          "region": "South Coast–Burin Peninsula Region",
+          "low": 17,
+          "median": 26,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "west-coast-northern-peninsula-labrador-region": {
+          "name": "West Coast–Northern Peninsula–Labrador Region",
+          "region": "West Coast–Northern Peninsula–Labrador Region",
+          "low": 20,
+          "median": 26.37,
+          "high": 34.6,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "annapolis-valley-region": {
+          "name": "Annapolis Valley Region",
+          "region": "Annapolis Valley Region",
+          "low": 17.78,
+          "median": 23,
+          "high": 32.17,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "cape-breton-region": {
+          "name": "Cape Breton Region",
+          "region": "Cape Breton Region",
+          "low": 18,
+          "median": 26.78,
+          "high": 32.97,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "halifax-region": {
+          "name": "Halifax Region",
+          "region": "Halifax Region",
+          "low": 18.25,
+          "median": 25.33,
+          "high": 35.58,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "north-shore-region": {
+          "name": "North Shore Region",
+          "region": "North Shore Region",
+          "low": 17.86,
+          "median": 23.76,
+          "high": 42.05,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "southern-region": {
+          "name": "Southern Region",
+          "region": "Southern Region",
+          "low": 18.3,
+          "median": 25,
+          "high": 35.58,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "hamilton-niagara-peninsula-region": {
+          "name": "Hamilton–Niagara Peninsula Region",
+          "region": "Hamilton–Niagara Peninsula Region",
+          "low": 20,
+          "median": 25.83,
+          "high": 35.74,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kingston-pembroke-region": {
+          "name": "Kingston–Pembroke Region",
+          "region": "Kingston–Pembroke Region",
+          "low": 19,
+          "median": 26.67,
+          "high": 37.95,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kitchener-waterloo-barrie-region": {
+          "name": "Kitchener–Waterloo–Barrie Region",
+          "region": "Kitchener–Waterloo–Barrie Region",
+          "low": 19.23,
+          "median": 25.71,
+          "high": 34.62,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "london-region": {
+          "name": "London Region",
+          "region": "London Region",
+          "low": 18,
+          "median": 25.95,
+          "high": 34.62,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "muskoka-kawarthas-region": {
+          "name": "Muskoka–Kawarthas Region",
+          "region": "Muskoka–Kawarthas Region",
+          "low": 19.37,
+          "median": 26.81,
+          "high": 33.67,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northwest-region": {
+          "name": "Northwest Region",
+          "region": "Northwest Region",
+          "low": 20,
+          "median": 27.86,
+          "high": 37.36,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "ottawa-region": {
+          "name": "Ottawa Region",
+          "region": "Ottawa Region",
+          "low": 20,
+          "median": 28.85,
+          "high": 41.03,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "stratford-bruce-peninsula-region": {
+          "name": "Stratford–Bruce Peninsula Region",
+          "region": "Stratford–Bruce Peninsula Region",
+          "low": 19,
+          "median": 26.67,
+          "high": 37.95,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "toronto-region": {
+          "name": "Toronto Region",
+          "region": "Toronto Region",
+          "low": 19,
+          "median": 26.5,
+          "high": 38.46,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "windsor-sarnia-region": {
+          "name": "Windsor-Sarnia Region",
+          "region": "Windsor-Sarnia Region",
+          "low": 18,
+          "median": 27,
+          "high": 35.71,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northern-region": {
+          "name": "Northern Region",
+          "region": "Northern Region",
+          "low": 20,
+          "median": 25,
+          "high": 38.46,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "prince-albert-region": {
+          "name": "Prince Albert Region",
+          "region": "Prince Albert Region",
+          "low": 20,
+          "median": 25,
+          "high": 38.46,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "regina-moose-mountain-region": {
+          "name": "Regina–Moose Mountain Region",
+          "region": "Regina–Moose Mountain Region",
+          "low": 18.2,
+          "median": 25,
+          "high": 35.79,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "saskatoon-biggar-region": {
+          "name": "Saskatoon–Biggar Region",
+          "region": "Saskatoon–Biggar Region",
+          "low": 18.5,
+          "median": 25.77,
+          "high": 33.92,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "swift-current-moose-jaw-region": {
+          "name": "Swift Current–Moose Jaw Region",
+          "region": "Swift Current–Moose Jaw Region",
+          "low": 15.35,
+          "median": 22.24,
+          "high": 31,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "yorkton-melville-region": {
+          "name": "Yorkton–Melville Region",
+          "region": "Yorkton–Melville Region",
+          "low": 19.91,
+          "median": 22.65,
+          "high": 30.67,
+          "published": true,
+          "jurisdiction": "SK"
+        }
+      },
+      "jobbank_updated": "November 19, 2025",
+      "sources": [
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/ca",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/AB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/BC",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/MB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/NB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/NL",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/NS",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/ON",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/PE",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/SK",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/NT",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/NU",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/24789/YT"
+      ]
+    },
+    "13112": {
+      "id": "25791",
+      "title": "Medical administrative assistant",
+      "teer": 3,
+      "archetype": "adjacent to 13110 — usually wants a medical-secretary program",
+      "noc": "13112",
+      "regions": {
+        "alberta": {
+          "name": "Alberta",
+          "region": "Alberta",
+          "low": 20,
+          "median": 29,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "british-columbia": {
+          "name": "British Columbia",
+          "region": "British Columbia",
+          "low": 21.54,
+          "median": 26.5,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "manitoba": {
+          "name": "Manitoba",
+          "region": "Manitoba",
+          "low": 18,
+          "median": 24,
+          "high": 34.62,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "new-brunswick": {
+          "name": "New Brunswick",
+          "region": "New Brunswick",
+          "low": 20,
+          "median": 25,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "newfoundland-and-labrador": {
+          "name": "Newfoundland and Labrador",
+          "region": "Newfoundland and Labrador",
+          "low": 17.65,
+          "median": 24.5,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "northwest-territories": {
+          "name": "Northwest Territories",
+          "region": "Northwest Territories",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "nova-scotia": {
+          "name": "Nova Scotia",
+          "region": "Nova Scotia",
+          "low": 18,
+          "median": 23.5,
+          "high": 29.8,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "nunavut": {
+          "name": "Nunavut",
+          "region": "Nunavut",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "ontario": {
+          "name": "Ontario",
+          "region": "Ontario",
+          "low": 17.6,
+          "median": 25,
+          "high": 32.7,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "prince-edward-island": {
+          "name": "Prince Edward Island",
+          "region": "Prince Edward Island",
+          "low": 18.34,
+          "median": 25,
+          "high": 30.3,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "quebec": {
+          "name": "Quebec",
+          "region": "Quebec",
+          "low": 19.23,
+          "median": 24,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "saskatchewan": {
+          "name": "Saskatchewan",
+          "region": "Saskatchewan",
+          "low": 18.46,
+          "median": 24.75,
+          "high": 31,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "yukon-territory": {
+          "name": "Yukon Territory",
+          "region": "Yukon Territory",
+          "low": 21.12,
+          "median": 27.54,
+          "high": 36.96,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "athabasca-grande-prairie-peace-river-region": {
+          "name": "Athabasca–Grande Prairie–Peace River Region",
+          "region": "Athabasca–Grande Prairie–Peace River Region",
+          "low": 20,
+          "median": 29,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "banff-jasper-rocky-mountain-house-region": {
+          "name": "Banff–Jasper–Rocky Mountain House Region",
+          "region": "Banff–Jasper–Rocky Mountain House Region",
+          "low": 23.08,
+          "median": 27.47,
+          "high": 34.93,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "calgary-region": {
+          "name": "Calgary Region",
+          "region": "Calgary Region",
+          "low": 20,
+          "median": 30.28,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "camrose-drumheller-region": {
+          "name": "Camrose–Drumheller Region",
+          "region": "Camrose–Drumheller Region",
+          "low": 19.56,
+          "median": 27.13,
+          "high": 33.03,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "edmonton-region": {
+          "name": "Edmonton Region",
+          "region": "Edmonton Region",
+          "low": 22,
+          "median": 29,
+          "high": 35.9,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "lethbridge-medicine-hat-region": {
+          "name": "Lethbridge–Medicine Hat Region",
+          "region": "Lethbridge–Medicine Hat Region",
+          "low": 19.54,
+          "median": 26.05,
+          "high": 32.82,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "red-deer-region": {
+          "name": "Red Deer Region",
+          "region": "Red Deer Region",
+          "low": 20,
+          "median": 29,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "wood-buffalo-cold-lake-region": {
+          "name": "Wood Buffalo–Cold Lake Region",
+          "region": "Wood Buffalo–Cold Lake Region",
+          "low": 20.27,
+          "median": 26.24,
+          "high": 34.19,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "canada": {
+          "name": "Canada",
+          "region": "Canada",
+          "low": 18.92,
+          "median": 25,
+          "high": 32,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "cariboo-region": {
+          "name": "Cariboo Region",
+          "region": "Cariboo Region",
+          "low": 22,
+          "median": 26.15,
+          "high": 38.46,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "kootenay-region": {
+          "name": "Kootenay Region",
+          "region": "Kootenay Region",
+          "low": 20.38,
+          "median": 26.78,
+          "high": 34.6,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "lower-mainland-southwest-region": {
+          "name": "Lower Mainland–Southwest Region",
+          "region": "Lower Mainland–Southwest Region",
+          "low": 21.54,
+          "median": 26.5,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "nechako-region": {
+          "name": "Nechako Region",
+          "region": "Nechako Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "north-coast-region": {
+          "name": "North Coast Region",
+          "region": "North Coast Region",
+          "low": 21.69,
+          "median": 26.16,
+          "high": 34,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "northeast-region": {
+          "name": "Northeast Region",
+          "region": "Northeast Region",
+          "low": 21.06,
+          "median": 29.14,
+          "high": 40.37,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "thompson-okanagan-region": {
+          "name": "Thompson–Okanagan Region",
+          "region": "Thompson–Okanagan Region",
+          "low": 20,
+          "median": 26.44,
+          "high": 29.87,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "vancouver-island-and-coast-region": {
+          "name": "Vancouver Island and Coast Region",
+          "region": "Vancouver Island and Coast Region",
+          "low": 22,
+          "median": 26,
+          "high": 34.69,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "interlake-region": {
+          "name": "Interlake Region",
+          "region": "Interlake Region",
+          "low": 19.55,
+          "median": 25.24,
+          "high": 50.4,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "north-central-region": {
+          "name": "North Central Region",
+          "region": "North Central Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "north-region": {
+          "name": "North Region",
+          "region": "North Region",
+          "low": 20,
+          "median": 23,
+          "high": 32,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "parklands-region": {
+          "name": "Parklands Region",
+          "region": "Parklands Region",
+          "low": 20,
+          "median": 23,
+          "high": 32,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "south-central-region": {
+          "name": "South Central Region",
+          "region": "South Central Region",
+          "low": 17.98,
+          "median": 22.48,
+          "high": 30.36,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southeast-region": {
+          "name": "Southeast Region",
+          "region": "Southeast Region",
+          "low": 19,
+          "median": 21,
+          "high": 26,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southwest-region": {
+          "name": "Southwest Region",
+          "region": "Southwest Region",
+          "low": 19.69,
+          "median": 24.32,
+          "high": 29,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "winnipeg-region": {
+          "name": "Winnipeg Region",
+          "region": "Winnipeg Region",
+          "low": 17.6,
+          "median": 23.87,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "campbellton-miramichi-region": {
+          "name": "Campbellton–Miramichi Region",
+          "region": "Campbellton–Miramichi Region",
+          "low": 20,
+          "median": 25,
+          "high": 29.29,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "edmundston-woodstock-region": {
+          "name": "Edmundston–Woodstock Region",
+          "region": "Edmundston–Woodstock Region",
+          "low": 19,
+          "median": 24,
+          "high": 27,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "fredericton-oromocto": {
+          "name": "Fredericton–Oromocto",
+          "region": "Fredericton–Oromocto",
+          "low": 17.09,
+          "median": 25,
+          "high": 27,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "moncton-richibucto-region": {
+          "name": "Moncton–Richibucto Region",
+          "region": "Moncton–Richibucto Region",
+          "low": 20,
+          "median": 25,
+          "high": 27.25,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "saint-john-st-stephen-region": {
+          "name": "Saint John–St. Stephen Region",
+          "region": "Saint John–St. Stephen Region",
+          "low": 20.51,
+          "median": 25.08,
+          "high": 37.5,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "avalon-peninsula-region": {
+          "name": "Avalon Peninsula Region",
+          "region": "Avalon Peninsula Region",
+          "low": 18,
+          "median": 24,
+          "high": 27.52,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "notre-dame-central-bonavista-bay-region": {
+          "name": "Notre Dame-Central-Bonavista Bay Region",
+          "region": "Notre Dame-Central-Bonavista Bay Region",
+          "low": 16.35,
+          "median": 22.94,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "south-coast-burin-peninsula-region": {
+          "name": "South Coast–Burin Peninsula Region",
+          "region": "South Coast–Burin Peninsula Region",
+          "low": 16.35,
+          "median": 22.94,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "west-coast-northern-peninsula-labrador-region": {
+          "name": "West Coast–Northern Peninsula–Labrador Region",
+          "region": "West Coast–Northern Peninsula–Labrador Region",
+          "low": 20,
+          "median": 25,
+          "high": 29,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "annapolis-valley-region": {
+          "name": "Annapolis Valley Region",
+          "region": "Annapolis Valley Region",
+          "low": 20,
+          "median": 25,
+          "high": 30,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "cape-breton-region": {
+          "name": "Cape Breton Region",
+          "region": "Cape Breton Region",
+          "low": 18.46,
+          "median": 21,
+          "high": 29.78,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "halifax-region": {
+          "name": "Halifax Region",
+          "region": "Halifax Region",
+          "low": 18,
+          "median": 24.1,
+          "high": 29,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "north-shore-region": {
+          "name": "North Shore Region",
+          "region": "North Shore Region",
+          "low": 20.51,
+          "median": 26.98,
+          "high": 29.8,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "southern-region": {
+          "name": "Southern Region",
+          "region": "Southern Region",
+          "low": 16.75,
+          "median": 22.5,
+          "high": 30,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "hamilton-niagara-peninsula-region": {
+          "name": "Hamilton–Niagara Peninsula Region",
+          "region": "Hamilton–Niagara Peninsula Region",
+          "low": 17.6,
+          "median": 25,
+          "high": 32.7,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kingston-pembroke-region": {
+          "name": "Kingston–Pembroke Region",
+          "region": "Kingston–Pembroke Region",
+          "low": 18,
+          "median": 25.13,
+          "high": 31.2,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kitchener-waterloo-barrie-region": {
+          "name": "Kitchener–Waterloo–Barrie Region",
+          "region": "Kitchener–Waterloo–Barrie Region",
+          "low": 20,
+          "median": 25,
+          "high": 30.77,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "london-region": {
+          "name": "London Region",
+          "region": "London Region",
+          "low": 20,
+          "median": 26,
+          "high": 36.06,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "muskoka-kawarthas-region": {
+          "name": "Muskoka–Kawarthas Region",
+          "region": "Muskoka–Kawarthas Region",
+          "low": 17.6,
+          "median": 25,
+          "high": 32.7,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northwest-region": {
+          "name": "Northwest Region",
+          "region": "Northwest Region",
+          "low": 24.54,
+          "median": 27.47,
+          "high": 48.85,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "ottawa-region": {
+          "name": "Ottawa Region",
+          "region": "Ottawa Region",
+          "low": 17.6,
+          "median": 25,
+          "high": 32.7,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "stratford-bruce-peninsula-region": {
+          "name": "Stratford–Bruce Peninsula Region",
+          "region": "Stratford–Bruce Peninsula Region",
+          "low": 17.6,
+          "median": 25,
+          "high": 32.7,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "toronto-region": {
+          "name": "Toronto Region",
+          "region": "Toronto Region",
+          "low": 17.6,
+          "median": 23,
+          "high": 33.83,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "windsor-sarnia-region": {
+          "name": "Windsor-Sarnia Region",
+          "region": "Windsor-Sarnia Region",
+          "low": 19,
+          "median": 24.04,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northern-region": {
+          "name": "Northern Region",
+          "region": "Northern Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        },
+        "prince-albert-region": {
+          "name": "Prince Albert Region",
+          "region": "Prince Albert Region",
+          "low": 19.67,
+          "median": 24.56,
+          "high": 33.32,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "regina-moose-mountain-region": {
+          "name": "Regina–Moose Mountain Region",
+          "region": "Regina–Moose Mountain Region",
+          "low": 19.16,
+          "median": 24.76,
+          "high": 34.39,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "saskatoon-biggar-region": {
+          "name": "Saskatoon–Biggar Region",
+          "region": "Saskatoon–Biggar Region",
+          "low": 20.03,
+          "median": 24,
+          "high": 31,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "swift-current-moose-jaw-region": {
+          "name": "Swift Current–Moose Jaw Region",
+          "region": "Swift Current–Moose Jaw Region",
+          "low": 23,
+          "median": 24.84,
+          "high": 30,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "yorkton-melville-region": {
+          "name": "Yorkton–Melville Region",
+          "region": "Yorkton–Melville Region",
+          "low": 19.57,
+          "median": 24.34,
+          "high": 32.54,
+          "published": true,
+          "jurisdiction": "SK"
+        }
+      },
+      "jobbank_updated": "November 19, 2025",
+      "sources": [
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/ca",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/AB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/BC",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/MB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/NB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/NL",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/NS",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/ON",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/PE",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/SK",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/NT",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/NU",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/25791/YT"
+      ]
+    },
+    "13201": {
+      "id": "26171",
+      "title": "Supply chain coordinator - production",
+      "teer": 3,
+      "archetype": "Supply Chain Coordination (primary)",
+      "noc": "13201",
+      "regions": {
+        "alberta": {
+          "name": "Alberta",
+          "region": "Alberta",
+          "low": 22.32,
+          "median": 34.61,
+          "high": 54.99,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "british-columbia": {
+          "name": "British Columbia",
+          "region": "British Columbia",
+          "low": 21.63,
+          "median": 27.88,
+          "high": 44,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "manitoba": {
+          "name": "Manitoba",
+          "region": "Manitoba",
+          "low": 18.17,
+          "median": 25.76,
+          "high": 38.23,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "new-brunswick": {
+          "name": "New Brunswick",
+          "region": "New Brunswick",
+          "low": 21.63,
+          "median": 26.25,
+          "high": 35.18,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "newfoundland-and-labrador": {
+          "name": "Newfoundland and Labrador",
+          "region": "Newfoundland and Labrador",
+          "low": 22.08,
+          "median": 33.88,
+          "high": 54.52,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "northwest-territories": {
+          "name": "Northwest Territories",
+          "region": "Northwest Territories",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "nova-scotia": {
+          "name": "Nova Scotia",
+          "region": "Nova Scotia",
+          "low": 20.59,
+          "median": 27.99,
+          "high": 40.51,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "nunavut": {
+          "name": "Nunavut",
+          "region": "Nunavut",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "ontario": {
+          "name": "Ontario",
+          "region": "Ontario",
+          "low": 20.19,
+          "median": 29.74,
+          "high": 41.83,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "prince-edward-island": {
+          "name": "Prince Edward Island",
+          "region": "Prince Edward Island",
+          "low": 20.54,
+          "median": 29.14,
+          "high": 32.22,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "quebec": {
+          "name": "Quebec",
+          "region": "Quebec",
+          "low": 22.5,
+          "median": 29.31,
+          "high": 50.48,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "saskatchewan": {
+          "name": "Saskatchewan",
+          "region": "Saskatchewan",
+          "low": 22.5,
+          "median": 30,
+          "high": 55.77,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "yukon-territory": {
+          "name": "Yukon Territory",
+          "region": "Yukon Territory",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "athabasca-grande-prairie-peace-river-region": {
+          "name": "Athabasca–Grande Prairie–Peace River Region",
+          "region": "Athabasca–Grande Prairie–Peace River Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "banff-jasper-rocky-mountain-house-region": {
+          "name": "Banff–Jasper–Rocky Mountain House Region",
+          "region": "Banff–Jasper–Rocky Mountain House Region",
+          "low": 26.07,
+          "median": 34.56,
+          "high": 54.78,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "calgary-region": {
+          "name": "Calgary Region",
+          "region": "Calgary Region",
+          "low": 23.01,
+          "median": 33.87,
+          "high": 55.06,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "camrose-drumheller-region": {
+          "name": "Camrose–Drumheller Region",
+          "region": "Camrose–Drumheller Region",
+          "low": 25.89,
+          "median": 33.4,
+          "high": 51.41,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "edmonton-region": {
+          "name": "Edmonton Region",
+          "region": "Edmonton Region",
+          "low": 22.48,
+          "median": 32.16,
+          "high": 49.83,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "lethbridge-medicine-hat-region": {
+          "name": "Lethbridge–Medicine Hat Region",
+          "region": "Lethbridge–Medicine Hat Region",
+          "low": 23.4,
+          "median": 31.68,
+          "high": 49.13,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "red-deer-region": {
+          "name": "Red Deer Region",
+          "region": "Red Deer Region",
+          "low": 25.6,
+          "median": 36.92,
+          "high": 61.65,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "wood-buffalo-cold-lake-region": {
+          "name": "Wood Buffalo–Cold Lake Region",
+          "region": "Wood Buffalo–Cold Lake Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "canada": {
+          "name": "Canada",
+          "region": "Canada",
+          "low": 21.63,
+          "median": 29.49,
+          "high": 44.79,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "cariboo-region": {
+          "name": "Cariboo Region",
+          "region": "Cariboo Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "kootenay-region": {
+          "name": "Kootenay Region",
+          "region": "Kootenay Region",
+          "low": 21.63,
+          "median": 27.88,
+          "high": 44,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "lower-mainland-southwest-region": {
+          "name": "Lower Mainland–Southwest Region",
+          "region": "Lower Mainland–Southwest Region",
+          "low": 21.63,
+          "median": 26.75,
+          "high": 41.41,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "nechako-region": {
+          "name": "Nechako Region",
+          "region": "Nechako Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "north-coast-region": {
+          "name": "North Coast Region",
+          "region": "North Coast Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "northeast-region": {
+          "name": "Northeast Region",
+          "region": "Northeast Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "thompson-okanagan-region": {
+          "name": "Thompson–Okanagan Region",
+          "region": "Thompson–Okanagan Region",
+          "low": 21.63,
+          "median": 27.88,
+          "high": 44,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "vancouver-island-and-coast-region": {
+          "name": "Vancouver Island and Coast Region",
+          "region": "Vancouver Island and Coast Region",
+          "low": 25.8,
+          "median": 31.41,
+          "high": 45.59,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "interlake-region": {
+          "name": "Interlake Region",
+          "region": "Interlake Region",
+          "low": 20.21,
+          "median": 26.68,
+          "high": 38.65,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "north-central-region": {
+          "name": "North Central Region",
+          "region": "North Central Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "north-region": {
+          "name": "North Region",
+          "region": "North Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "parklands-region": {
+          "name": "Parklands Region",
+          "region": "Parklands Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "south-central-region": {
+          "name": "South Central Region",
+          "region": "South Central Region",
+          "low": 20.48,
+          "median": 26.2,
+          "high": 37.61,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southeast-region": {
+          "name": "Southeast Region",
+          "region": "Southeast Region",
+          "low": 20.06,
+          "median": 26.31,
+          "high": 43.91,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southwest-region": {
+          "name": "Southwest Region",
+          "region": "Southwest Region",
+          "low": 19.43,
+          "median": 26.88,
+          "high": 38.09,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "winnipeg-region": {
+          "name": "Winnipeg Region",
+          "region": "Winnipeg Region",
+          "low": 18.51,
+          "median": 25.33,
+          "high": 37.51,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "campbellton-miramichi-region": {
+          "name": "Campbellton–Miramichi Region",
+          "region": "Campbellton–Miramichi Region",
+          "low": 21.01,
+          "median": 26.38,
+          "high": 37.94,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "edmundston-woodstock-region": {
+          "name": "Edmundston–Woodstock Region",
+          "region": "Edmundston–Woodstock Region",
+          "low": 20.61,
+          "median": 26.22,
+          "high": 37.49,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "fredericton-oromocto": {
+          "name": "Fredericton–Oromocto",
+          "region": "Fredericton–Oromocto",
+          "low": 21.63,
+          "median": 26.25,
+          "high": 35.18,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "moncton-richibucto-region": {
+          "name": "Moncton–Richibucto Region",
+          "region": "Moncton–Richibucto Region",
+          "low": 21.63,
+          "median": 26.25,
+          "high": 35.18,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "saint-john-st-stephen-region": {
+          "name": "Saint John–St. Stephen Region",
+          "region": "Saint John–St. Stephen Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NB"
+        },
+        "avalon-peninsula-region": {
+          "name": "Avalon Peninsula Region",
+          "region": "Avalon Peninsula Region",
+          "low": 23.08,
+          "median": 34.62,
+          "high": 54.66,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "notre-dame-central-bonavista-bay-region": {
+          "name": "Notre Dame-Central-Bonavista Bay Region",
+          "region": "Notre Dame-Central-Bonavista Bay Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NL"
+        },
+        "south-coast-burin-peninsula-region": {
+          "name": "South Coast–Burin Peninsula Region",
+          "region": "South Coast–Burin Peninsula Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NL"
+        },
+        "west-coast-northern-peninsula-labrador-region": {
+          "name": "West Coast–Northern Peninsula–Labrador Region",
+          "region": "West Coast–Northern Peninsula–Labrador Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NL"
+        },
+        "annapolis-valley-region": {
+          "name": "Annapolis Valley Region",
+          "region": "Annapolis Valley Region",
+          "low": 21.6,
+          "median": 27.56,
+          "high": 39.23,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "cape-breton-region": {
+          "name": "Cape Breton Region",
+          "region": "Cape Breton Region",
+          "low": 21.87,
+          "median": 27.46,
+          "high": 41.14,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "halifax-region": {
+          "name": "Halifax Region",
+          "region": "Halifax Region",
+          "low": 22.67,
+          "median": 27.46,
+          "high": 39.57,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "north-shore-region": {
+          "name": "North Shore Region",
+          "region": "North Shore Region",
+          "low": 21.84,
+          "median": 25.53,
+          "high": 36.98,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "southern-region": {
+          "name": "Southern Region",
+          "region": "Southern Region",
+          "low": 20.11,
+          "median": 25.76,
+          "high": 35.59,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "hamilton-niagara-peninsula-region": {
+          "name": "Hamilton–Niagara Peninsula Region",
+          "region": "Hamilton–Niagara Peninsula Region",
+          "low": 23.22,
+          "median": 28.85,
+          "high": 42.79,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kingston-pembroke-region": {
+          "name": "Kingston–Pembroke Region",
+          "region": "Kingston–Pembroke Region",
+          "low": 22.6,
+          "median": 29.61,
+          "high": 41.78,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kitchener-waterloo-barrie-region": {
+          "name": "Kitchener–Waterloo–Barrie Region",
+          "region": "Kitchener–Waterloo–Barrie Region",
+          "low": 20.19,
+          "median": 30,
+          "high": 41.03,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "london-region": {
+          "name": "London Region",
+          "region": "London Region",
+          "low": 20.19,
+          "median": 29.74,
+          "high": 41.83,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "muskoka-kawarthas-region": {
+          "name": "Muskoka–Kawarthas Region",
+          "region": "Muskoka–Kawarthas Region",
+          "low": 22.63,
+          "median": 29,
+          "high": 39.62,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northwest-region": {
+          "name": "Northwest Region",
+          "region": "Northwest Region",
+          "low": 22.61,
+          "median": 30.94,
+          "high": 41.11,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "ottawa-region": {
+          "name": "Ottawa Region",
+          "region": "Ottawa Region",
+          "low": 20.19,
+          "median": 29.74,
+          "high": 41.83,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "stratford-bruce-peninsula-region": {
+          "name": "Stratford–Bruce Peninsula Region",
+          "region": "Stratford–Bruce Peninsula Region",
+          "low": 22.48,
+          "median": 28.86,
+          "high": 40.57,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "toronto-region": {
+          "name": "Toronto Region",
+          "region": "Toronto Region",
+          "low": 20,
+          "median": 29.76,
+          "high": 40.87,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "windsor-sarnia-region": {
+          "name": "Windsor-Sarnia Region",
+          "region": "Windsor-Sarnia Region",
+          "low": 20.19,
+          "median": 29.74,
+          "high": 41.83,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northern-region": {
+          "name": "Northern Region",
+          "region": "Northern Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        },
+        "prince-albert-region": {
+          "name": "Prince Albert Region",
+          "region": "Prince Albert Region",
+          "low": 22.15,
+          "median": 31.55,
+          "high": 48.26,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "regina-moose-mountain-region": {
+          "name": "Regina–Moose Mountain Region",
+          "region": "Regina–Moose Mountain Region",
+          "low": 20,
+          "median": 30,
+          "high": 34.62,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "saskatoon-biggar-region": {
+          "name": "Saskatoon–Biggar Region",
+          "region": "Saskatoon–Biggar Region",
+          "low": 22.86,
+          "median": 31.08,
+          "high": 50.22,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "swift-current-moose-jaw-region": {
+          "name": "Swift Current–Moose Jaw Region",
+          "region": "Swift Current–Moose Jaw Region",
+          "low": 21.93,
+          "median": 30.13,
+          "high": 48.14,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "yorkton-melville-region": {
+          "name": "Yorkton–Melville Region",
+          "region": "Yorkton–Melville Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        }
+      },
+      "jobbank_updated": "November 19, 2025",
+      "sources": [
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/ca",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/AB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/BC",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/MB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/NB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/NL",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/NS",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/ON",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/PE",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/SK",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/NT",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/NU",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26171/YT"
+      ]
+    },
+    "22221": {
+      "id": "3772",
+      "title": "User support technician",
+      "teer": 2,
+      "archetype": "IT Support / Service Desk L1 (primary)",
+      "noc": "22221",
+      "regions": {
+        "alberta": {
+          "name": "Alberta",
+          "region": "Alberta",
+          "low": 20.19,
+          "median": 30,
+          "high": 57.69,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "british-columbia": {
+          "name": "British Columbia",
+          "region": "British Columbia",
+          "low": 21.06,
+          "median": 33.65,
+          "high": 48.72,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "manitoba": {
+          "name": "Manitoba",
+          "region": "Manitoba",
+          "low": 16.25,
+          "median": 26.15,
+          "high": 44.08,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "new-brunswick": {
+          "name": "New Brunswick",
+          "region": "New Brunswick",
+          "low": 18.5,
+          "median": 27.69,
+          "high": 40.87,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "newfoundland-and-labrador": {
+          "name": "Newfoundland and Labrador",
+          "region": "Newfoundland and Labrador",
+          "low": 22.6,
+          "median": 32.05,
+          "high": 45.79,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "northwest-territories": {
+          "name": "Northwest Territories",
+          "region": "Northwest Territories",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "nova-scotia": {
+          "name": "Nova Scotia",
+          "region": "Nova Scotia",
+          "low": 19,
+          "median": 26,
+          "high": 41.6,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "nunavut": {
+          "name": "Nunavut",
+          "region": "Nunavut",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "ontario": {
+          "name": "Ontario",
+          "region": "Ontario",
+          "low": 20,
+          "median": 33,
+          "high": 51.28,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "prince-edward-island": {
+          "name": "Prince Edward Island",
+          "region": "Prince Edward Island",
+          "low": 17,
+          "median": 29.74,
+          "high": 51.79,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "quebec": {
+          "name": "Quebec",
+          "region": "Quebec",
+          "low": 22,
+          "median": 30.77,
+          "high": 46.15,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "saskatchewan": {
+          "name": "Saskatchewan",
+          "region": "Saskatchewan",
+          "low": 19.96,
+          "median": 32,
+          "high": 43.34,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "yukon-territory": {
+          "name": "Yukon Territory",
+          "region": "Yukon Territory",
+          "low": 19.99,
+          "median": 34.18,
+          "high": 44.75,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "athabasca-grande-prairie-peace-river-region": {
+          "name": "Athabasca–Grande Prairie–Peace River Region",
+          "region": "Athabasca–Grande Prairie–Peace River Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "banff-jasper-rocky-mountain-house-region": {
+          "name": "Banff–Jasper–Rocky Mountain House Region",
+          "region": "Banff–Jasper–Rocky Mountain House Region",
+          "low": 26.28,
+          "median": 35.5,
+          "high": 49.07,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "calgary-region": {
+          "name": "Calgary Region",
+          "region": "Calgary Region",
+          "low": 22.65,
+          "median": 33.7,
+          "high": 49.92,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "camrose-drumheller-region": {
+          "name": "Camrose–Drumheller Region",
+          "region": "Camrose–Drumheller Region",
+          "low": 24.9,
+          "median": 33.58,
+          "high": 48.15,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "edmonton-region": {
+          "name": "Edmonton Region",
+          "region": "Edmonton Region",
+          "low": 22.6,
+          "median": 33.19,
+          "high": 52.02,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "lethbridge-medicine-hat-region": {
+          "name": "Lethbridge–Medicine Hat Region",
+          "region": "Lethbridge–Medicine Hat Region",
+          "low": 24.77,
+          "median": 33.73,
+          "high": 44.34,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "red-deer-region": {
+          "name": "Red Deer Region",
+          "region": "Red Deer Region",
+          "low": 24.91,
+          "median": 33.96,
+          "high": 41.76,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "wood-buffalo-cold-lake-region": {
+          "name": "Wood Buffalo–Cold Lake Region",
+          "region": "Wood Buffalo–Cold Lake Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "canada": {
+          "name": "Canada",
+          "region": "Canada",
+          "low": 20.5,
+          "median": 31.47,
+          "high": 49,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "cariboo-region": {
+          "name": "Cariboo Region",
+          "region": "Cariboo Region",
+          "low": 21.06,
+          "median": 33.65,
+          "high": 48.72,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "kootenay-region": {
+          "name": "Kootenay Region",
+          "region": "Kootenay Region",
+          "low": 25.84,
+          "median": 34.23,
+          "high": 49.94,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "lower-mainland-southwest-region": {
+          "name": "Lower Mainland–Southwest Region",
+          "region": "Lower Mainland–Southwest Region",
+          "low": 21.06,
+          "median": 32.93,
+          "high": 49.22,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "nechako-region": {
+          "name": "Nechako Region",
+          "region": "Nechako Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "north-coast-region": {
+          "name": "North Coast Region",
+          "region": "North Coast Region",
+          "low": 24.13,
+          "median": 34.44,
+          "high": 47.49,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "northeast-region": {
+          "name": "Northeast Region",
+          "region": "Northeast Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "thompson-okanagan-region": {
+          "name": "Thompson–Okanagan Region",
+          "region": "Thompson–Okanagan Region",
+          "low": 21.06,
+          "median": 33.65,
+          "high": 48.72,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "vancouver-island-and-coast-region": {
+          "name": "Vancouver Island and Coast Region",
+          "region": "Vancouver Island and Coast Region",
+          "low": 25,
+          "median": 35,
+          "high": 44.1,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "interlake-region": {
+          "name": "Interlake Region",
+          "region": "Interlake Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "north-central-region": {
+          "name": "North Central Region",
+          "region": "North Central Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "north-region": {
+          "name": "North Region",
+          "region": "North Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "parklands-region": {
+          "name": "Parklands Region",
+          "region": "Parklands Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "south-central-region": {
+          "name": "South Central Region",
+          "region": "South Central Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "southeast-region": {
+          "name": "Southeast Region",
+          "region": "Southeast Region",
+          "low": 16,
+          "median": 27.08,
+          "high": 38.94,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southwest-region": {
+          "name": "Southwest Region",
+          "region": "Southwest Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "winnipeg-region": {
+          "name": "Winnipeg Region",
+          "region": "Winnipeg Region",
+          "low": 16.25,
+          "median": 26,
+          "high": 42,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "campbellton-miramichi-region": {
+          "name": "Campbellton–Miramichi Region",
+          "region": "Campbellton–Miramichi Region",
+          "low": 17,
+          "median": 26.25,
+          "high": 37.98,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "edmundston-woodstock-region": {
+          "name": "Edmundston–Woodstock Region",
+          "region": "Edmundston–Woodstock Region",
+          "low": 18.5,
+          "median": 27.69,
+          "high": 40.87,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "fredericton-oromocto": {
+          "name": "Fredericton–Oromocto",
+          "region": "Fredericton–Oromocto",
+          "low": 22,
+          "median": 28.87,
+          "high": 47.12,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "moncton-richibucto-region": {
+          "name": "Moncton–Richibucto Region",
+          "region": "Moncton–Richibucto Region",
+          "low": 19.2,
+          "median": 28.37,
+          "high": 40.87,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "saint-john-st-stephen-region": {
+          "name": "Saint John–St. Stephen Region",
+          "region": "Saint John–St. Stephen Region",
+          "low": 18.5,
+          "median": 27.69,
+          "high": 40.87,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "avalon-peninsula-region": {
+          "name": "Avalon Peninsula Region",
+          "region": "Avalon Peninsula Region",
+          "low": 21,
+          "median": 32.82,
+          "high": 49.45,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "notre-dame-central-bonavista-bay-region": {
+          "name": "Notre Dame-Central-Bonavista Bay Region",
+          "region": "Notre Dame-Central-Bonavista Bay Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NL"
+        },
+        "south-coast-burin-peninsula-region": {
+          "name": "South Coast–Burin Peninsula Region",
+          "region": "South Coast–Burin Peninsula Region",
+          "low": 24.8,
+          "median": 33.93,
+          "high": 43.6,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "west-coast-northern-peninsula-labrador-region": {
+          "name": "West Coast–Northern Peninsula–Labrador Region",
+          "region": "West Coast–Northern Peninsula–Labrador Region",
+          "low": 27.4,
+          "median": 31.25,
+          "high": 32.97,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "annapolis-valley-region": {
+          "name": "Annapolis Valley Region",
+          "region": "Annapolis Valley Region",
+          "low": 18,
+          "median": 28.85,
+          "high": 40.87,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "cape-breton-region": {
+          "name": "Cape Breton Region",
+          "region": "Cape Breton Region",
+          "low": 18.68,
+          "median": 28.55,
+          "high": 37.59,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "halifax-region": {
+          "name": "Halifax Region",
+          "region": "Halifax Region",
+          "low": 19,
+          "median": 26,
+          "high": 41.6,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "north-shore-region": {
+          "name": "North Shore Region",
+          "region": "North Shore Region",
+          "low": 23,
+          "median": 30.29,
+          "high": 46,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "southern-region": {
+          "name": "Southern Region",
+          "region": "Southern Region",
+          "low": 20.22,
+          "median": 28.63,
+          "high": 40.67,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "hamilton-niagara-peninsula-region": {
+          "name": "Hamilton–Niagara Peninsula Region",
+          "region": "Hamilton–Niagara Peninsula Region",
+          "low": 19.74,
+          "median": 34.12,
+          "high": 49.57,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kingston-pembroke-region": {
+          "name": "Kingston–Pembroke Region",
+          "region": "Kingston–Pembroke Region",
+          "low": 20,
+          "median": 33,
+          "high": 51.28,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kitchener-waterloo-barrie-region": {
+          "name": "Kitchener–Waterloo–Barrie Region",
+          "region": "Kitchener–Waterloo–Barrie Region",
+          "low": 20.91,
+          "median": 32.72,
+          "high": 48.92,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "london-region": {
+          "name": "London Region",
+          "region": "London Region",
+          "low": 22,
+          "median": 33,
+          "high": 43,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "muskoka-kawarthas-region": {
+          "name": "Muskoka–Kawarthas Region",
+          "region": "Muskoka–Kawarthas Region",
+          "low": 19.7,
+          "median": 30.88,
+          "high": 43.79,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northwest-region": {
+          "name": "Northwest Region",
+          "region": "Northwest Region",
+          "low": 21,
+          "median": 33.46,
+          "high": 48.08,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "ottawa-region": {
+          "name": "Ottawa Region",
+          "region": "Ottawa Region",
+          "low": 20.5,
+          "median": 33.33,
+          "high": 51.72,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "stratford-bruce-peninsula-region": {
+          "name": "Stratford–Bruce Peninsula Region",
+          "region": "Stratford–Bruce Peninsula Region",
+          "low": 22,
+          "median": 33.04,
+          "high": 47.98,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "toronto-region": {
+          "name": "Toronto Region",
+          "region": "Toronto Region",
+          "low": 21.63,
+          "median": 34.5,
+          "high": 52.2,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "windsor-sarnia-region": {
+          "name": "Windsor-Sarnia Region",
+          "region": "Windsor-Sarnia Region",
+          "low": 20.06,
+          "median": 29.05,
+          "high": 43.77,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northern-region": {
+          "name": "Northern Region",
+          "region": "Northern Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        },
+        "prince-albert-region": {
+          "name": "Prince Albert Region",
+          "region": "Prince Albert Region",
+          "low": 21.81,
+          "median": 32.73,
+          "high": 44.59,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "regina-moose-mountain-region": {
+          "name": "Regina–Moose Mountain Region",
+          "region": "Regina–Moose Mountain Region",
+          "low": 23.94,
+          "median": 32,
+          "high": 43.27,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "saskatoon-biggar-region": {
+          "name": "Saskatoon–Biggar Region",
+          "region": "Saskatoon–Biggar Region",
+          "low": 23,
+          "median": 31,
+          "high": 43.27,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "swift-current-moose-jaw-region": {
+          "name": "Swift Current–Moose Jaw Region",
+          "region": "Swift Current–Moose Jaw Region",
+          "low": 22.71,
+          "median": 31.35,
+          "high": 41.77,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "yorkton-melville-region": {
+          "name": "Yorkton–Melville Region",
+          "region": "Yorkton–Melville Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        }
+      },
+      "jobbank_updated": "November 19, 2025",
+      "sources": [
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/ca",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/AB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/BC",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/MB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/NB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/NL",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/NS",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/ON",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/PE",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/SK",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/NT",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/NU",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/3772/YT"
+      ]
+    },
+    "22311": {
+      "id": "26101",
+      "title": "Security systems technician",
+      "teer": 2,
+      "archetype": "adjacent to 22221 — field install work; check the driving requirement first",
+      "noc": "22311",
+      "regions": {
+        "alberta": {
+          "name": "Alberta",
+          "region": "Alberta",
+          "low": 17,
+          "median": 28,
+          "high": 47.19,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "british-columbia": {
+          "name": "British Columbia",
+          "region": "British Columbia",
+          "low": 19.6,
+          "median": 27.88,
+          "high": 43,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "manitoba": {
+          "name": "Manitoba",
+          "region": "Manitoba",
+          "low": 16,
+          "median": 26,
+          "high": 39.42,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "new-brunswick": {
+          "name": "New Brunswick",
+          "region": "New Brunswick",
+          "low": 21.19,
+          "median": 29,
+          "high": 37.02,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "newfoundland-and-labrador": {
+          "name": "Newfoundland and Labrador",
+          "region": "Newfoundland and Labrador",
+          "low": 16.35,
+          "median": 30.5,
+          "high": 41.03,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "northwest-territories": {
+          "name": "Northwest Territories",
+          "region": "Northwest Territories",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "nova-scotia": {
+          "name": "Nova Scotia",
+          "region": "Nova Scotia",
+          "low": 19.62,
+          "median": 26.15,
+          "high": 44.2,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "nunavut": {
+          "name": "Nunavut",
+          "region": "Nunavut",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "ontario": {
+          "name": "Ontario",
+          "region": "Ontario",
+          "low": 18.75,
+          "median": 26,
+          "high": 40,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "prince-edward-island": {
+          "name": "Prince Edward Island",
+          "region": "Prince Edward Island",
+          "low": 18.37,
+          "median": 27.86,
+          "high": 40.69,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "quebec": {
+          "name": "Quebec",
+          "region": "Quebec",
+          "low": 18,
+          "median": 27,
+          "high": 36,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "saskatchewan": {
+          "name": "Saskatchewan",
+          "region": "Saskatchewan",
+          "low": 20.88,
+          "median": 30,
+          "high": 42,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "yukon-territory": {
+          "name": "Yukon Territory",
+          "region": "Yukon Territory",
+          "low": 23.86,
+          "median": 33.34,
+          "high": 47.99,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "athabasca-grande-prairie-peace-river-region": {
+          "name": "Athabasca–Grande Prairie–Peace River Region",
+          "region": "Athabasca–Grande Prairie–Peace River Region",
+          "low": 17,
+          "median": 28,
+          "high": 47.19,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "banff-jasper-rocky-mountain-house-region": {
+          "name": "Banff–Jasper–Rocky Mountain House Region",
+          "region": "Banff–Jasper–Rocky Mountain House Region",
+          "low": 17,
+          "median": 28,
+          "high": 47.19,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "calgary-region": {
+          "name": "Calgary Region",
+          "region": "Calgary Region",
+          "low": 17,
+          "median": 28,
+          "high": 47.19,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "camrose-drumheller-region": {
+          "name": "Camrose–Drumheller Region",
+          "region": "Camrose–Drumheller Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "edmonton-region": {
+          "name": "Edmonton Region",
+          "region": "Edmonton Region",
+          "low": 17,
+          "median": 28,
+          "high": 47.19,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "lethbridge-medicine-hat-region": {
+          "name": "Lethbridge–Medicine Hat Region",
+          "region": "Lethbridge–Medicine Hat Region",
+          "low": 17,
+          "median": 28,
+          "high": 47.19,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "red-deer-region": {
+          "name": "Red Deer Region",
+          "region": "Red Deer Region",
+          "low": 17,
+          "median": 28,
+          "high": 47.19,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "wood-buffalo-cold-lake-region": {
+          "name": "Wood Buffalo–Cold Lake Region",
+          "region": "Wood Buffalo–Cold Lake Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "canada": {
+          "name": "Canada",
+          "region": "Canada",
+          "low": 18,
+          "median": 26.5,
+          "high": 41.35,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "cariboo-region": {
+          "name": "Cariboo Region",
+          "region": "Cariboo Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "kootenay-region": {
+          "name": "Kootenay Region",
+          "region": "Kootenay Region",
+          "low": 19.6,
+          "median": 27.88,
+          "high": 43,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "lower-mainland-southwest-region": {
+          "name": "Lower Mainland–Southwest Region",
+          "region": "Lower Mainland–Southwest Region",
+          "low": 19.6,
+          "median": 27.88,
+          "high": 43,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "nechako-region": {
+          "name": "Nechako Region",
+          "region": "Nechako Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "north-coast-region": {
+          "name": "North Coast Region",
+          "region": "North Coast Region",
+          "low": 19.6,
+          "median": 27.88,
+          "high": 43,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "northeast-region": {
+          "name": "Northeast Region",
+          "region": "Northeast Region",
+          "low": 19.6,
+          "median": 27.88,
+          "high": 43,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "thompson-okanagan-region": {
+          "name": "Thompson–Okanagan Region",
+          "region": "Thompson–Okanagan Region",
+          "low": 21,
+          "median": 28,
+          "high": 38.44,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "vancouver-island-and-coast-region": {
+          "name": "Vancouver Island and Coast Region",
+          "region": "Vancouver Island and Coast Region",
+          "low": 19,
+          "median": 27.08,
+          "high": 34.23,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "interlake-region": {
+          "name": "Interlake Region",
+          "region": "Interlake Region",
+          "low": 16,
+          "median": 26,
+          "high": 39.42,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "north-central-region": {
+          "name": "North Central Region",
+          "region": "North Central Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "north-region": {
+          "name": "North Region",
+          "region": "North Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "parklands-region": {
+          "name": "Parklands Region",
+          "region": "Parklands Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "south-central-region": {
+          "name": "South Central Region",
+          "region": "South Central Region",
+          "low": 16,
+          "median": 26,
+          "high": 39.42,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southeast-region": {
+          "name": "Southeast Region",
+          "region": "Southeast Region",
+          "low": 16,
+          "median": 26,
+          "high": 39.42,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southwest-region": {
+          "name": "Southwest Region",
+          "region": "Southwest Region",
+          "low": 20.17,
+          "median": 29.12,
+          "high": 38.73,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "winnipeg-region": {
+          "name": "Winnipeg Region",
+          "region": "Winnipeg Region",
+          "low": 16,
+          "median": 25.96,
+          "high": 45,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "campbellton-miramichi-region": {
+          "name": "Campbellton–Miramichi Region",
+          "region": "Campbellton–Miramichi Region",
+          "low": 21.19,
+          "median": 29,
+          "high": 37.02,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "edmundston-woodstock-region": {
+          "name": "Edmundston–Woodstock Region",
+          "region": "Edmundston–Woodstock Region",
+          "low": 19.86,
+          "median": 28.93,
+          "high": 38.81,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "fredericton-oromocto": {
+          "name": "Fredericton–Oromocto",
+          "region": "Fredericton–Oromocto",
+          "low": 20.58,
+          "median": 29.29,
+          "high": 41.21,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "moncton-richibucto-region": {
+          "name": "Moncton–Richibucto Region",
+          "region": "Moncton–Richibucto Region",
+          "low": 21.63,
+          "median": 29,
+          "high": 34.1,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "saint-john-st-stephen-region": {
+          "name": "Saint John–St. Stephen Region",
+          "region": "Saint John–St. Stephen Region",
+          "low": 21.96,
+          "median": 28.66,
+          "high": 37.4,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "avalon-peninsula-region": {
+          "name": "Avalon Peninsula Region",
+          "region": "Avalon Peninsula Region",
+          "low": 16.35,
+          "median": 28,
+          "high": 45.19,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "notre-dame-central-bonavista-bay-region": {
+          "name": "Notre Dame-Central-Bonavista Bay Region",
+          "region": "Notre Dame-Central-Bonavista Bay Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NL"
+        },
+        "south-coast-burin-peninsula-region": {
+          "name": "South Coast–Burin Peninsula Region",
+          "region": "South Coast–Burin Peninsula Region",
+          "low": 21.69,
+          "median": 33.51,
+          "high": 44.41,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "west-coast-northern-peninsula-labrador-region": {
+          "name": "West Coast–Northern Peninsula–Labrador Region",
+          "region": "West Coast–Northern Peninsula–Labrador Region",
+          "low": 22.71,
+          "median": 32.31,
+          "high": 44.56,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "annapolis-valley-region": {
+          "name": "Annapolis Valley Region",
+          "region": "Annapolis Valley Region",
+          "low": 21.57,
+          "median": 29.55,
+          "high": 39.9,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "cape-breton-region": {
+          "name": "Cape Breton Region",
+          "region": "Cape Breton Region",
+          "low": 20.06,
+          "median": 27.36,
+          "high": 36.93,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "halifax-region": {
+          "name": "Halifax Region",
+          "region": "Halifax Region",
+          "low": 20.92,
+          "median": 29.09,
+          "high": 43.7,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "north-shore-region": {
+          "name": "North Shore Region",
+          "region": "North Shore Region",
+          "low": 21.03,
+          "median": 29.5,
+          "high": 40.39,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "southern-region": {
+          "name": "Southern Region",
+          "region": "Southern Region",
+          "low": 20.17,
+          "median": 28.33,
+          "high": 38.87,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "hamilton-niagara-peninsula-region": {
+          "name": "Hamilton–Niagara Peninsula Region",
+          "region": "Hamilton–Niagara Peninsula Region",
+          "low": 21,
+          "median": 31.25,
+          "high": 43.27,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kingston-pembroke-region": {
+          "name": "Kingston–Pembroke Region",
+          "region": "Kingston–Pembroke Region",
+          "low": 18.75,
+          "median": 26,
+          "high": 40,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kitchener-waterloo-barrie-region": {
+          "name": "Kitchener–Waterloo–Barrie Region",
+          "region": "Kitchener–Waterloo–Barrie Region",
+          "low": 19.23,
+          "median": 25.48,
+          "high": 38.52,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "london-region": {
+          "name": "London Region",
+          "region": "London Region",
+          "low": 18,
+          "median": 28.21,
+          "high": 40.38,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "muskoka-kawarthas-region": {
+          "name": "Muskoka–Kawarthas Region",
+          "region": "Muskoka–Kawarthas Region",
+          "low": 18.75,
+          "median": 26,
+          "high": 40,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northwest-region": {
+          "name": "Northwest Region",
+          "region": "Northwest Region",
+          "low": 18,
+          "median": 24,
+          "high": 47.18,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "ottawa-region": {
+          "name": "Ottawa Region",
+          "region": "Ottawa Region",
+          "low": 22.72,
+          "median": 26.5,
+          "high": 37,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "stratford-bruce-peninsula-region": {
+          "name": "Stratford–Bruce Peninsula Region",
+          "region": "Stratford–Bruce Peninsula Region",
+          "low": 18.75,
+          "median": 26,
+          "high": 40,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "toronto-region": {
+          "name": "Toronto Region",
+          "region": "Toronto Region",
+          "low": 19.79,
+          "median": 27.86,
+          "high": 40.47,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "windsor-sarnia-region": {
+          "name": "Windsor-Sarnia Region",
+          "region": "Windsor-Sarnia Region",
+          "low": 18.75,
+          "median": 26,
+          "high": 40,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northern-region": {
+          "name": "Northern Region",
+          "region": "Northern Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        },
+        "prince-albert-region": {
+          "name": "Prince Albert Region",
+          "region": "Prince Albert Region",
+          "low": 20.88,
+          "median": 30,
+          "high": 42,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "regina-moose-mountain-region": {
+          "name": "Regina–Moose Mountain Region",
+          "region": "Regina–Moose Mountain Region",
+          "low": 25,
+          "median": 31.25,
+          "high": 34.62,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "saskatoon-biggar-region": {
+          "name": "Saskatoon–Biggar Region",
+          "region": "Saskatoon–Biggar Region",
+          "low": 22.19,
+          "median": 31.65,
+          "high": 43.51,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "swift-current-moose-jaw-region": {
+          "name": "Swift Current–Moose Jaw Region",
+          "region": "Swift Current–Moose Jaw Region",
+          "low": 21.92,
+          "median": 31.33,
+          "high": 42.26,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "yorkton-melville-region": {
+          "name": "Yorkton–Melville Region",
+          "region": "Yorkton–Melville Region",
+          "low": 22.45,
+          "median": 30.83,
+          "high": 43.3,
+          "published": true,
+          "jurisdiction": "SK"
+        }
+      },
+      "jobbank_updated": "November 19, 2025",
+      "sources": [
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/ca",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/AB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/BC",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/MB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/NB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/NL",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/NS",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/ON",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/PE",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/SK",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/NT",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/NU",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/26101/YT"
+      ]
+    },
+    "62010": {
+      "id": "16400",
+      "title": "Sales supervisor - retail",
+      "teer": 2,
+      "archetype": "Retail Operations Supervision (secondary)",
+      "noc": "62010",
+      "regions": {
+        "alberta": {
+          "name": "Alberta",
+          "region": "Alberta",
+          "low": 17,
+          "median": 22,
+          "high": 35.9,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "british-columbia": {
+          "name": "British Columbia",
+          "region": "British Columbia",
+          "low": 18.25,
+          "median": 24,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "manitoba": {
+          "name": "Manitoba",
+          "region": "Manitoba",
+          "low": 16,
+          "median": 21.75,
+          "high": 35.9,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "new-brunswick": {
+          "name": "New Brunswick",
+          "region": "New Brunswick",
+          "low": 15.9,
+          "median": 20,
+          "high": 31.73,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "newfoundland-and-labrador": {
+          "name": "Newfoundland and Labrador",
+          "region": "Newfoundland and Labrador",
+          "low": 16.35,
+          "median": 19.71,
+          "high": 30,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "northwest-territories": {
+          "name": "Northwest Territories",
+          "region": "Northwest Territories",
+          "low": 16.95,
+          "median": 25.22,
+          "high": 42.85,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "nova-scotia": {
+          "name": "Nova Scotia",
+          "region": "Nova Scotia",
+          "low": 16.75,
+          "median": 20.19,
+          "high": 30.54,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "nunavut": {
+          "name": "Nunavut",
+          "region": "Nunavut",
+          "low": 19.75,
+          "median": 22.93,
+          "high": 32,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "ontario": {
+          "name": "Ontario",
+          "region": "Ontario",
+          "low": 17.6,
+          "median": 21.5,
+          "high": 38.46,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "prince-edward-island": {
+          "name": "Prince Edward Island",
+          "region": "Prince Edward Island",
+          "low": 17,
+          "median": 21.35,
+          "high": 31.25,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "quebec": {
+          "name": "Quebec",
+          "region": "Quebec",
+          "low": 16.6,
+          "median": 22,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "saskatchewan": {
+          "name": "Saskatchewan",
+          "region": "Saskatchewan",
+          "low": 15.35,
+          "median": 20.67,
+          "high": 37.5,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "yukon-territory": {
+          "name": "Yukon Territory",
+          "region": "Yukon Territory",
+          "low": 19.65,
+          "median": 27.79,
+          "high": 37.05,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "athabasca-grande-prairie-peace-river-region": {
+          "name": "Athabasca–Grande Prairie–Peace River Region",
+          "region": "Athabasca–Grande Prairie–Peace River Region",
+          "low": 17.65,
+          "median": 21,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "banff-jasper-rocky-mountain-house-region": {
+          "name": "Banff–Jasper–Rocky Mountain House Region",
+          "region": "Banff–Jasper–Rocky Mountain House Region",
+          "low": 17.65,
+          "median": 21,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "calgary-region": {
+          "name": "Calgary Region",
+          "region": "Calgary Region",
+          "low": 17,
+          "median": 22,
+          "high": 35.9,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "camrose-drumheller-region": {
+          "name": "Camrose–Drumheller Region",
+          "region": "Camrose–Drumheller Region",
+          "low": 16.25,
+          "median": 20.5,
+          "high": 28,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "edmonton-region": {
+          "name": "Edmonton Region",
+          "region": "Edmonton Region",
+          "low": 16.83,
+          "median": 23,
+          "high": 33.33,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "lethbridge-medicine-hat-region": {
+          "name": "Lethbridge–Medicine Hat Region",
+          "region": "Lethbridge–Medicine Hat Region",
+          "low": 15,
+          "median": 22,
+          "high": 36.06,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "red-deer-region": {
+          "name": "Red Deer Region",
+          "region": "Red Deer Region",
+          "low": 16,
+          "median": 21,
+          "high": 32.5,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "wood-buffalo-cold-lake-region": {
+          "name": "Wood Buffalo–Cold Lake Region",
+          "region": "Wood Buffalo–Cold Lake Region",
+          "low": 18,
+          "median": 22,
+          "high": 30,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "canada": {
+          "name": "Canada",
+          "region": "Canada",
+          "low": 16.55,
+          "median": 22,
+          "high": 36.06,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "cariboo-region": {
+          "name": "Cariboo Region",
+          "region": "Cariboo Region",
+          "low": 18.25,
+          "median": 24,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "kootenay-region": {
+          "name": "Kootenay Region",
+          "region": "Kootenay Region",
+          "low": 18.25,
+          "median": 24,
+          "high": 35,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "lower-mainland-southwest-region": {
+          "name": "Lower Mainland–Southwest Region",
+          "region": "Lower Mainland–Southwest Region",
+          "low": 18.25,
+          "median": 24.04,
+          "high": 35.58,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "nechako-region": {
+          "name": "Nechako Region",
+          "region": "Nechako Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "north-coast-region": {
+          "name": "North Coast Region",
+          "region": "North Coast Region",
+          "low": 18.83,
+          "median": 23.51,
+          "high": 36.6,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "northeast-region": {
+          "name": "Northeast Region",
+          "region": "Northeast Region",
+          "low": 18.57,
+          "median": 22.48,
+          "high": 45.55,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "thompson-okanagan-region": {
+          "name": "Thompson–Okanagan Region",
+          "region": "Thompson–Okanagan Region",
+          "low": 18.74,
+          "median": 22.91,
+          "high": 32.69,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "vancouver-island-and-coast-region": {
+          "name": "Vancouver Island and Coast Region",
+          "region": "Vancouver Island and Coast Region",
+          "low": 18.25,
+          "median": 25,
+          "high": 35.26,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "interlake-region": {
+          "name": "Interlake Region",
+          "region": "Interlake Region",
+          "low": 16,
+          "median": 21.75,
+          "high": 35.9,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "north-central-region": {
+          "name": "North Central Region",
+          "region": "North Central Region",
+          "low": 16,
+          "median": 20,
+          "high": 29.45,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "north-region": {
+          "name": "North Region",
+          "region": "North Region",
+          "low": 16,
+          "median": 22,
+          "high": 43.27,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "parklands-region": {
+          "name": "Parklands Region",
+          "region": "Parklands Region",
+          "low": 16,
+          "median": 22,
+          "high": 43.27,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "south-central-region": {
+          "name": "South Central Region",
+          "region": "South Central Region",
+          "low": 16,
+          "median": 20,
+          "high": 29.45,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southeast-region": {
+          "name": "Southeast Region",
+          "region": "Southeast Region",
+          "low": 16.25,
+          "median": 19,
+          "high": 40.87,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southwest-region": {
+          "name": "Southwest Region",
+          "region": "Southwest Region",
+          "low": 16,
+          "median": 21.5,
+          "high": 31.25,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "winnipeg-region": {
+          "name": "Winnipeg Region",
+          "region": "Winnipeg Region",
+          "low": 16,
+          "median": 22.12,
+          "high": 35.9,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "campbellton-miramichi-region": {
+          "name": "Campbellton–Miramichi Region",
+          "region": "Campbellton–Miramichi Region",
+          "low": 16.25,
+          "median": 20,
+          "high": 30,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "edmundston-woodstock-region": {
+          "name": "Edmundston–Woodstock Region",
+          "region": "Edmundston–Woodstock Region",
+          "low": 16.35,
+          "median": 19.66,
+          "high": 28.85,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "fredericton-oromocto": {
+          "name": "Fredericton–Oromocto",
+          "region": "Fredericton–Oromocto",
+          "low": 15.9,
+          "median": 20.89,
+          "high": 32.21,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "moncton-richibucto-region": {
+          "name": "Moncton–Richibucto Region",
+          "region": "Moncton–Richibucto Region",
+          "low": 16.25,
+          "median": 20.55,
+          "high": 32,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "saint-john-st-stephen-region": {
+          "name": "Saint John–St. Stephen Region",
+          "region": "Saint John–St. Stephen Region",
+          "low": 15.9,
+          "median": 20,
+          "high": 31.73,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "avalon-peninsula-region": {
+          "name": "Avalon Peninsula Region",
+          "region": "Avalon Peninsula Region",
+          "low": 16.35,
+          "median": 19.75,
+          "high": 31.25,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "notre-dame-central-bonavista-bay-region": {
+          "name": "Notre Dame-Central-Bonavista Bay Region",
+          "region": "Notre Dame-Central-Bonavista Bay Region",
+          "low": 16.35,
+          "median": 19.4,
+          "high": 25,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "south-coast-burin-peninsula-region": {
+          "name": "South Coast–Burin Peninsula Region",
+          "region": "South Coast–Burin Peninsula Region",
+          "low": 16.35,
+          "median": 19.4,
+          "high": 25,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "west-coast-northern-peninsula-labrador-region": {
+          "name": "West Coast–Northern Peninsula–Labrador Region",
+          "region": "West Coast–Northern Peninsula–Labrador Region",
+          "low": 16.35,
+          "median": 21.98,
+          "high": 32,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "annapolis-valley-region": {
+          "name": "Annapolis Valley Region",
+          "region": "Annapolis Valley Region",
+          "low": 16.75,
+          "median": 18.6,
+          "high": 35.9,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "cape-breton-region": {
+          "name": "Cape Breton Region",
+          "region": "Cape Breton Region",
+          "low": 16.75,
+          "median": 20,
+          "high": 27,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "halifax-region": {
+          "name": "Halifax Region",
+          "region": "Halifax Region",
+          "low": 16.75,
+          "median": 21.8,
+          "high": 31.25,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "north-shore-region": {
+          "name": "North Shore Region",
+          "region": "North Shore Region",
+          "low": 16.75,
+          "median": 20,
+          "high": 26.25,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "southern-region": {
+          "name": "Southern Region",
+          "region": "Southern Region",
+          "low": 17,
+          "median": 20,
+          "high": 24.98,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "hamilton-niagara-peninsula-region": {
+          "name": "Hamilton–Niagara Peninsula Region",
+          "region": "Hamilton–Niagara Peninsula Region",
+          "low": 17.6,
+          "median": 21,
+          "high": 39.38,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kingston-pembroke-region": {
+          "name": "Kingston–Pembroke Region",
+          "region": "Kingston–Pembroke Region",
+          "low": 17.6,
+          "median": 20.1,
+          "high": 28.85,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kitchener-waterloo-barrie-region": {
+          "name": "Kitchener–Waterloo–Barrie Region",
+          "region": "Kitchener–Waterloo–Barrie Region",
+          "low": 17.6,
+          "median": 19.36,
+          "high": 33.08,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "london-region": {
+          "name": "London Region",
+          "region": "London Region",
+          "low": 17.6,
+          "median": 21,
+          "high": 33.65,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "muskoka-kawarthas-region": {
+          "name": "Muskoka–Kawarthas Region",
+          "region": "Muskoka–Kawarthas Region",
+          "low": 17.6,
+          "median": 20,
+          "high": 38.46,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northwest-region": {
+          "name": "Northwest Region",
+          "region": "Northwest Region",
+          "low": 17.6,
+          "median": 21.9,
+          "high": 37.18,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "ottawa-region": {
+          "name": "Ottawa Region",
+          "region": "Ottawa Region",
+          "low": 17.6,
+          "median": 21,
+          "high": 34.93,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "stratford-bruce-peninsula-region": {
+          "name": "Stratford–Bruce Peninsula Region",
+          "region": "Stratford–Bruce Peninsula Region",
+          "low": 18,
+          "median": 21,
+          "high": 33.65,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "toronto-region": {
+          "name": "Toronto Region",
+          "region": "Toronto Region",
+          "low": 17.6,
+          "median": 23,
+          "high": 42.31,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "windsor-sarnia-region": {
+          "name": "Windsor-Sarnia Region",
+          "region": "Windsor-Sarnia Region",
+          "low": 17.6,
+          "median": 21,
+          "high": 36,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northern-region": {
+          "name": "Northern Region",
+          "region": "Northern Region",
+          "low": 15.35,
+          "median": 21,
+          "high": 32.5,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "prince-albert-region": {
+          "name": "Prince Albert Region",
+          "region": "Prince Albert Region",
+          "low": 15.35,
+          "median": 21,
+          "high": 32.5,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "regina-moose-mountain-region": {
+          "name": "Regina–Moose Mountain Region",
+          "region": "Regina–Moose Mountain Region",
+          "low": 15.35,
+          "median": 20.67,
+          "high": 37.5,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "saskatoon-biggar-region": {
+          "name": "Saskatoon–Biggar Region",
+          "region": "Saskatoon–Biggar Region",
+          "low": 15.35,
+          "median": 22,
+          "high": 38.46,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "swift-current-moose-jaw-region": {
+          "name": "Swift Current–Moose Jaw Region",
+          "region": "Swift Current–Moose Jaw Region",
+          "low": 16,
+          "median": 21.25,
+          "high": 40.87,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "yorkton-melville-region": {
+          "name": "Yorkton–Melville Region",
+          "region": "Yorkton–Melville Region",
+          "low": 16.72,
+          "median": 21.46,
+          "high": 38.46,
+          "published": true,
+          "jurisdiction": "SK"
+        }
+      },
+      "jobbank_updated": "November 19, 2025",
+      "sources": [
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/ca",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/AB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/BC",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/MB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/NB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/NL",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/NS",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/ON",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/PE",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/SK",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/NT",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/NU",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/16400/YT"
+      ]
+    },
+    "92012": {
+      "id": "9642",
+      "title": "Food and beverage processing supervisor",
+      "teer": 2,
+      "archetype": "adjacent to 12013 — production-floor supervision; NOT 62020 food service",
+      "noc": "92012",
+      "regions": {
+        "alberta": {
+          "name": "Alberta",
+          "region": "Alberta",
+          "low": 22.72,
+          "median": 30.55,
+          "high": 40.2,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "british-columbia": {
+          "name": "British Columbia",
+          "region": "British Columbia",
+          "low": 20,
+          "median": 27,
+          "high": 37,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "manitoba": {
+          "name": "Manitoba",
+          "region": "Manitoba",
+          "low": 19.25,
+          "median": 28.36,
+          "high": 67.67,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "new-brunswick": {
+          "name": "New Brunswick",
+          "region": "New Brunswick",
+          "low": 20,
+          "median": 25,
+          "high": 37.02,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "newfoundland-and-labrador": {
+          "name": "Newfoundland and Labrador",
+          "region": "Newfoundland and Labrador",
+          "low": 18.45,
+          "median": 27.78,
+          "high": 31.35,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "northwest-territories": {
+          "name": "Northwest Territories",
+          "region": "Northwest Territories",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "nova-scotia": {
+          "name": "Nova Scotia",
+          "region": "Nova Scotia",
+          "low": 19.23,
+          "median": 24,
+          "high": 37.82,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "nunavut": {
+          "name": "Nunavut",
+          "region": "Nunavut",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "ontario": {
+          "name": "Ontario",
+          "region": "Ontario",
+          "low": 20,
+          "median": 29,
+          "high": 48.08,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "prince-edward-island": {
+          "name": "Prince Edward Island",
+          "region": "Prince Edward Island",
+          "low": 19.23,
+          "median": 24,
+          "high": 37.82,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "quebec": {
+          "name": "Quebec",
+          "region": "Quebec",
+          "low": 22.37,
+          "median": 28.95,
+          "high": 42.07,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "saskatchewan": {
+          "name": "Saskatchewan",
+          "region": "Saskatchewan",
+          "low": 22,
+          "median": 34.62,
+          "high": 47.12,
+          "published": true,
+          "jurisdiction": "ca"
+        },
+        "yukon-territory": {
+          "name": "Yukon Territory",
+          "region": "Yukon Territory",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ca"
+        },
+        "athabasca-grande-prairie-peace-river-region": {
+          "name": "Athabasca–Grande Prairie–Peace River Region",
+          "region": "Athabasca–Grande Prairie–Peace River Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "banff-jasper-rocky-mountain-house-region": {
+          "name": "Banff–Jasper–Rocky Mountain House Region",
+          "region": "Banff–Jasper–Rocky Mountain House Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "calgary-region": {
+          "name": "Calgary Region",
+          "region": "Calgary Region",
+          "low": 23.51,
+          "median": 29.71,
+          "high": 40.19,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "camrose-drumheller-region": {
+          "name": "Camrose–Drumheller Region",
+          "region": "Camrose–Drumheller Region",
+          "low": 26.07,
+          "median": 33.37,
+          "high": 44.84,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "edmonton-region": {
+          "name": "Edmonton Region",
+          "region": "Edmonton Region",
+          "low": 24.28,
+          "median": 30.81,
+          "high": 39.73,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "lethbridge-medicine-hat-region": {
+          "name": "Lethbridge–Medicine Hat Region",
+          "region": "Lethbridge–Medicine Hat Region",
+          "low": 24.64,
+          "median": 30.89,
+          "high": 40.33,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "red-deer-region": {
+          "name": "Red Deer Region",
+          "region": "Red Deer Region",
+          "low": 23.68,
+          "median": 28.47,
+          "high": 36.83,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "wood-buffalo-cold-lake-region": {
+          "name": "Wood Buffalo–Cold Lake Region",
+          "region": "Wood Buffalo–Cold Lake Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "AB"
+        },
+        "canada": {
+          "name": "Canada",
+          "region": "Canada",
+          "low": 20.5,
+          "median": 27.5,
+          "high": 45.41,
+          "published": true,
+          "jurisdiction": "AB"
+        },
+        "cariboo-region": {
+          "name": "Cariboo Region",
+          "region": "Cariboo Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "kootenay-region": {
+          "name": "Kootenay Region",
+          "region": "Kootenay Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "lower-mainland-southwest-region": {
+          "name": "Lower Mainland–Southwest Region",
+          "region": "Lower Mainland–Southwest Region",
+          "low": 20,
+          "median": 28,
+          "high": 41.35,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "nechako-region": {
+          "name": "Nechako Region",
+          "region": "Nechako Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "north-coast-region": {
+          "name": "North Coast Region",
+          "region": "North Coast Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "northeast-region": {
+          "name": "Northeast Region",
+          "region": "Northeast Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "BC"
+        },
+        "thompson-okanagan-region": {
+          "name": "Thompson–Okanagan Region",
+          "region": "Thompson–Okanagan Region",
+          "low": 24.04,
+          "median": 27.88,
+          "high": 27.88,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "vancouver-island-and-coast-region": {
+          "name": "Vancouver Island and Coast Region",
+          "region": "Vancouver Island and Coast Region",
+          "low": 22.52,
+          "median": 27.06,
+          "high": 37.57,
+          "published": true,
+          "jurisdiction": "BC"
+        },
+        "interlake-region": {
+          "name": "Interlake Region",
+          "region": "Interlake Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "north-central-region": {
+          "name": "North Central Region",
+          "region": "North Central Region",
+          "low": 24.04,
+          "median": 31,
+          "high": 67.67,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "north-region": {
+          "name": "North Region",
+          "region": "North Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "parklands-region": {
+          "name": "Parklands Region",
+          "region": "Parklands Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "MB"
+        },
+        "south-central-region": {
+          "name": "South Central Region",
+          "region": "South Central Region",
+          "low": 24.04,
+          "median": 31,
+          "high": 67.67,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southeast-region": {
+          "name": "Southeast Region",
+          "region": "Southeast Region",
+          "low": 18.91,
+          "median": 25.21,
+          "high": 29,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "southwest-region": {
+          "name": "Southwest Region",
+          "region": "Southwest Region",
+          "low": 20,
+          "median": 26.92,
+          "high": 42.5,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "winnipeg-region": {
+          "name": "Winnipeg Region",
+          "region": "Winnipeg Region",
+          "low": 16,
+          "median": 26.44,
+          "high": 72.12,
+          "published": true,
+          "jurisdiction": "MB"
+        },
+        "campbellton-miramichi-region": {
+          "name": "Campbellton–Miramichi Region",
+          "region": "Campbellton–Miramichi Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NB"
+        },
+        "edmundston-woodstock-region": {
+          "name": "Edmundston–Woodstock Region",
+          "region": "Edmundston–Woodstock Region",
+          "low": 15.9,
+          "median": 25,
+          "high": 34.52,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "fredericton-oromocto": {
+          "name": "Fredericton–Oromocto",
+          "region": "Fredericton–Oromocto",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NB"
+        },
+        "moncton-richibucto-region": {
+          "name": "Moncton–Richibucto Region",
+          "region": "Moncton–Richibucto Region",
+          "low": 20,
+          "median": 25,
+          "high": 37.02,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "saint-john-st-stephen-region": {
+          "name": "Saint John–St. Stephen Region",
+          "region": "Saint John–St. Stephen Region",
+          "low": 20,
+          "median": 25,
+          "high": 37.02,
+          "published": true,
+          "jurisdiction": "NB"
+        },
+        "avalon-peninsula-region": {
+          "name": "Avalon Peninsula Region",
+          "region": "Avalon Peninsula Region",
+          "low": 23.04,
+          "median": 28.86,
+          "high": 43,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "notre-dame-central-bonavista-bay-region": {
+          "name": "Notre Dame-Central-Bonavista Bay Region",
+          "region": "Notre Dame-Central-Bonavista Bay Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "NL"
+        },
+        "south-coast-burin-peninsula-region": {
+          "name": "South Coast–Burin Peninsula Region",
+          "region": "South Coast–Burin Peninsula Region",
+          "low": 20.46,
+          "median": 24.28,
+          "high": 34.53,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "west-coast-northern-peninsula-labrador-region": {
+          "name": "West Coast–Northern Peninsula–Labrador Region",
+          "region": "West Coast–Northern Peninsula–Labrador Region",
+          "low": 23.59,
+          "median": 27.9,
+          "high": 38.74,
+          "published": true,
+          "jurisdiction": "NL"
+        },
+        "annapolis-valley-region": {
+          "name": "Annapolis Valley Region",
+          "region": "Annapolis Valley Region",
+          "low": 21.53,
+          "median": 24.42,
+          "high": 32.81,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "cape-breton-region": {
+          "name": "Cape Breton Region",
+          "region": "Cape Breton Region",
+          "low": 20.97,
+          "median": 24.72,
+          "high": 33.11,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "halifax-region": {
+          "name": "Halifax Region",
+          "region": "Halifax Region",
+          "low": 20.68,
+          "median": 25.13,
+          "high": 33.14,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "north-shore-region": {
+          "name": "North Shore Region",
+          "region": "North Shore Region",
+          "low": 22.15,
+          "median": 27.97,
+          "high": 35.59,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "southern-region": {
+          "name": "Southern Region",
+          "region": "Southern Region",
+          "low": 22.9,
+          "median": 26.53,
+          "high": 39.18,
+          "published": true,
+          "jurisdiction": "NS"
+        },
+        "hamilton-niagara-peninsula-region": {
+          "name": "Hamilton–Niagara Peninsula Region",
+          "region": "Hamilton–Niagara Peninsula Region",
+          "low": 22,
+          "median": 30.29,
+          "high": 45.67,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kingston-pembroke-region": {
+          "name": "Kingston–Pembroke Region",
+          "region": "Kingston–Pembroke Region",
+          "low": 23.59,
+          "median": 31.39,
+          "high": 39.89,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "kitchener-waterloo-barrie-region": {
+          "name": "Kitchener–Waterloo–Barrie Region",
+          "region": "Kitchener–Waterloo–Barrie Region",
+          "low": 20,
+          "median": 31,
+          "high": 49.04,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "london-region": {
+          "name": "London Region",
+          "region": "London Region",
+          "low": 21.5,
+          "median": 28.66,
+          "high": 51.29,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "muskoka-kawarthas-region": {
+          "name": "Muskoka–Kawarthas Region",
+          "region": "Muskoka–Kawarthas Region",
+          "low": 24.48,
+          "median": 30.89,
+          "high": 41.65,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northwest-region": {
+          "name": "Northwest Region",
+          "region": "Northwest Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "ON"
+        },
+        "ottawa-region": {
+          "name": "Ottawa Region",
+          "region": "Ottawa Region",
+          "low": 23.24,
+          "median": 28.88,
+          "high": 41.16,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "stratford-bruce-peninsula-region": {
+          "name": "Stratford–Bruce Peninsula Region",
+          "region": "Stratford–Bruce Peninsula Region",
+          "low": 24.57,
+          "median": 30.65,
+          "high": 43.18,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "toronto-region": {
+          "name": "Toronto Region",
+          "region": "Toronto Region",
+          "low": 20,
+          "median": 29,
+          "high": 48.08,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "windsor-sarnia-region": {
+          "name": "Windsor-Sarnia Region",
+          "region": "Windsor-Sarnia Region",
+          "low": 24.24,
+          "median": 31.05,
+          "high": 40.62,
+          "published": true,
+          "jurisdiction": "ON"
+        },
+        "northern-region": {
+          "name": "Northern Region",
+          "region": "Northern Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        },
+        "prince-albert-region": {
+          "name": "Prince Albert Region",
+          "region": "Prince Albert Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        },
+        "regina-moose-mountain-region": {
+          "name": "Regina–Moose Mountain Region",
+          "region": "Regina–Moose Mountain Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        },
+        "saskatoon-biggar-region": {
+          "name": "Saskatoon–Biggar Region",
+          "region": "Saskatoon–Biggar Region",
+          "low": 22,
+          "median": 34.62,
+          "high": 47.12,
+          "published": true,
+          "jurisdiction": "SK"
+        },
+        "swift-current-moose-jaw-region": {
+          "name": "Swift Current–Moose Jaw Region",
+          "region": "Swift Current–Moose Jaw Region",
+          "low": null,
+          "median": null,
+          "high": null,
+          "published": false,
+          "jurisdiction": "SK"
+        },
+        "yorkton-melville-region": {
+          "name": "Yorkton–Melville Region",
+          "region": "Yorkton–Melville Region",
+          "low": 22,
+          "median": 34.62,
+          "high": 47.12,
+          "published": true,
+          "jurisdiction": "SK"
+        }
+      },
+      "jobbank_updated": "November 19, 2025",
+      "sources": [
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/ca",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/AB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/BC",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/MB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/NB",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/NL",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/NS",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/ON",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/PE",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/SK",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/NT",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/NU",
+        "https://www.jobbank.gc.ca/marketreport/wages-occupation/9642/YT"
+      ]
+    }
+  }
+}

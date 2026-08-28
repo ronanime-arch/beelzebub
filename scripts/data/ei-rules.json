@@ -1,0 +1,120 @@
+{
+  "as_of": "2026-08-12",
+  "jurisdiction": "CA-federal",
+  "scope": "Только те вопросы, которые реально возникли в этом поиске: цикл и срок отчёта, форма отчёта, журнал поиска работы, деньги при увольнении, дни болезни. Всё остальное — см. not_covered.",
+  "sources": {
+    "EIA": {
+      "title": "Employment Insurance Act, S.C. 1996, c. 23",
+      "base_url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/"
+    },
+    "EIR": {
+      "title": "Employment Insurance Regulations, SOR/96-332",
+      "base_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/"
+    }
+  },
+  "rules": [
+    {
+      "id": "report-unit-and-period",
+      "topics": ["период", "цикл", "одна неделя", "две недели", "как часто", "cadence", "period", "weekly", "biweekly"],
+      "question": "Почему период отчёта может быть одна неделя, а не две?",
+      "answer": "ЦИТАТА: юридическая единица требования — ОДНА неделя, закон говорит о claim for benefits «for a week of unemployment». ВЫВОД (не норма, а чтение цитаты): раз единица недельная, а нормы про двухнедельный отчёт в тексте нет вообще, двухнедельный отчёт — это административная группировка, и период в одну неделю сам по себе не аномалия. ПОЧЕМУ сместился именно твой цикл — из опубликованных правил не выводится, это claim-specific (см. claim_specific).",
+      "verbatim": "a claim for benefits for a week of unemployment in a benefit period shall be made by a claimant within three weeks after the week for which benefits are claimed",
+      "cite": "EIR s. 26(1)",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/FullText.html",
+      "verified": true,
+      "as_of": "2026-08-12"
+    },
+    {
+      "id": "report-deadline",
+      "topics": ["срок", "опоздал", "дедлайн", "три недели", "deadline", "late", "three weeks"],
+      "question": "Какой крайний срок подачи отчёта?",
+      "answer": "Требование за неделю подаётся в течение ТРЁХ недель после той недели, за которую заявлено. Отдельное правило: если требований не подавалось четыре недели подряд и больше, первое требование после перерыва подаётся в течение ОДНОЙ недели после соответствующей недели. Это законный срок; отдельно от него система Internet Reporting может не принимать отчёт раньше своей даты открытия — ранняя граница и поздняя граница это разные вещи.",
+      "verbatim": "s. 26(1): «a claim for benefits for a week of unemployment in a benefit period shall be made by a claimant within three weeks after the week for which benefits are claimed» || s. 26(2): «Where a claimant has not made a claim for benefits for four or more consecutive weeks, the first claim for benefits after that period for a week of unemployment shall be made within one week after the week for which benefits are claimed»",
+      "cite": "EIR s. 26(1), 26(2)",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/FullText.html",
+      "verified": true,
+      "as_of": "2026-08-12"
+    },
+    {
+      "id": "report-form",
+      "topics": ["форма", "как подавать", "form", "manner", "submit"],
+      "question": "В какой форме подаётся требование?",
+      "answer": "По форме, выданной или одобренной Комиссией, в порядке, установленном её инструкциями, и в предписанный срок. То есть содержание экрана Internet Reporting Service — это и есть «instructions of the Commission»: что он показывает про даты, то и обязывает.",
+      "verbatim": "A claim for benefits shall be made by completing a form supplied or approved by the Commission, in the manner set out in instructions of the Commission.",
+      "cite": "EIA s. 50(3), 50(4)",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-50.html",
+      "verified": true,
+      "as_of": "2026-08-12"
+    },
+    {
+      "id": "additional-information",
+      "topics": ["запросили документы", "дополнительная информация", "проверка", "additional information", "audit"],
+      "question": "Могут ли потребовать дополнительную информацию в любой момент?",
+      "answer": "Да, в любое время. Комиссия также вправе потребовать личной явки для подачи требования или предоставления информации.",
+      "verbatim": "The Commission may at any time require a claimant to provide additional information about their claim for benefits.",
+      "cite": "EIA s. 50(5), 50(6)",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-50.html",
+      "verified": true,
+      "as_of": "2026-08-12"
+    },
+    {
+      "id": "job-search-log",
+      "topics": ["журнал", "поиск работы", "сдавать", "job search", "log", "proof", "efforts"],
+      "question": "Журнал поиска работы сдают или держат у себя?",
+      "answer": "Держат у себя и предъявляют, когда потребуют: закон даёт Комиссии право ПОТРЕБОВАТЬ доказательство усилий, а не обязывает сдавать журнал по умолчанию. Усилия считаются reasonable and customary, если они sustained, направлены на получение подходящей работы и состоят из перечисленных видов активности (девять пунктов ниже). Подача заявки и обращение к работодателю входят в перечень явно.",
+      "verbatim": "(i) assessing employment opportunities, (ii) preparing a resumé or cover letter, (iii) registering for job search tools or with electronic job banks, (iv) attending job search workshops or job fairs, (v) networking, (vi) contacting prospective employers, (vii) submitting job applications, (viii) attending interviews, (ix) undergoing evaluations of competencies",
+      "cite": "EIA s. 50(8); EIR s. 9.001(a)-(c)",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/section-9.001.html",
+      "verified": true,
+      "as_of": "2026-08-12"
+    },
+    {
+      "id": "separation-earnings",
+      "topics": ["выходное", "pay in lieu", "vacation", "отпускные", "увольнение", "severance", "other money", "allocation"],
+      "question": "Как учитываются деньги, полученные при увольнении?",
+      "answer": "Все заработки, выплаченные или подлежащие выплате ПО ПРИЧИНЕ увольнения или сокращения, распределяются на недели, начиная с недели увольнения (s. 36(9)). Отпускные, выплаченные НЕ по причине увольнения, распределяются по отдельному правилу (s. 36(8)). Отдельной строки «pay in lieu of notice» в регламенте нет — она попадает под общее правило s. 36(9). ВАЖНО: распределение и вычет — разные вещи; сообщать деньги обязательно в любом случае.",
+      "verbatim": "all earnings paid or payable to a claimant by reason of a lay-off or separation from an employment shall … be allocated to a number of weeks that begins with the week of the lay-off or separation",
+      "cite": "EIR s. 36(8), 36(9)",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-96-332/section-36.html",
+      "verified": true,
+      "as_of": "2026-08-12"
+    },
+    {
+      "id": "temporary-measure-separation-money",
+      "topics": ["временная мера", "не вычитают", "temporary measure", "not deducted"],
+      "question": "Правда ли, что деньги при увольнении временно не вычитают из пособия?",
+      "answer": "НЕ ПОДТВЕРЖДЕНО первоисточником. Запись взята из data/ei-reports.md: при claim/allocation между 2025-03-30 и 2026-10-11 деньги при увольнении не вычитаются из пособия, но сообщать их всё равно обязательно. Найти это в тексте EIA/EIR не удалось — временные меры живут в отдельных поправках. Ссылаться на это как на правило нельзя; проверять на линии.",
+      "verbatim": null,
+      "cite": "data/ei-reports.md (пользовательская запись)",
+      "url": null,
+      "verified": false,
+      "as_of": "2026-08-12"
+    },
+    {
+      "id": "illness-days",
+      "topics": ["болезнь", "болел", "illness", "sick", "availability", "доступность"],
+      "question": "Что значит отметить дни болезни в отчёте?",
+      "answer": "За рабочий день пособие не полагается, если заявитель не докажет одно из двух: либо что он capable of and available for work и не смог найти подходящую работу, либо что он не мог работать из-за prescribed illness/injury/quarantine И был бы доступен для работы, если бы не это. То есть отметка болезни переводит день из первой корзины во вторую, а не «обнуляет» его автоматически. Как это отразится на выплате за конкретные дни — расчётный вопрос, он в not_covered.",
+      "verbatim": "unable to work because of a prescribed illness, injury or quarantine, and that the claimant would otherwise be available for work",
+      "cite": "EIA s. 18(1)(a), 18(1)(b)",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-18.html",
+      "verified": true,
+      "as_of": "2026-08-12"
+    }
+  ],
+  "claim_specific": [
+    "Почему МОЙ цикл отчётности сместился с двух недель на одну — из опубликованных правил не выводится.",
+    "Дата следующего отчёта и время открытия окна — только экран Internet Reporting Service или линия.",
+    "Обработан ли конкретный отчёт, снята ли блокировка — только линия или экран.",
+    "Точные суммы из ROE — только ROE или линия.",
+    "Сколько именно заплатят за конкретную неделю — только линия."
+  ],
+  "not_covered": [
+    "Расчёт размера пособия (benefit rate, weeks of entitlement, best weeks).",
+    "Арифметика allocation: на сколько недель разложится конкретная сумма.",
+    "Allowable earnings / working while on claim — правило заработка во время получения пособия.",
+    "Решения о disentitlement и disqualification, штрафы, переплаты.",
+    "Апелляции и пересмотр решений.",
+    "Провинциальные программы и ESA — это другой закон."
+  ]
+}
