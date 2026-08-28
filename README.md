@@ -2,6 +2,8 @@
 
 Twenty-two command-line tools for working with Canadian job postings: NOC and TEER classification, Express Entry eligibility, wage bands, ATS extraction, queue triage. No LLM calls, no API keys, no accounts — every one of them answers its question from a page fetch or from data already on disk.
 
+**Most of these are add-ons to [career-ops](https://github.com/santifer/career-ops)**, an open-source job-search system: they read the files it keeps — the pending queue, the application tracker, the profile — so they belong inside that checkout. Five work on their own, with nothing but Node: `wage-check`, `relocation-cost`, `ei-check`, and `jobbank-prescreen` / `jobbank-validthrough` when given a `--url`.
+
 They were written against live postings over several months, and each exists because something went wrong without it. The comments say which mistake, and on what date. That is the useful part: a filter that looks reasonable and quietly drops the postings you were looking for is worth more as a documented failure than as clean code.
 
 ## The organising constraint
@@ -52,7 +54,7 @@ It is a **report, never a gate**. `verdict: fail` means a stated requirement con
 node scripts/jobbank-local.mjs --postal M5V3L9 --radius 10 --prescreen
 ```
 
-`--radius` is in kilometres and defaults to 5. Job Bank honours a fixed set of radii rather than any number: **5 and 10 are confirmed to work, and no other value between 1 and 10 is** — an unsupported radius is ignored silently, so you get a count for some other radius and nothing tells you. Radii above 10 are untested. The script warns when you pass anything other than 5 or 10. Remote postings are included by default, because a radius search drops them otherwise; `--no-remote` turns that off. `--all-sources` lifts the filter that hides postings relayed from indeed.com. "Already seen" is judged against your tracker, your reports and this tool's own earlier output, so a posting you have already decided on is not prescreened again.
+`--radius` is in kilometres and defaults to 5. Job Bank steps it in **multiples of 5, from 5 to 500 km** — anything else is ignored silently rather than rejected, so you get a count for some other radius and nothing tells you. The script warns when the value is not a multiple of 5 in range. Remote postings are included by default, because a radius search drops them otherwise; `--no-remote` turns that off. `--all-sources` lifts the filter that hides postings relayed from indeed.com. "Already seen" is judged against your tracker, your reports and this tool's own earlier output, so a posting you have already decided on is not prescreened again.
 
 **`jobbank-gates.mjs`** — deterministic check of hard gates from your profile against Job Bank's structured fields.
 
