@@ -26,6 +26,31 @@ There is a fourth saving that is not about tokens: **an agent's attention.** A q
 
 None of this replaces the model's actual job — judging fit, weighing trade-offs, writing to a person. It removes the part that was never judgment in the first place.
 
+## Filters: what judges you, and how to turn it off
+
+**Read this before trusting any verdict.** These tools were written for one real search, and a filter that fits its author fits nobody else. A confident `hard-fail` on a posting you could have taken looks exactly like the tool working — which is the failure mode to watch for.
+
+Everything personal has been pulled out into one place per tool, and the defaults now judge as little as possible. Nothing here rejects a posting on a criterion you did not set:
+
+| Tool | What it can rule out | Where to set it |
+|---|---|---|
+| `jobbank-gates` | language, driving licence, heavy lifting, province, TEER band, supervision, years of experience | the `PROFILE` block at the top of the file |
+| `jobbank-prescreen` | TEER band, years of experience | `--teer 2,3` and `--max-experience N`; defaults to TEER 0-3 |
+| `soft-requirements` | postings whose text states a hard requirement | the `TRIGGERS`, `SIGNALS` and `CARVE_OUTS` word lists |
+| `queue-screen`, `scan-ats-screened` | same, via that predicate | as above |
+| `queue-brief` | nothing — it only labels | `HEURISTIC`, empty by design |
+| `queue-order` | nothing — it only sorts | the city coordinate table |
+
+Three things worth knowing about the defaults:
+
+**TEER band.** Express Entry counts TEER 0-3, and that is what the tools default to. Narrow it only if your language level does not clear TEER 0/1, which require CLB 7 — then `--teer 2,3` is the honest band for you, and a lie for the next person. TEER 4/5 never counts, whatever you pass.
+
+**Gates are off until you switch them on.** In `jobbank-gates`, `hasDrivingLicence`, `heavyLiftingOk` and `hasSupervisorTitle` are `null` by default, and `languagesNotSpoken` and `provincesExcluded` are empty. A gate in that state reports what the posting says and passes it. Set `hasDrivingLicence: false` and postings demanding a licence start failing — which is right for you and wrong for a driver.
+
+**Delete what can never apply.** If you speak French, or you drive, or you live in the province a gate excludes, remove that gate's block rather than leaving it configured to `null`. A gate that cannot fire is a gate that will confuse whoever reads the code next — including you, in six months.
+
+Every tool that filters says so in its own header, with the reasoning and the measurement behind it. None of them writes to your queue or tracker: a `fail` is a recommendation, and the posting stays where it was.
+
 ## Installing
 
 Most of these read the files a [career-ops](https://github.com/santifer/career-ops) install keeps — the pending queue, the tracker, the profile. Clone into that checkout so the paths line up:

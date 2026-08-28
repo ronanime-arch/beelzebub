@@ -30,6 +30,7 @@
  *
  * Usage:
  *   node scripts/jobbank-prescreen.mjs [--url URL]... [--concurrency N] [--json] [--refresh]
+ *                                      [--teer 2,3] [--max-experience N]
  *
  * Pages are cached in batch/jobbank-pages/ for 24 hours; --refresh re-downloads.
  */
@@ -100,13 +101,25 @@ async function fetchPage(url, signal) {
 // because only the former counts toward PR. The wage is still reported as a
 // fact, and the unit-plausibility check still runs — that one is a legitimacy
 // signal (an annual figure misfiled into the hourly field), not a pay filter.
-const EXPERIENCE_YEARS_MAX = 3; // years demanded before it reads as a real bar
-                                // (2 → 3 on 2026-08-03: coordinator and
-                                // supervisor postings routinely ask for 2, and
-                                // failing all of them left nothing to evaluate)
-const TEER_ALLOWED = new Set([2, 3]); // CLB 5 clears CEC for TEER 2/3, not the
-                                      // CLB 7 that TEER 0/1 needs; TEER 4/5
-                                      // does not count toward Express Entry
+// ─── Your thresholds ────────────────────────────────────────────────────────
+// Both are yours to set, and both default to judging as little as possible.
+//
+// TEER: Express Entry counts TEER 0-3, so that is the default. Narrow it with
+// --teer if your language level does not clear TEER 0/1, which need CLB 7 —
+// then `--teer 2,3` is the honest band. TEER 4/5 never counts, whatever you pass.
+//
+// Experience: the number of years demanded before a posting reads as a real bar
+// rather than boilerplate. Set it too low and everything fails: coordinator and
+// supervisor postings routinely ask for 2 years, and failing all of them leaves
+// nothing to evaluate.
+const teerArg = args.indexOf('--teer');
+const TEER_ALLOWED = new Set(
+  teerArg !== -1 && args[teerArg + 1]
+    ? args[teerArg + 1].split(',').map((n) => Number(n.trim())).filter((n) => !Number.isNaN(n))
+    : [0, 1, 2, 3],
+);
+const expArg = args.indexOf('--max-experience');
+const EXPERIENCE_YEARS_MAX = expArg !== -1 && args[expArg + 1] ? Number(args[expArg + 1]) : 3;
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36' };
 

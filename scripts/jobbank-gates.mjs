@@ -92,6 +92,50 @@ function parse(html) {
 
 const PASS = 'pass'; const FAIL = 'fail'; const UNK = 'unknown'; const WATCH = 'watch';
 
+// ─── YOUR FILTERS — read this before trusting a verdict ──────────────────────
+//
+// Everything personal lives here, and nothing else in this file decides anything.
+// A gate runs ONLY when you give it a value: leave a field null or empty and that
+// gate reports what the posting says without judging it.
+//
+// The defaults below judge almost nothing on purpose. A filter that fits its author
+// and nobody else is worse than no filter, because a confident `hard-fail` on a
+// posting you could have taken looks exactly like the tool working.
+//
+// Fill in what applies to you. If a gate can never apply — you drive, you speak
+// French, you live in the province it excludes — delete its block outright.
+const PROFILE = {
+  // Express Entry counts TEER 0-3. Narrow this if your language level does not
+  // clear TEER 0/1, which need CLB 7: then [2, 3] is the honest band.
+  teerAllowed: [0, 1, 2, 3],
+
+  // Languages a posting may require that you do not have. ['french'] is the common
+  // case in Canada. Empty means the language field is reported, never failed.
+  languagesNotSpoken: [],
+
+  // false → a posting requiring a driving licence fails. null → reported only.
+  hasDrivingLicence: null,
+
+  // false → heavy weight-handling fails. null → reported only.
+  heavyLiftingOk: null,
+
+  // Province codes to rule out, e.g. ['QC']. Empty → every province passes.
+  provincesExcluded: [],
+
+  // false → a Supervision section raises a WATCH, as a reminder not to claim a
+  // title you have not held. null → the section is reported without comment.
+  hasSupervisorTitle: null,
+
+  // Years of experience above which a posting is flagged (not failed).
+  experienceWatchYears: 4,
+};
+
+/** Years of experience stated in a Job Bank Experience field, or 0 when unreadable. */
+function expYears(text) {
+  const m = String(text).match(/(\d+)\s*year/i);
+  return m ? Number(m[1]) : 0;
+}
+
 /** Every gate returns a state plus the field quote it rests on. */
 function gates(p) {
   const g = [];
@@ -100,53 +144,64 @@ function gates(p) {
   // 1. TEER. Always available — Job Bank prints the NOC on aggregated pages too.
   if (p.teer === null) {
     g.push({ id: 'TEER', state: UNK, note: 'no NOC found on the page' });
-  } else if (p.teer === 2 || p.teer === 3) {
-    g.push({ id: 'TEER', state: PASS, note: `NOC ${p.noc} · TEER ${p.teer} — counts` });
-  } else if (p.teer === 0 || p.teer === 1) {
-    g.push({ id: 'TEER', state: FAIL, note: `NOC ${p.noc} · TEER ${p.teer} — needs CLB 7, above the profile's language level` });
+  } else if (PROFILE.teerAllowed.includes(p.teer)) {
+    g.push({ id: 'TEER', state: PASS, note: `NOC ${p.noc} · TEER ${p.teer} — inside your band` });
+  } else if (p.teer >= 4) {
+    g.push({ id: 'TEER', state: FAIL, note: `NOC ${p.noc} · TEER ${p.teer} — does not count toward Express Entry at all` });
   } else {
-    g.push({ id: 'TEER', state: FAIL, note: `NOC ${p.noc} · TEER ${p.teer} — does not count toward Express Entry` });
+    g.push({ id: 'TEER', state: FAIL, note: `NOC ${p.noc} · TEER ${p.teer} — outside PROFILE.teerAllowed (TEER 0/1 need CLB 7)` });
   }
 
-  // 2. French. A hard disqualifier when the profile does not have it.
+  // 2. Language. Fails only against PROFILE.languagesNotSpoken.
   const lang = has('Languages');
+  const langRe = PROFILE.languagesNotSpoken.length
+    ? new RegExp(`${PROFILE.languagesNotSpoken.join('|')}|bilingual`, 'i')
+    : null;
   if (!lang) g.push({ id: 'Language', state: UNK, note: 'no Languages field' });
-  else if (/french|français|bilingual/i.test(lang)) g.push({ id: 'Language', state: FAIL, note: `"${lang}" — French is not in the profile` });
+  else if (langRe && langRe.test(lang)) g.push({ id: 'Language', state: FAIL, note: `"${lang}" — listed in PROFILE.languagesNotSpoken` });
   else g.push({ id: 'Language', state: PASS, note: lang });
 
   // 3. Driving. TWO sections are checked: a licence lands under licences or under transport.
   const drive = `${has('Certificates, licences, memberships, and courses')} ${has('Transportation/travel information')}`.trim();
+  const drivingAsked = /driver'?s? licence|driving licence|class [1-5AGDZ]|own vehicle|own transportation|valid licence/i.test(drive);
   if (!drive) g.push({ id: 'Driving', state: UNK, note: 'no licence or transport section — which does not mean none is required' });
-  else if (/driver'?s? licence|driving licence|class [1-5AGDZ]|own vehicle|own transportation|valid licence/i.test(drive)) {
-    g.push({ id: 'Driving', state: FAIL, note: `"${drive}" — no driving licence in the profile` });
+  else if (drivingAsked && PROFILE.hasDrivingLicence === false) {
+    g.push({ id: 'Driving', state: FAIL, note: `"${drive}" — PROFILE.hasDrivingLicence is false` });
+  } else if (drivingAsked) {
+    g.push({ id: 'Driving', state: WATCH, note: `"${drive}" — a licence is asked for` });
   } else g.push({ id: 'Driving', state: PASS, note: drive });
 
   // 4. Physical load. The Weight handling section is the most direct signal.
   const phys = `${has('Work conditions and physical capabilities')} ${has('Weight handling')}`.trim();
+  const heavy = /up to (23|25|30|45|50) ?kg|handling heavy|physically demanding|heavy loads/i.test(phys);
   if (!phys) g.push({ id: 'Physical', state: UNK, note: 'no field' });
-  else if (/up to (23|25|30|45|50) ?kg|handling heavy|physically demanding|heavy loads/i.test(phys)) {
-    g.push({ id: 'Physical', state: FAIL, note: `"${phys}"` });
+  else if (heavy && PROFILE.heavyLiftingOk === false) {
+    g.push({ id: 'Physical', state: FAIL, note: `"${phys}" — PROFILE.heavyLiftingOk is false` });
+  } else if (heavy) {
+    g.push({ id: 'Physical', state: WATCH, note: `"${phys}"` });
   } else if (/standing for extended|bending|crouching|kneeling|combination of sitting/i.test(phys)) {
     g.push({ id: 'Physical', state: WATCH, note: `"${phys}"` });
   } else g.push({ id: 'Physical', state: PASS, note: phys });
 
   // 5. Supervision. Not a blocker, but the profile forbids passing stand-in duty off as it.
   const sup = has('Supervision');
-  if (sup) {
-    g.push({ id: 'Supervision', state: WATCH, note: `"${sup}" — no supervisor title in the profile; standing in for a manager is NOT the same claim` });
+  if (sup && PROFILE.hasSupervisorTitle === false) {
+    g.push({ id: 'Supervision', state: WATCH, note: `"${sup}" — PROFILE.hasSupervisorTitle is false; standing in for a manager is NOT the same claim` });
+  } else if (sup) {
+    g.push({ id: 'Supervision', state: PASS, note: sup });
   }
 
   // 6. Experience.
   const exp = has('Experience');
   if (!exp) g.push({ id: 'Experience', state: UNK, note: 'no field' });
-  else if (/5 years or more|4 years/i.test(exp)) g.push({ id: 'Experience', state: WATCH, note: `"${exp}" — the stated bar is high` });
+  else if (expYears(exp) >= PROFILE.experienceWatchYears) g.push({ id: 'Experience', state: WATCH, note: `"${exp}" — at or above PROFILE.experienceWatchYears` });
   else g.push({ id: 'Experience', state: PASS, note: exp });
 
   // 7. Education. The profile holds a degree; this field often names specific fields of study.
   const edu = has('Education');
   if (!edu) g.push({ id: 'Education', state: UNK, note: 'no field' });
   else if (/bachelor|college|degree|diploma/i.test(edu)) {
-    g.push({ id: 'Education', state: WATCH, note: `"${edu}" — a degree is on file; check it against the fields of study named here` });
+    g.push({ id: 'Education', state: WATCH, note: `"${edu}" — a credential is named; check it against what you hold` });
   } else g.push({ id: 'Education', state: PASS, note: edu });
 
   // 8. Term. The only scheduling fact that bears on an Express Entry objective.
@@ -155,9 +210,12 @@ function gates(p) {
     g.push({ id: 'Term', state: WATCH, note: `${p.employment} — check whether it reaches the 12 months that count` });
   } else g.push({ id: 'Term', state: PASS, note: p.employment });
 
-  // 9. Quebec — outside the search area under a federal Express Entry objective.
-  if (p.location && /\b(QC|Quebec|Québec)\b/i.test(p.location)) {
-    g.push({ id: 'Province', state: FAIL, note: `${p.location} — Quebec is out of scope` });
+  // 9. Province — fails only against PROFILE.provincesExcluded.
+  if (p.location && PROFILE.provincesExcluded.length) {
+    const provRe = new RegExp(`\\b(${PROFILE.provincesExcluded.join('|')})\\b`, 'i');
+    if (provRe.test(p.location)) {
+      g.push({ id: 'Province', state: FAIL, note: `${p.location} — in PROFILE.provincesExcluded` });
+    }
   }
 
   // 10. Wage. A LEGITIMACY signal, not an earnings one: thresholds come from modes/_custom.md.

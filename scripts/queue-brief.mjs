@@ -54,16 +54,16 @@ function loadFamilies() {
   return families;
 }
 
-// The mnemonic from _profile.md. A guess and nothing more — labelled as such and never
-// used to reject: an undetermined NOC is no reason to skip a posting
-// (modes/_profile.md → «Uncertain NOC is not a reason to skip»).
-const HEURISTIC = [
-  [/\bsupervisor\b|\bsupervisory\b/i, null, 2, 'supervisor → usually TEER 2'],
-  [/\bcoordinator\b/i, null, 3, 'coordinator → usually TEER 3'],
-  [/\bclerk\b/i, null, 4, 'clerk → usually TEER 4'],
-  [/\bmanager\b|\bdirector\b|\bhead of\b/i, null, 0, 'manager → often TEER 0-1, needs CLB 7'],
-  [/\bassociate\b|\bhelper\b|\bworker\b|\bhandler\b|\bpicker\b|\bcashier\b/i, null, 5, 'hands-on title → usually TEER 4-5'],
-];
+// Title mnemonics — EMPTY BY DESIGN. Whatever goes here is a guess about one person's
+// occupations, and a guess that fits one search fits no other: the same word maps to a
+// different TEER depending on the duties behind it. Rows classified this way are labelled
+// `heuristic` in the output and are never used to reject anything, but a wrong rule still
+// misleads the eye reading the summary.
+//
+// Add your own if you want them, in this shape:
+//   [/\bcoordinator\b/i, null, 3, 'coordinator -> usually TEER 3'],
+// Anything left unclassified comes back as `none`, which is an honest answer.
+const HEURISTIC = [];
 
 function classify(role, families) {
   const r = String(role || '').toLowerCase();
