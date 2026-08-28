@@ -32,20 +32,22 @@ None of this replaces the model's actual job — judging fit, weighing trade-off
 
 Everything personal has been pulled out into one place per tool, and the defaults now judge as little as possible. Nothing here rejects a posting on a criterion you did not set:
 
-| Tool | What it can rule out | Where to set it |
+Each setting below is a plain JavaScript value you edit in the file named, or a command-line flag. None of them is a config file, and none is related to career-ops's own `config/profile.yml` — open the file, change the value, save.
+
+| Tool | What it can rule out | Where to change it |
 |---|---|---|
-| `jobbank-gates` | language, driving licence, heavy lifting, province, TEER band, supervision, years of experience | the `PROFILE` block at the top of the file |
-| `jobbank-prescreen` | TEER band, years of experience | `--teer 2,3` and `--max-experience N`; defaults to TEER 0-3 |
-| `soft-requirements` | postings whose text states a hard requirement | the `TRIGGERS`, `SIGNALS` and `CARVE_OUTS` word lists |
-| `queue-screen`, `scan-ats-screened` | same, via that predicate | as above |
-| `queue-brief` | nothing — it only labels | `HEURISTIC`, empty by design |
-| `queue-order` | nothing — it only sorts | the city coordinate table |
+| `jobbank-gates` | language, driving licence, heavy lifting, province, TEER band, supervision, years of experience | edit the `PROFILE = { … }` object at the top of `scripts/jobbank-gates.mjs` |
+| `jobbank-prescreen` | TEER band, years of experience | command-line flags: `--teer 2,3`, `--max-experience N`. Defaults to TEER 0-3 |
+| `soft-requirements` | postings whose text states a hard requirement | edit the `TRIGGERS`, `SIGNALS` and `CARVE_OUTS` word lists in `scripts/soft-requirements.mjs` |
+| `queue-screen`, `scan-ats-screened` | the same, through that predicate | same lists, same file — both import the predicate rather than defining their own |
+| `queue-brief` | nothing — it only labels rows | the `HEURISTIC = []` array in `scripts/queue-brief.mjs`, empty by design |
+| `queue-order` | nothing — it only sorts | the `CITIES` coordinate table in `scripts/queue-order.mjs` |
 
 Three things worth knowing about the defaults:
 
 **TEER band.** Express Entry counts TEER 0-3, and that is what the tools default to. Narrow it only if your language level does not clear TEER 0/1, which require CLB 7 — then `--teer 2,3` is the honest band for you, and a lie for the next person. TEER 4/5 never counts, whatever you pass.
 
-**Gates are off until you switch them on.** In `jobbank-gates`, `hasDrivingLicence`, `heavyLiftingOk` and `hasSupervisorTitle` are `null` by default, and `languagesNotSpoken` and `provincesExcluded` are empty. A gate in that state reports what the posting says and passes it. Set `hasDrivingLicence: false` and postings demanding a licence start failing — which is right for you and wrong for a driver.
+**Gates are off until you switch them on.** Inside that `PROFILE` object in `scripts/jobbank-gates.mjs`, the keys `hasDrivingLicence`, `heavyLiftingOk` and `hasSupervisorTitle` are `null` by default, and `languagesNotSpoken` and `provincesExcluded` are empty. A gate in that state reports what the posting says and passes it. Set `hasDrivingLicence: false` and postings demanding a licence start failing — which is right for you and wrong for a driver.
 
 **Delete what can never apply.** If you speak French, or you drive, or you live in the province a gate excludes, remove that gate's block rather than leaving it configured to `null`. A gate that cannot fire is a gate that will confuse whoever reads the code next — including you, in six months.
 
