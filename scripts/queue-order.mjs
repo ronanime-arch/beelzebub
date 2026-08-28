@@ -22,7 +22,7 @@ const IS_CLI = isMainModule(import.meta.url);
 const args = process.argv.slice(2);
 const SRC = args.find((a) => !a.startsWith('--'));
 const TOP = args.includes('--top') ? parseInt(args[args.indexOf('--top') + 1], 10) : 5;
-// "покажи следующие 3" -- same sort, same fields, just further down the list.
+// "show me the next 3" -- same sort, same fields, just further down the list.
 // The order is deterministic from one prescreen file, so an offset is stable
 // only while the same file is passed in; re-running the prescreen resets it.
 const SKIP = args.includes('--skip') ? parseInt(args[args.indexOf('--skip') + 1], 10) : 0;
@@ -129,12 +129,12 @@ export function orderQueue(rows) {
 export function card(r, i, offset = 0) {
   i += offset;
   const place = [r.city || '(city not published)', r.postal].filter(Boolean).join(', ');
-  const km = r.exactKm ? `${r.km} km` : '~ расстояние неизвестно';
+  const km = r.exactKm ? `${r.km} km` : '~ distance unknown';
   return [
     `${i + 1}. ${r.label}`,
     `   NOC ${r.noc ?? '?'} · TEER ${r.teer ?? '?'} · ${place} · ${km}`,
-    `   ${r.wage ?? 'ставка не указана'}${r.unit ? ` ${r.unit}` : ''} · ${r.employment ?? '—'} · до ${r.until ?? 'не указано'}`,
-    `   flags: ${(r.flags ?? []).join(' · ') || '(пусто)'}`,
+    `   ${r.wage ?? 'no rate stated'}${r.unit ? ` ${r.unit}` : ''} · ${r.employment ?? '—'} · until ${r.until ?? 'not stated'}`,
+    `   flags: ${(r.flags ?? []).join(' · ') || '(none)'}`,
     `   ${r.url}`,
   ].join('\n');
 }
@@ -152,38 +152,38 @@ for (const r of data.results ?? data) counts[r.verdict] = (counts[r.verdict] ?? 
 console.log(`prescreen: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
 // --md writes the whole queue to a file: the sorted list, then the prescreen's
 // `fail` rows in their own section. `fail` is a recommendation, never a deletion,
-// so nothing is left out. The `Почему:` line is a chat field -- it needs the JD
+// so nothing is left out. The `Why:` line is a chat field -- it needs the JD
 // read, which this script does not do -- so the file carries the raw fields only.
 const mdArg = args.indexOf('--md');
 if (mdArg !== -1) {
   const dest = args[mdArg + 1];
   const failed = (data.results ?? data).filter((r) => r.verdict === 'fail');
   const body = [
-    `# Очередь Job Bank — ${new Date().toISOString().slice(0, 10)}`,
+    `# Job Bank queue — ${new Date().toISOString().slice(0, 10)}`,
     '',
-    `Источник: \`${SRC}\`. Порядок: расстояние от дома → дата окончания → ставка.`,
-    'Расстояние — great-circle × дорожный коэффициент из `templates/relocation-costs.yml`.',
-    'Города вне таблицы координат идут в конце с пометкой «расстояние неизвестно» — не угаданы.',
+    `Source: \`${SRC}\`. Order: distance from home → expiry date → rate.`,
+    'Distance is great-circle × the route factor from `templates/relocation-costs.yml`.',
+    'Cities absent from the coordinate table sort last, marked "distance unknown" — never guessed.',
     '',
-    `Всего в прескрине: **${(data.results ?? data).length}** · в сортировке ниже: **${ordered.length}** · \`fail\`: **${failed.length}**`,
+    `Total in the prescreen: **${(data.results ?? data).length}** · ordered below: **${ordered.length}** · \`fail\`: **${failed.length}**`,
     '',
-    'Строки `Почему:` здесь нет — она требует чтения самого объявления и пишется в чат.',
+    'No `Why:` line here — that requires reading the posting itself and is written in chat.',
     '',
-    `## В порядке очереди — ${ordered.length}`,
+    `## In queue order — ${ordered.length}`,
     '',
     ordered.map((r, i) => card(r, i)).join('\n\n'),
     '',
     `## fail — ${failed.length}`,
     '',
-    'Рекомендация прескрина, а не удаление. Перечислены полностью.',
+    'A prescreen recommendation, not a deletion. Listed in full.',
     '',
     failed
-      .map((r) => `- **${r.label}** · NOC ${r.noc ?? '?'} · TEER ${r.teer ?? '?'} · ${r.city || '(город не указан)'} · ${(r.reasons ?? []).join('; ') || '—'} · ${r.url}`)
+      .map((r) => `- **${r.label}** · NOC ${r.noc ?? '?'} · TEER ${r.teer ?? '?'} · ${r.city || '(no city stated)'} · ${(r.reasons ?? []).join('; ') || '—'} · ${r.url}`)
       .join('\n'),
     '',
   ].join('\n');
   writeFileSync(dest, body);
-  console.log(`-> ${dest} (${ordered.length} в порядке + ${failed.length} fail)`);
+  console.log(`-> ${dest} (${ordered.length} ordered + ${failed.length} fail)`);
   process.exit(0);
 }
 

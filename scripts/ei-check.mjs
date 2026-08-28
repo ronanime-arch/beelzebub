@@ -1,36 +1,36 @@
 #!/usr/bin/env node
 /**
- * ei-check.mjs — локальная справка по правилам EI, с цитатами первоисточника.
+ * ei-check.mjs — local reference for Employment Insurance rules, quoting the source.
  *
- * Зачем: `MEMORY.md` держит правило «никогда не излагать правила EI по памяти» —
- * цена ошибки здесь деньги и статус claim'а. Проверять же онлайн не получается:
- * canada.ca отдаёт 403 на автоматический запрос, а web.archive.org недоступен
- * из этого окружения. Поэтому правила один раз вытащены ДОСЛОВНО с
- * laws-lois.justice.gc.ca (первоисточник, а не пересказ справочной страницы) и
- * лежат в `scripts/data/ei-rules.json`. Тот же приём, что у wage-check.mjs:
- * кэш официальной таблицы вместо веб-запроса на каждый вопрос.
+ * Why: EI rules must never be recalled approximately — the cost of being wrong is
+ * money and the status of a claim. Checking online does not work either:
+ * canada.ca answers an automated request with 403, and web.archive.org is not
+ * reachable from this environment. So the rules were pulled VERBATIM, once, from
+ * laws-lois.justice.gc.ca (the legislation itself, not a summary page) and live in
+ * `scripts/data/ei-rules.json`. Same approach as wage-check.mjs: cache the official
+ * table instead of making a web request per question.
  *
- * Дисциплина вывода — три правила, они и есть смысл инструмента:
- *   1. Каждый ответ печатается вместе с дословной цитатой, номером статьи,
- *      ссылкой и датой снятия. Без цитаты строка в базу не попадает.
- *   2. Инструмент СООБЩАЕТ правило. Он никогда не считает пособие, не решает,
- *      что декларировать, и не даёт заключений по конкретному claim'у.
- *   3. Чего нет в базе — то честно «не покрыто, спрашивать на линии».
- *      Правдоподобная догадка здесь хуже молчания.
+ * Output discipline — three rules, and they are the point of the tool:
+ *   1. Every answer prints with the verbatim quote, the section number, the link
+ *      and the date it was taken. No quote, no entry in the database.
+ *   2. The tool REPORTS a rule. It never calculates a benefit, never decides what
+ *      to declare, and never draws a conclusion about a specific claim.
+ *   3. What is not in the database is reported as "not covered, call the line".
+ *      A plausible guess is worse than silence here.
  *
- * Отдельная категория `claim_specific` — вопросы, которые из опубликованных
- * правил НЕ ВЫВОДЯТСЯ в принципе (почему сместился цикл, дата следующего
- * отчёта, суммы из ROE). Она существует, чтобы инструмент не пытался ответить
- * на них правилом: это единственный отказ, который делает справочник вредным.
+ * A separate `claim_specific` category holds questions that DO NOT FOLLOW from the
+ * published rules at all (why a reporting cycle shifted, the date of the next
+ * report, amounts from a ROE). It exists so the tool never answers those with a
+ * rule: that is the one failure mode that makes a reference harmful.
  *
- * Использование:
- *   node scripts/ei-check.mjs период            # поиск по теме
+ * Usage:
+ *   node scripts/ei-check.mjs reporting         # search by topic
  *   node scripts/ei-check.mjs "job search log"
- *   node scripts/ei-check.mjs --list            # все правила
+ *   node scripts/ei-check.mjs --list            # every rule
  *   node scripts/ei-check.mjs --list --json
  *
- * Коды выхода: 0 — найдено; 2 — совпадений нет (это «у меня нет правила»,
- * никогда не «правила не существует»); 1 — ошибка чтения базы.
+ * Exit codes: 0 — found; 2 — no match (meaning "I have no rule for this", never
+ * "no such rule exists"); 1 — the database could not be read.
  */
 
 import { readFileSync, existsSync } from 'node:fs';
@@ -41,18 +41,18 @@ const STALE_MONTHS = 12;
 
 function load() {
   if (!existsSync(DATA)) {
-    console.error(`❌ Нет базы правил: ${DATA}`);
+    console.error(`❌ Rule database missing: ${DATA}`);
     process.exit(1);
   }
   try {
     return JSON.parse(readFileSync(DATA, 'utf-8'));
   } catch (err) {
-    console.error(`❌ Битый JSON в ${DATA}: ${err.message}`);
+    console.error(`❌ Malformed JSON in ${DATA}: ${err.message}`);
     process.exit(1);
   }
 }
 
-/** Месяцев прошло с даты снятия. Возвращает null, если дата не разобралась. */
+/** Months elapsed since the snapshot date. Returns null if the date does not parse. */
 function monthsSince(asOf) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf ?? '')) return null;
   const then = new Date(`${asOf}T00:00:00Z`);
@@ -62,14 +62,14 @@ function monthsSince(asOf) {
 
 function staleWarning(asOf) {
   const m = monthsSince(asOf);
-  if (m === null) return `⚠️  Дата снятия не разобрана (${asOf}) — считать базу непроверенной.`;
+  if (m === null) return `⚠️  Snapshot date did not parse (${asOf}) — treat the database as unverified.`;
   if (m > STALE_MONTHS) {
-    return `⚠️  База снята ${asOf}, прошло ~${Math.round(m)} мес. Правила могли поменяться — перепроверить на laws-lois.justice.gc.ca.`;
+    return `⚠️  Snapshot taken ${asOf}, ~${Math.round(m)} months ago. Rules may have changed — re-verify at laws-lois.justice.gc.ca.`;
   }
   return null;
 }
 
-/** Совпадение по topics, id и тексту вопроса. Регистр и падежи не различаем грубо: подстрока. */
+/** Matches on topics, id and question text. Case-insensitive substring, deliberately loose. */
 function search(rules, query) {
   const q = query.toLowerCase().trim();
   return rules.filter((r) =>
@@ -80,17 +80,17 @@ function search(rules, query) {
 }
 
 function printRule(r) {
-  const flag = r.verified ? '' : '  ⛔ НЕ ПОДТВЕРЖДЕНО ПЕРВОИСТОЧНИКОМ';
+  const flag = r.verified ? '' : '  ⛔ NOT VERIFIED AGAINST THE SOURCE';
   console.log(`\n── ${r.question}${flag}`);
   console.log(`\n${r.answer}`);
-  if (r.verbatim) console.log(`\n  Дословно: «${r.verbatim}»`);
-  console.log(`\n  Источник: ${r.cite}${r.url ? `\n  ${r.url}` : ''}\n  Снято: ${r.as_of}`);
+  if (r.verbatim) console.log(`\n  Verbatim: "${r.verbatim}"`);
+  console.log(`\n  Source: ${r.cite}${r.url ? `\n  ${r.url}` : ''}\n  Taken: ${r.as_of}`);
 }
 
 function printTail(db) {
-  console.log('\n── Из правил не выводится (только линия / экран / ROE):');
+  console.log('\n── Does not follow from the rules (call the line / check the portal / read the ROE):');
   for (const c of db.claim_specific) console.log(`  · ${c}`);
-  console.log('\n── Не покрыто этой базой:');
+  console.log('\n── Not covered by this database:');
   for (const c of db.not_covered) console.log(`  · ${c}`);
 }
 
@@ -118,28 +118,28 @@ if (json) {
 if (warn) console.log(warn);
 
 if (wantList || !query) {
-  console.log(`\nEI — локальный справочник, ${db.rules.length} правил, снято ${db.as_of}`);
+  console.log(`\nEI — local reference, ${db.rules.length} rules, taken ${db.as_of}`);
   console.log(`${db.scope}\n`);
   for (const r of db.rules) {
     const flag = r.verified ? '' : ' ⛔';
     console.log(`  ${r.id.padEnd(32)} ${r.cite}${flag}`);
   }
   printTail(db);
-  console.log('\nПодробно: node scripts/ei-check.mjs <тема>');
+  console.log('\nDetail: node scripts/ei-check.mjs <topic>');
   process.exit(0);
 }
 
 const hits = search(db.rules, query);
 
 if (!hits.length) {
-  console.log(`\n❌ По запросу «${query}» правила в базе нет.`);
-  console.log('   Это значит «у меня нет цитаты», а не «правила не существует».');
+  console.log(`\n❌ No rule in the database matches "${query}".`);
+  console.log('   That means "I have no quote for this", not "no such rule exists".');
   printTail(db);
-  console.log('\nВсе правила: node scripts/ei-check.mjs --list');
+  console.log('\nEvery rule: node scripts/ei-check.mjs --list');
   process.exit(2);
 }
 
 for (const r of hits) printRule(r);
 console.log(`\n${'─'.repeat(60)}`);
-console.log('Это справка по опубликованным правилам, не расчёт и не решение по твоему claim\'у.');
+console.log('A reference to published rules — not a calculation, and not a decision about your claim.');
 process.exit(0);

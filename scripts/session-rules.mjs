@@ -1,15 +1,14 @@
 #!/usr/bin/env node
-// Печатает разделы modes/_custom.md, которые нужны в КАЖДОЙ сессии, а не только
-// внутри моды. SKILL.md грузит _custom.md целиком, но только при запуске моды —
-// в сессии без моды (правка статуса, вопрос, разовая работа с файлами) правила
-// не читались вообще. Этот скрипт висит хуком на SessionStart.
+// Prints the sections of modes/_custom.md that are needed in EVERY session, not
+// only inside a mode. SKILL.md loads _custom.md in full, but only when a mode
+// runs — in a session without one (a status edit, a question, one-off file work)
+// the rules were never read at all. This script hangs off the SessionStart hook.
 //
-// Источник один — modes/_custom.md. Здесь ничего не дублируется, печатается срез.
-// Менять состав — правкой SECTIONS ниже.
+// Single source: modes/_custom.md. Nothing is duplicated here, a slice is printed.
+// Change what appears by editing SECTIONS below.
 //
-// Разделы подобраны по весу: эти четыре ~10.8 КБ из 33.5 КБ файла. Остальное
-// (отбор вакансий, проверка ставки, бюджет агентов, EI, Indeed, Queue Order)
-// срабатывает только внутри моды, где _custom.md и так загружен.
+// Sections chosen by weight: these four are ~10.8 KB of a 33.5 KB file. The rest
+// only applies inside a mode, where _custom.md is loaded anyway.
 
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -29,7 +28,7 @@ let text;
 try {
   text = readFileSync(file, 'utf8');
 } catch {
-  process.exit(0); // файла нет — хук молчит
+  process.exit(0); // no file — the hook stays silent
 }
 
 const wanted = (heading) => SECTIONS.some((s) => heading.includes(s));
@@ -45,5 +44,5 @@ if (!out.length) process.exit(0);
 
 const body = out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 process.stdout.write(
-  `Правила из modes/_custom.md, действующие в любой сессии (полный файл — ${file}):\n\n${body}\n`
+  `Rules from modes/_custom.md that apply in any session (full file: ${file}):\n\n${body}\n`
 );

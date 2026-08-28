@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 /**
- * pipeline-audit.mjs — находит в data/pipeline.md строки, которые давно должны быть
- * закрыты: заявка уже подана или отчёт уже написан, а строка всё ещё `- [ ]`.
+ * pipeline-audit.mjs — finds rows in data/pipeline.md that should have been closed long
+ * ago: the application went out, or the report exists, and the row is still `- [ ]`.
  *
- * Зачем (дыра найдена 2026-08-21): Cigna IT Service Desk Analyst висела в очереди как
- * непроверенная, хотя заявка была подана 2026-08-14 и отчёт 185 существовал. Причина
- * системная: `set-status.mjs` обновляет трекер и НЕ трогает `data/pipeline.md` — связи
- * между двумя файлами нет. Такая строка всплывает в следующем триаже как новая вакансия
- * и тянет за собой вторую оценку той же работы.
+ * Why: a posting sat in the queue as unscreened while its application had already been
+ * sent a week earlier and its report existed. The cause is structural — `set-status.mjs`
+ * updates the tracker and does NOT touch `data/pipeline.md`; nothing links the two files.
+ * Such a row resurfaces in the next triage as a new posting and drags a second evaluation
+ * of the same work behind it.
  *
- * ТОЛЬКО ОТЧЁТ. Ничего не пишет, ничего не вычёркивает, очередь не трогает — печатает,
- * что проверить, и оставляет решение человеку. Строка уходит из очереди только по его
- * слову (modes/_custom.md → «Nothing leaves the queue without his word»).
+ * REPORT ONLY. Writes nothing, rules nothing out, never touches the queue — it prints
+ * what to check and leaves the decision to a person. A row leaves the queue only on their
+ * word (modes/_custom.md → "Nothing leaves the queue without his word").
  *
- * Совпадение по компании и роли — нечёткое, поэтому каждая находка это ВОПРОС, а не
- * вывод: у одного работодателя бывают две разные вакансии с похожими названиями
- * (AGENTS.md → req/posting ID разводит их). Проверять глазами перед закрытием.
+ * Company and role are matched fuzzily, so every finding is a QUESTION, not a conclusion:
+ * one employer can post two genuinely different roles under similar titles (a req/posting
+ * ID is what tells them apart). Check by eye before closing anything.
  *
  * Usage:
  *   node scripts/pipeline-audit.mjs
@@ -30,9 +30,9 @@ import { parseTrackerRow, resolveColumns } from '../tracker-parse.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const asJson = process.argv.includes('--json');
 
-// Статусы, при которых работа по вакансии уже началась или завершилась. Строка очереди
-// при любом из них — рудимент. `Evaluated` сюда НЕ входит: отчёт написан, но решение
-// подавать ещё не принято, и строка законно ждёт своей очереди.
+// Statuses meaning work on the posting has started or finished. A queue row alongside any
+// of them is a leftover. `Evaluated` is NOT included: the report is written but the decision
+// to apply has not been made, so the row is legitimately waiting its turn.
 const CLOSED_STATES = new Set(['Applied', 'Responded', 'Interview', 'Offer', 'Hired', 'Rejected', 'Discarded', 'SKIP']);
 
 const normCompany = (s) => String(s || '').toLowerCase()
@@ -44,7 +44,7 @@ const normRole = (s) => String(s || '').toLowerCase()
   .replace(/[^a-z0-9]+/g, ' ')
   .trim();
 
-/** Совпадение ролей: одна содержит другую, либо делят 2+ значимых слова. */
+/** Role match: one contains the other, or they share 2+ significant words. */
 function roleMatch(a, b) {
   const x = normRole(a); const y = normRole(b);
   if (!x || !y) return false;
@@ -91,19 +91,20 @@ function reportsIndex() {
 }
 
 /**
- * Страница Job Bank печатает ДВА числа, и подписано как идентификатор — неправильное.
- * В блоке «Source» стоит `<span>#3646872</span>`, семь цифр, без класса и без атрибута;
- * это внутренний номер объявления Job Bank, и по нему `/jobsearch/jobposting/3646872`
- * даёт 302 на `jobpostingexpired`. Рабочий номер — восьмизначный, из URL (`50073213`),
- * он на странице встречается девять раз и НИГДЕ не подписан.
+ * A Job Bank page prints TWO numbers, and the one labelled as an identifier is the wrong
+ * one. The "Source" block holds `<span>#3646872</span>` — seven digits, no class, no
+ * attribute; that is Job Bank's internal posting number, and `/jobsearch/jobposting/3646872`
+ * built from it answers 302 to `jobpostingexpired`. The working number is eight digits and
+ * comes from the URL (`50073213`); it appears nine times on the page and is labelled
+ * NOWHERE.
  *
- * Так семизначные попали в заметки строк 203, 204 (2026-08-21) и 206-208 (2026-08-23):
- * AGENTS.md просит положить в заметку «req/posting ID», агент смотрит на страницу и
- * берёт то, что выглядит подписанным. `REQ_NUMBER_RE` в `merge-tracker.mjs` принимает
- * оба формата, так что дальше по конвейеру ошибка не всплывает.
+ * That is how seven-digit numbers ended up in the notes of five tracker rows: the
+ * instructions ask for a "req/posting ID", and whoever reads the page takes the thing that
+ * looks labelled. `REQ_NUMBER_RE` in `merge-tracker.mjs` accepts both shapes, so the error
+ * never surfaces further down the pipeline.
  *
- * Проверка: `Job id` из семи цифр — это не номер объявления Job Bank. Если страница
- * лежит в `batch/jobbank-pages/`, имя файла даёт правильный номер, и он печатается рядом.
+ * The check: a seven-digit `Job id` is not a Job Bank posting number. When the page is
+ * cached in `batch/jobbank-pages/`, its filename gives the right number, printed alongside.
  */
 function jobIdFindings(tracker) {
   const pagesDir = path.join(ROOT, 'batch/jobbank-pages');
@@ -116,14 +117,14 @@ function jobIdFindings(tracker) {
     const wrong = m[1];
     let correct = null;
 
-    // Отчёт строки несёт `**URL:**` — самый дешёвый источник правильного номера.
+    // The row's report carries `**URL:**` — the cheapest source of the right number.
     const rep = String(t.report || '').match(/reports\/([^\)\s]+\.md)/);
     if (rep) {
       const p = path.join(ROOT, 'reports', path.basename(rep[1]));
       if (fs.existsSync(p)) correct = (fs.readFileSync(p, 'utf8').match(/jobposting\/(\d+)/) || [])[1] || null;
     }
 
-    // Иначе — страница в кэше: в ней лежит семизначный, имя файла даёт восьмизначный.
+    // Otherwise the cached page: it holds the seven-digit one, the filename the eight-digit.
     if (!correct) {
       for (const f of pages) {
         if (fs.readFileSync(path.join(pagesDir, f), 'utf8').includes(`#${wrong}`)) { correct = f.replace(/\.html$/, ''); break; }
@@ -143,10 +144,10 @@ function main() {
   const findings = [];
 
   for (const row of pending) {
-    // 1. Отчёт с тем же URL — самый надёжный признак, точное совпадение строки.
+    // 1. A report with the same URL — the strongest signal, an exact string match.
     const byUrl = reports.find((r) => r.url && r.url === row.url);
 
-    // 2. Строка трекера по компании+роли в «закрытом» статусе.
+    // 2. A tracker row matched on company+role sitting in a "closed" status.
     const nc = normCompany(row.company);
     const hit = nc && tracker.find((t) => normCompany(t.company) === nc
       && roleMatch(t.role, row.role) && CLOSED_STATES.has(t.status));
@@ -160,38 +161,38 @@ function main() {
       url: row.url,
       report: byUrl ? byUrl.file : null,
       tracker: hit ? { num: hit.num, status: hit.status, role: hit.role } : null,
-      confidence: byUrl ? 'точное — URL отчёта совпадает' : 'нечёткое — по названию компании и роли',
+      confidence: byUrl ? 'exact — report URL matches' : 'fuzzy — by company and role name',
     });
   }
 
   if (asJson) { console.log(JSON.stringify({ pending: pending.length, findings, jobIds }, null, 1)); return; }
 
   if (jobIds.length) {
-    console.log(`Битый Job id в трекере (${jobIds.length}) — семь цифр это номер из блока «Source»,`);
-    console.log('он не открывается; рабочий номер восьмизначный, из URL объявления.\n');
+    console.log(`Broken Job id in the tracker (${jobIds.length}) — seven digits is the "Source" block number,`);
+    console.log('which does not open; the working number is eight digits, from the posting URL.\n');
     for (const j of jobIds) {
-      console.log(`  #${j.num} ${j.company}: Job id ${j.wrong}` + (j.correct ? ` → ${j.correct}` : '  (страницы нет в batch/jobbank-pages/, номер не восстановить)'));
+      console.log(`  #${j.num} ${j.company}: Job id ${j.wrong}` + (j.correct ? ` → ${j.correct}` : '  (page not in batch/jobbank-pages/, number cannot be recovered)'));
     }
     console.log('');
   }
 
-  console.log(`Очередь: ${pending.length} pending · требуют проверки: ${findings.length}\n`);
-  if (!findings.length) { console.log('Рудиментов не найдено.'); return; }
+  console.log(`Queue: ${pending.length} pending · needing a check: ${findings.length}\n`);
+  if (!findings.length) { console.log('No leftovers found.'); return; }
 
-  console.log('Строки очереди, по которым работа уже шла. Это ВОПРОС, не вывод —');
-  console.log('у одного работодателя бывают две разные вакансии с похожими названиями.\n');
+  console.log('Queue rows that have already been worked on. This is a QUESTION, not a conclusion —');
+  console.log('one employer can post two genuinely different roles under similar titles.\n');
 
   for (const f of findings) {
     console.log(`pipeline.md:${f.line}  ${f.company} | ${f.role}`);
-    if (f.report) console.log(`   отчёт:  ${f.report}  (URL совпадает точно)`);
-    if (f.tracker) console.log(`   трекер: #${f.tracker.num} «${f.tracker.role}» — ${f.tracker.status}`);
+    if (f.report) console.log(`   report:  ${f.report}  (URL matches exactly)`);
+    if (f.tracker) console.log(`   tracker: #${f.tracker.num} "${f.tracker.role}" — ${f.tracker.status}`);
     console.log(`   ${f.confidence}`);
     console.log(`   ${f.url}`);
     console.log('');
   }
-  console.log('Если строка действительно отработана — пометить её вручную:');
-  console.log('  - [x] ... | evaluated: {отчёт}   либо   | applied {дата} — evaluated: {отчёт}');
-  console.log('Скрипт ничего не меняет сам.');
+  console.log('If the row really is done, mark it by hand:');
+  console.log('  - [x] ... | evaluated: {report}   or   | applied {date} — evaluated: {report}');
+  console.log('The script changes nothing on its own.');
 }
 
 if (isMainModule(import.meta.url)) main();

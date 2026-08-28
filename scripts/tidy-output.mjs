@@ -15,13 +15,13 @@
  * status column of data/applications.md.
  *
  * LAYOUT
- *   output/Подал/       sent — CV, cover letter and their drafts, by tracker status
- *   output/Неподанные/  generated but never sent (SKIP / Evaluated rows)
+ *   output/Sent/        sent — CV, cover letter and their drafts, by tracker status
+ *   output/Unsent/      generated but never sent (SKIP / Evaluated rows)
  *   output/html/        HTML and JSON build sources; the dashboard regenerates from these
  *   output/EI/          Service Canada job-search logs
- *   output/Скан/        prescreen queues and ATS sweeps
+ *   output/Scans/       prescreen queues and ATS sweeps
  *   output/Workday/     autofill resume, field sheet, console snippet
- *   output/Заметки/     handoffs, call scripts, one-off checks
+ *   output/Notes/       handoffs, call scripts, one-off checks
  *
  * data/pdf-index.tsv is rewritten to match, otherwise the dashboard loses every file it
  * knows about.
@@ -48,12 +48,26 @@ const SENT_STATUSES = new Set(['Applied', 'Responded', 'Interview', 'Offer', 'Hi
  * each one turns the script into a museum. Any markdown that is not an application
  * document is a note.
  */
+// Folder names live here, in one place, so they can be renamed to taste without
+// touching the rules below. Renaming an entry does NOT migrate an existing folder:
+// move it by hand first, or the next run starts a second folder beside it and the
+// output ends up split across both.
+const FOLDERS = {
+  sent: 'Sent',
+  unsent: 'Unsent',
+  ei: 'EI',
+  scans: 'Scans',
+  workday: 'Workday',
+  html: 'html',
+  notes: 'Notes',
+};
+
 const RULES = [
-  [/^ei-job-search-log-/i, 'EI'],
-  [/^(prescreen|ats-)/i, 'Скан'],
-  [/^(workday-|cv-autofill-)/i, 'Workday'],
-  [/\.(html|json)$/i, 'html'],
-  [/^(?!cover-letter-|cover-|email-|cv-).*\.md$/i, 'Заметки'],
+  [/^ei-job-search-log-/i, FOLDERS.ei],
+  [/^(prescreen|ats-)/i, FOLDERS.scans],
+  [/^(workday-|cv-autofill-)/i, FOLDERS.workday],
+  [/\.(html|json)$/i, FOLDERS.html],
+  [/^(?!cover-letter-|cover-|email-|cv-).*\.md$/i, FOLDERS.notes],
 ];
 
 /** Placeholders that occupy a company cell without naming anyone. `?` is the tracker's
@@ -237,20 +251,20 @@ function buildPlan(outDir, slugs) {
     if (rule) { plan.push([f, rule[1]]); continue; }
 
     if (!/\.(pdf|md|txt|docx?)$/i.test(f)) continue;
-    plan.push([f, matchesSentSlug(f, slugs) ? 'Подал' : 'Неподанные']);
+    plan.push([f, matchesSentSlug(f, slugs) ? FOLDERS.sent : FOLDERS.unsent]);
   }
   return plan;
 }
 
 /**
- * Files already filed under Неподанные/ whose tracker row has since flipped to a sent
+ * Files already filed under Unsent/ whose tracker row has since flipped to a sent
  * status. The root-only pass above never descends into subfolders, so without this a CV
  * filed as unsent stays unsent forever — the application is sent, the folder still says
- * otherwise. Only this one direction is automated: Подал → Неподанные would mean a row
+ * otherwise. Only this one direction is automated: Sent → Unsent would mean a row
  * moved backwards out of a sent status, which does not happen on its own.
  */
 function planPromotions(outDir, slugs) {
-  const dir = join(outDir, 'Неподанные');
+  const dir = join(outDir, FOLDERS.unsent);
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter((f) => {
     if (f === '.gitkeep' || statSync(join(dir, f)).isDirectory()) return false;
@@ -271,7 +285,7 @@ function planHandoffs() {
 function main() {
   const apply = process.argv.includes('--apply');
   const outDir = join(ROOT, 'output');
-  if (!existsSync(outDir)) { console.error('output/ не найден'); process.exit(1); }
+  if (!existsSync(outDir)) { console.error('output/ not found'); process.exit(1); }
 
   const slugs = sentSlugs();
   const plan = buildPlan(outDir, slugs);
@@ -280,11 +294,11 @@ function main() {
   const promotions = planPromotions(outDir, slugs);
   const byDir = plan.reduce((acc, [f, d]) => { (acc[d] ??= []).push(f); return acc; }, {});
   if (!plan.length && !handoffs.length && !promotions.length) {
-    console.log('✅ Раскладывать нечего — корень output/ и data/ чисты.');
+    console.log('✅ Nothing to file — the roots of output/ and data/ are clean.');
     return;
   }
   if (promotions.length) {
-    console.log(`\nНеподанные/ -> Подал/  (${promotions.length}) — заявка ушла`);
+    console.log(`\n${FOLDERS.unsent}/ -> ${FOLDERS.sent}/  (${promotions.length}) — application went out`);
     for (const f of promotions) console.log('   ' + f);
   }
   if (handoffs.length) {
@@ -298,7 +312,7 @@ function main() {
 
   if (!apply) {
     const n = plan.length + handoffs.length + promotions.length;
-    console.log(`\nПробный прогон: ${n} файл(ов). Выполнить — --apply`);
+    console.log(`\nDry run: ${n} file(s). Run it with --apply`);
     return;
   }
 
@@ -329,23 +343,23 @@ function main() {
 
   let promoted = 0;
   for (const f of promotions) {
-    const dest = join(outDir, 'Подал');
+    const dest = join(outDir, FOLDERS.sent);
     mkdirSync(dest, { recursive: true });
     const target = join(dest, f);
-    if (existsSync(target)) { clashes.push(`Подал/${f}`); continue; }
-    renameSync(join(outDir, 'Неподанные', f), target);
-    if (idx !== null) idx = idx.split(`output/Неподанные/${f}`).join(`output/Подал/${f}`);
+    if (existsSync(target)) { clashes.push(`${FOLDERS.sent}/${f}`); continue; }
+    renameSync(join(outDir, FOLDERS.unsent, f), target);
+    if (idx !== null) idx = idx.split(`output/${FOLDERS.unsent}/${f}`).join(`output/${FOLDERS.sent}/${f}`);
     promoted++;
   }
   if (idx !== null) writeFileSync(idxPath, idx, 'utf8');
 
   const extras = [
-    movedHandoffs ? `хендоффов: ${movedHandoffs}` : null,
-    promoted ? `поднято в Подал: ${promoted}` : null,
+    movedHandoffs ? `handoffs: ${movedHandoffs}` : null,
+    promoted ? `promoted to ${FOLDERS.sent}: ${promoted}` : null,
   ].filter(Boolean);
-  console.log(`\n✅ Разложено: ${moved + movedHandoffs + promoted}${extras.length ? ` (${extras.join(', ')})` : ''}. data/pdf-index.tsv обновлён.`);
+  console.log(`\n✅ Filed: ${moved + movedHandoffs + promoted}${extras.length ? ` (${extras.join(', ')})` : ''}. data/pdf-index.tsv updated.`);
   if (clashes.length) {
-    console.log(`⚠️  Пропущено, файл с таким именем уже есть в папке: ${clashes.join(', ')}`);
+    console.log(`⚠️  Skipped, a file of that name is already in the folder: ${clashes.join(', ')}`);
   }
 }
 

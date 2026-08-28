@@ -1,35 +1,36 @@
 #!/usr/bin/env node
 /**
- * jobbank-gates.mjs — детерминированная проверка жёстких гейтов из modes/_profile.md
- * по структурированным полям Job Bank.
+ * jobbank-gates.mjs — deterministic check of the hard gates in modes/_profile.md against
+ * Job Bank's structured fields.
  *
- * ПОЧЕМУ ЭТО ВООБЩЕ ВОЗМОЖНО (его наблюдение, 2026-08-21): на Job Bank NOC вшит в
- * страницу отдельным полем, а не выводится из текста. Определение NOC — самая дорогая
- * часть оценки и единственная, где ошибка меняет всё, — здесь становится чтением поля.
- * Job Bank это не объявление свободным текстом, а заполненная форма: язык, образование,
- * опыт, супервизия, лицензии, физнагрузка, срок, ставка и медиана по NOC — всё дискретные
- * поля. Гейты профиля проверяются арифметически, без модели.
+ * WHY THIS IS POSSIBLE AT ALL: on Job Bank the NOC is embedded in the page as its own
+ * field rather than inferred from prose. Determining the NOC is the most expensive part of
+ * an evaluation and the one where an error changes everything — here it becomes reading a
+ * field. A Job Bank posting is not free text but a filled-in form: language, education,
+ * experience, supervision, licences, physical load, term, wage and the NOC median are all
+ * discrete fields. Profile gates can be checked arithmetically, with no model involved.
  *
- * ГРАНИЦЫ, которые нельзя обойти:
+ * LIMITS that cannot be worked around:
  *
- *  1. Постинги Job Bank двух видов. **Native** несут блок Overview с полями. **Агрегированные**
- *     (реле с indeed.com и др.) несут только свободный текст — у них есть NOC и больше
- *     ничего. Замерено на выборке из 21: native 52%. Для агрегированных скрипт честно
- *     говорит «полей нет», а не выдаёт зелёный свет.
- *  2. Отсутствие поля НЕ равно отсутствию требования. Нет секции про лицензию — значит
- *     гейт `unknown`, а не `pass`. Три состояния, никогда два.
- *  3. Блок Tasks — это выпадающий список, а не описание работы (project_jobbank_fields_are_boilerplate).
- *     По нему нельзя судить ни о реальных обязанностях, ни о легитимности. Скрипт его
- *     не оценивает и не должен.
- *  4. Скрипт НЕ ставит оценку X/5. Число создало бы ложную точность и начало решать за
- *     человека. Он отвечает на другой вопрос: какие гейты закрыты фактом, какие открыты.
+ *  1. Job Bank postings come in two shapes. **Native** ones carry an Overview block with
+ *     fields. **Aggregated** ones (relayed from indeed.com and others) carry only free
+ *     text — they have a NOC and nothing else. Measured over a sample of 21: 52% native.
+ *     For aggregated postings the script says "no fields" rather than giving a green light.
+ *  2. A missing field is NOT the absence of a requirement. No licence section means the
+ *     gate is `unknown`, not `pass`. Three states, never two.
+ *  3. The Tasks block is a dropdown list, not a description of the work. It says nothing
+ *     about the real duties or about the posting's legitimacy. The script does not score
+ *     it, and must not.
+ *  4. The script does NOT produce an X/5 score. A number would manufacture false precision
+ *     and start deciding for the reader. It answers a different question: which gates are
+ *     settled by a fact, and which are still open.
  *
- * `hard-fail` — рекомендация, НЕ удаление. Ничего не пишет, очередь не трогает, из
- * очереди не вычёркивает (modes/_custom.md → «Nothing leaves the queue without his word»).
+ * `hard-fail` is a recommendation, NOT a deletion. Writes nothing, never touches the queue,
+ * rules nothing out (modes/_custom.md → "Nothing leaves the queue without his word").
  *
  * Usage:
  *   node scripts/jobbank-gates.mjs --url https://www.jobbank.gc.ca/jobsearch/jobposting/50094148
- *   node scripts/jobbank-gates.mjs --all --concurrency 4        # все Job Bank из очереди
+ *   node scripts/jobbank-gates.mjs --all --concurrency 4        # every Job Bank row in the queue
  *   node scripts/jobbank-gates.mjs --all --json
  */
 
@@ -45,9 +46,9 @@ const ALL = args.includes('--all');
 const CONC = Number(flag('concurrency')) || 4;
 const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' };
 
-// Границы секций. Сюда обязаны попасть и «пассивные» заголовки — On site, Asset
-// languages, Hybrid: они не проверяются как гейты, но если их не перечислить, секция
-// Experience не найдёт свой конец и утащит их содержимое в цитату гейта.
+// Section boundaries. The "passive" headings — On site, Asset languages, Hybrid — must be
+// listed here too: they are not checked as gates, but leaving them out means the Experience
+// section never finds its end and drags their content into the gate's quote.
 const SECTIONS = ['Languages', 'Education', 'Experience', 'Work setting', 'Tasks', 'Supervision',
   'Certificates, licences, memberships, and courses', 'Area of specialization',
   'Transportation/travel information', 'Work conditions and physical capabilities',
@@ -91,83 +92,83 @@ function parse(html) {
 
 const PASS = 'pass'; const FAIL = 'fail'; const UNK = 'unknown'; const WATCH = 'watch';
 
-/** Каждый гейт возвращает состояние + цитату поля, на которой оно основано. */
+/** Every gate returns a state plus the field quote it rests on. */
 function gates(p) {
   const g = [];
   const has = (name) => (p.sec[name] || []).join(' · ');
 
-  // 1. TEER. Доступен всегда — Job Bank печатает NOC и на агрегированных страницах.
+  // 1. TEER. Always available — Job Bank prints the NOC on aggregated pages too.
   if (p.teer === null) {
-    g.push({ id: 'TEER', state: UNK, note: 'NOC на странице не найден' });
+    g.push({ id: 'TEER', state: UNK, note: 'no NOC found on the page' });
   } else if (p.teer === 2 || p.teer === 3) {
-    g.push({ id: 'TEER', state: PASS, note: `NOC ${p.noc} · TEER ${p.teer} — в зачёт` });
+    g.push({ id: 'TEER', state: PASS, note: `NOC ${p.noc} · TEER ${p.teer} — counts` });
   } else if (p.teer === 0 || p.teer === 1) {
-    g.push({ id: 'TEER', state: FAIL, note: `NOC ${p.noc} · TEER ${p.teer} — требует CLB 7, у него CLB 5` });
+    g.push({ id: 'TEER', state: FAIL, note: `NOC ${p.noc} · TEER ${p.teer} — needs CLB 7, above the profile's language level` });
   } else {
-    g.push({ id: 'TEER', state: FAIL, note: `NOC ${p.noc} · TEER ${p.teer} — не идёт в зачёт Express Entry` });
+    g.push({ id: 'TEER', state: FAIL, note: `NOC ${p.noc} · TEER ${p.teer} — does not count toward Express Entry` });
   }
 
-  // 2. Французский. Жёсткий дисквалификатор.
+  // 2. French. A hard disqualifier when the profile does not have it.
   const lang = has('Languages');
-  if (!lang) g.push({ id: 'Язык', state: UNK, note: 'поля Languages нет' });
-  else if (/french|français|bilingual/i.test(lang)) g.push({ id: 'Язык', state: FAIL, note: `«${lang}» — французского нет` });
-  else g.push({ id: 'Язык', state: PASS, note: lang });
+  if (!lang) g.push({ id: 'Language', state: UNK, note: 'no Languages field' });
+  else if (/french|français|bilingual/i.test(lang)) g.push({ id: 'Language', state: FAIL, note: `"${lang}" — French is not in the profile` });
+  else g.push({ id: 'Language', state: PASS, note: lang });
 
-  // 3. Вождение. Проверяются ДВЕ секции: права попадают то в лицензии, то в транспорт.
+  // 3. Driving. TWO sections are checked: a licence lands under licences or under transport.
   const drive = `${has('Certificates, licences, memberships, and courses')} ${has('Transportation/travel information')}`.trim();
-  if (!drive) g.push({ id: 'Вождение', state: UNK, note: 'секций про лицензии и транспорт нет — не значит, что не требуется' });
+  if (!drive) g.push({ id: 'Driving', state: UNK, note: 'no licence or transport section — which does not mean none is required' });
   else if (/driver'?s? licence|driving licence|class [1-5AGDZ]|own vehicle|own transportation|valid licence/i.test(drive)) {
-    g.push({ id: 'Вождение', state: FAIL, note: `«${drive}» — прав нет и конвертировать не планирует` });
-  } else g.push({ id: 'Вождение', state: PASS, note: drive });
+    g.push({ id: 'Driving', state: FAIL, note: `"${drive}" — no driving licence in the profile` });
+  } else g.push({ id: 'Driving', state: PASS, note: drive });
 
-  // 4. Физнагрузка. Отдельная секция Weight handling — самый прямой признак.
+  // 4. Physical load. The Weight handling section is the most direct signal.
   const phys = `${has('Work conditions and physical capabilities')} ${has('Weight handling')}`.trim();
-  if (!phys) g.push({ id: 'Физнагрузка', state: UNK, note: 'поля нет' });
+  if (!phys) g.push({ id: 'Physical', state: UNK, note: 'no field' });
   else if (/up to (23|25|30|45|50) ?kg|handling heavy|physically demanding|heavy loads/i.test(phys)) {
-    g.push({ id: 'Физнагрузка', state: FAIL, note: `«${phys}»` });
+    g.push({ id: 'Physical', state: FAIL, note: `"${phys}"` });
   } else if (/standing for extended|bending|crouching|kneeling|combination of sitting/i.test(phys)) {
-    g.push({ id: 'Физнагрузка', state: WATCH, note: `«${phys}»` });
-  } else g.push({ id: 'Физнагрузка', state: PASS, note: phys });
+    g.push({ id: 'Physical', state: WATCH, note: `"${phys}"` });
+  } else g.push({ id: 'Physical', state: PASS, note: phys });
 
-  // 5. Супервизия. Не блокер, но профиль запрещает выдавать подмену за опыт.
+  // 5. Supervision. Not a blocker, but the profile forbids passing stand-in duty off as it.
   const sup = has('Supervision');
   if (sup) {
-    g.push({ id: 'Супервизия', state: WATCH, note: `«${sup}» — титула супервайзера у него не было; «covered manager duties» это НЕ он` });
+    g.push({ id: 'Supervision', state: WATCH, note: `"${sup}" — no supervisor title in the profile; standing in for a manager is NOT the same claim` });
   }
 
-  // 6. Опыт.
+  // 6. Experience.
   const exp = has('Experience');
-  if (!exp) g.push({ id: 'Опыт', state: UNK, note: 'поля нет' });
-  else if (/5 years or more|4 years/i.test(exp)) g.push({ id: 'Опыт', state: WATCH, note: `«${exp}» — заявленный барьер высокий` });
-  else g.push({ id: 'Опыт', state: PASS, note: exp });
+  if (!exp) g.push({ id: 'Experience', state: UNK, note: 'no field' });
+  else if (/5 years or more|4 years/i.test(exp)) g.push({ id: 'Experience', state: WATCH, note: `"${exp}" — the stated bar is high` });
+  else g.push({ id: 'Experience', state: PASS, note: exp });
 
-  // 7. Образование. Бакалавр у него есть; поле часто называет конкретные специальности.
+  // 7. Education. The profile holds a degree; this field often names specific fields of study.
   const edu = has('Education');
-  if (!edu) g.push({ id: 'Образование', state: UNK, note: 'поля нет' });
+  if (!edu) g.push({ id: 'Education', state: UNK, note: 'no field' });
   else if (/bachelor|college|degree|diploma/i.test(edu)) {
-    g.push({ id: 'Образование', state: WATCH, note: `«${edu}» — диплом есть (Railway & Carriage Administration); сверить названные специальности` });
-  } else g.push({ id: 'Образование', state: PASS, note: edu });
+    g.push({ id: 'Education', state: WATCH, note: `"${edu}" — a degree is on file; check it against the fields of study named here` });
+  } else g.push({ id: 'Education', state: PASS, note: edu });
 
-  // 8. Срок. Единственный факт расписания, влияющий на оценку под целью PR.
-  if (!p.employment) g.push({ id: 'Срок', state: UNK, note: 'не указан' });
+  // 8. Term. The only scheduling fact that bears on an Express Entry objective.
+  if (!p.employment) g.push({ id: 'Term', state: UNK, note: 'not stated' });
   else if (/Term or contract|Casual|Seasonal/i.test(p.employment)) {
-    g.push({ id: 'Срок', state: WATCH, note: `${p.employment} — проверить, хватает ли на 12 месяцев зачёта` });
-  } else g.push({ id: 'Срок', state: PASS, note: p.employment });
+    g.push({ id: 'Term', state: WATCH, note: `${p.employment} — check whether it reaches the 12 months that count` });
+  } else g.push({ id: 'Term', state: PASS, note: p.employment });
 
-  // 9. Квебек.
+  // 9. Quebec — outside the search area under a federal Express Entry objective.
   if (p.location && /\b(QC|Quebec|Québec)\b/i.test(p.location)) {
-    g.push({ id: 'Провинция', state: FAIL, note: `${p.location} — Квебек вне области` });
+    g.push({ id: 'Province', state: FAIL, note: `${p.location} — Quebec is out of scope` });
   }
 
-  // 10. Ставка. Сигнал ЛЕГИТИМНОСТИ, не заработка: пороги из modes/_custom.md.
+  // 10. Wage. A LEGITIMACY signal, not an earnings one: thresholds come from modes/_custom.md.
   if (p.wage && p.median && /hour/i.test(p.unit || 'hour')) {
     const r = p.wage / p.median;
     const s = r >= 1.5 ? FAIL : r >= 1.25 ? WATCH : PASS;
     g.push({
-      id: 'Ставка',
+      id: 'Wage',
       state: s,
-      note: `$${p.wage}/ч против медианы $${p.median} = ${r.toFixed(2)}x — ${
-        s === FAIL ? 'UNVERIFIED, первым вопросом в HR: часовая или годовая' : s === WATCH ? 'watch, один вопрос' : 'обычная для рынка'}`,
+      note: `$${p.wage}/h against a $${p.median} median = ${r.toFixed(2)}x — ${
+        s === FAIL ? 'UNVERIFIED, first question to HR: hourly or annual' : s === WATCH ? 'watch, one question' : 'ordinary for the market'}`,
       legitimacy: true,
     });
   }
@@ -176,11 +177,11 @@ function gates(p) {
 }
 
 /**
- * Вердикт определяется ТОЛЬКО провалом жёсткого гейта. Незаполненное поле его не
- * определяет: у административной вакансии не бывает секции про водительские права, и
- * объявлять это «требует проверки» значит топить реальные находки в шуме — первый
- * прогон по очереди дал ровно ноль кандидатов именно из-за этого.
- * Открытые гейты возвращаются отдельным списком: они сопровождают вердикт, а не отменяют.
+ * The verdict is decided ONLY by a failed hard gate. An empty field does not decide it: an
+ * administrative posting has no driving-licence section, and calling that "needs checking"
+ * drowns the real findings in noise — the first run over the queue returned exactly zero
+ * candidates for precisely that reason.
+ * Open gates come back as a separate list: they accompany the verdict, they do not cancel it.
  */
 function verdict(g, p) {
   const hard = g.filter((x) => x.state === FAIL && !x.legitimacy);
@@ -188,11 +189,11 @@ function verdict(g, p) {
   const watch = g.filter((x) => x.state === WATCH).map((x) => x.id);
   if (hard.length) return { code: 'hard-fail', why: hard.map((x) => `${x.id}`).join(', '), open, watch };
   if (!p.native) {
-    return { code: 'полей нет', why: 'агрегированный постинг — проверен только TEER, остальное на исходном борде', open, watch };
+    return { code: 'no fields', why: 'aggregated posting — only TEER was checked, the rest is on the origin board', open, watch };
   }
   return {
-    code: 'кандидат',
-    why: `жёсткие гейты не сработали${watch.length ? `; под вопросом: ${watch.join(', ')}` : ''}`,
+    code: 'candidate',
+    why: `no hard gate fired${watch.length ? `; open questions: ${watch.join(', ')}` : ''}`,
     open,
     watch,
   };
@@ -227,17 +228,17 @@ async function main() {
 
   const ICON = { pass: '✓', fail: '✗', watch: '!', unknown: '?' };
   for (const r of out) {
-    if (r.error) { console.log(`\n${r.url}\n  ОШИБКА ${r.error} — отказ инструмента, не вердикт по вакансии`); continue; }
+    if (r.error) { console.log(`\n${r.url}\n  ERROR ${r.error} — a tool failure, not a verdict on the posting`); continue; }
     console.log(`\n${r.url}`);
-    console.log(`  ${r.verdict.code.toUpperCase()} — ${r.verdict.why}${r.until ? ` · до ${r.until}` : ''}`);
-    if (r.verdict.open?.length) console.log(`  полей нет: ${r.verdict.open.join(', ')} — не проверено, а не «пройдено»`);
+    console.log(`  ${r.verdict.code.toUpperCase()} — ${r.verdict.why}${r.until ? ` · until ${r.until}` : ''}`);
+    if (r.verdict.open?.length) console.log(`  no fields: ${r.verdict.open.join(', ')} — unchecked, not "passed"`);
     for (const x of r.gates) console.log(`    ${ICON[x.state]} ${x.id}: ${x.note}`);
   }
   if (ALL) {
     const by = {};
-    for (const r of out) { const k = r.error ? 'ошибка' : r.verdict.code; by[k] = (by[k] || 0) + 1; }
-    console.log(`\n─── ${out.length} постингов: ${Object.entries(by).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
-    console.log('«hard-fail» — рекомендация, не удаление. Из очереди ничего не вычёркивается.');
+    for (const r of out) { const k = r.error ? 'error' : r.verdict.code; by[k] = (by[k] || 0) + 1; }
+    console.log(`\n─── ${out.length} postings: ${Object.entries(by).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
+    console.log('"hard-fail" is a recommendation, not a deletion. Nothing is ruled out of the queue.');
   }
 }
 

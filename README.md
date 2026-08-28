@@ -46,7 +46,13 @@ It is a **report, never a gate**. `verdict: fail` means a stated requirement con
 
 **`jobbank-validthrough.mjs`** — reads the `validThrough` date out of the page's structured data. Generic liveness checkers get Job Bank wrong specifically because the page keeps its apply control after the posting expires, so "looks alive" and "is alive" diverge exactly where it matters.
 
-**`jobbank-local.mjs`** — radius search from a postal code, deduplicated against what you have already seen and grouped by NOC/TEER.
+**`jobbank-local.mjs`** — radius search from a postal code, deduplicated against what you have already seen and grouped by NOC/TEER. The postal code is an argument, not a setting — nothing to configure, pass your own:
+
+```
+node scripts/jobbank-local.mjs --postal M5V3L9 --radius 10 --prescreen
+```
+
+`--radius` is in kilometres and defaults to 5; the value is handed to Job Bank as-is, so whatever radii the site itself honours are the ones that work. Remote postings are included by default, because a radius search drops them otherwise; `--no-remote` turns that off. `--all-sources` lifts the filter that hides postings relayed from indeed.com. "Already seen" is judged against your tracker, your reports and this tool's own earlier output, so a posting you have already decided on is not prescreened again.
 
 **`jobbank-gates.mjs`** — deterministic check of hard gates from your profile against Job Bank's structured fields.
 

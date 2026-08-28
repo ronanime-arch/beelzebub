@@ -31,7 +31,7 @@
  * Usage:
  *   node scripts/jobbank-prescreen.mjs [--url URL]... [--concurrency N] [--json] [--refresh]
  *
- * Страницы кэшируются в batch/jobbank-pages/ на сутки; --refresh перекачивает.
+ * Pages are cached in batch/jobbank-pages/ for 24 hours; --refresh re-downloads.
  */
 
 import fs from 'node:fs';
@@ -87,7 +87,7 @@ async function fetchPage(url, signal) {
     try {
       fs.mkdirSync(PAGE_CACHE, { recursive: true });
       fs.writeFileSync(f, html, 'utf8');
-    } catch { /* кэш — ускорение, не условие работы */ }
+    } catch { /* the cache is a speed-up, not a requirement */ }
   }
   return { ok: true, html, status: res.status, cached: false };
 }

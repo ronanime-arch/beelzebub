@@ -1,28 +1,28 @@
 #!/usr/bin/env node
 /**
- * queue-screen.mjs — прогоняет ВСЮ текущую очередь `data/pipeline.md` через тот фильтр,
- * который для неё положен, и отдаёт рабочий список вместо простыни на 600 строк.
+ * queue-screen.mjs — runs the ENTIRE current `data/pipeline.md` queue through whichever
+ * filter belongs to it, and returns a working list instead of six hundred lines.
  *
- * Зачем (2026-08-21): в очереди 589 непроверенных строк, потому что свипы по ATS
- * дописывали туда всё подряд, до скачивания JD и, значит, до предиката из
- * `soft-requirements.mjs`. Разобрать это глазами нельзя. Порядок наполнения чинит
- * `scripts/scan-ats-screened.mjs`; этот скрипт разбирает то, что уже накопилось.
+ * Why: the queue reached 589 unscreened rows, because ATS sweeps appended everything they
+ * found — before the JD was downloaded, and therefore before the `soft-requirements.mjs`
+ * predicate could run. Nobody can read that by eye. The filling order is fixed by
+ * `scripts/scan-ats-screened.mjs`; this script deals with what has already piled up.
  *
- * Фильтр зависит от источника, потому что источники дают разное:
- *   ATS-борды (Greenhouse/Lever/Ashby/Workday/iCIMS) NOC не публикуют → согласованный
- *     предикат по тексту: `required`/`must have` против сигналов training/asset/preferred.
- *     Читает из `batch/ats-jd-cache/`, сети не трогает.
- *   Job Bank печатает NOC на каждой странице → настоящий гейт по TEER 2-3 через
- *     `scripts/jobbank-prescreen.mjs`. Требует сети, поэтому только по флагу --jobbank.
+ * The filter depends on the source, because sources give different things:
+ *   ATS boards (Greenhouse/Lever/Ashby/Workday/iCIMS) publish no occupation code → a text
+ *     predicate: `required`/`must have` weighed against training/asset/preferred signals.
+ *     Reads from `batch/ats-jd-cache/`, touches no network.
+ *   Job Bank prints the NOC on every page → a real TEER 2-3 gate via
+ *     `scripts/jobbank-prescreen.mjs`. Needs the network, so it runs only under --jobbank.
  *
- * ТОЛЬКО ЧТЕНИЕ И ОТЧЁТ. Ничего не вычёркивает, `data/pipeline.md` не трогает, в
- * `scan-history.tsv` не пишет. Строка уходит из очереди только по слову человека
- * (modes/_custom.md → «Nothing leaves the queue without his word»). `reject` и `fail` —
- * рекомендации фильтров, а не удаление: они остаются в отчёте поимённо.
+ * READ AND REPORT ONLY. Rules nothing out, never touches `data/pipeline.md`, never writes
+ * to `scan-history.tsv`. A row leaves the queue only on a person's word (modes/_custom.md →
+ * "Nothing leaves the queue without his word"). `reject` and `fail` are filter
+ * recommendations, not deletions: both are listed by name in the report.
  *
  * Usage:
- *   node scripts/queue-screen.mjs                      # только ATS, офлайн, быстро
- *   node scripts/queue-screen.mjs --jobbank            # + прескрин Job Bank по сети
+ *   node scripts/queue-screen.mjs                      # ATS only, offline, fast
+ *   node scripts/queue-screen.mjs --jobbank            # + networked Job Bank prescreen
  *   node scripts/queue-screen.mjs --jobbank --concurrency 5
  *   node scripts/queue-screen.mjs --out output/x.md
  */
@@ -49,7 +49,7 @@ function today() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-/** Непроверенные строки очереди, с разбором полей после URL. */
+/** Unscreened queue rows, with the fields after the URL parsed out. */
 export function pending() {
   const out = [];
   for (const line of fs.readFileSync(PIPELINE, 'utf8').split('\n')) {
@@ -67,21 +67,21 @@ export function pending() {
   return out;
 }
 
-/** Предикат по кэшу JD. Нет текста → `unreadable`, никогда не отказ. */
+/** Predicate over the JD cache. No text → `unreadable`, never a rejection. */
 function screenAts(row) {
   const f = cacheFile(row.url);
-  if (!fs.existsSync(f)) return { verdict: 'unreadable', reason: 'нет кэша — прогнать fetch-ats-jds.mjs' };
+  if (!fs.existsSync(f)) return { verdict: 'unreadable', reason: 'no cache — run fetch-ats-jds.mjs' };
   let j;
   try {
     j = JSON.parse(fs.readFileSync(f, 'utf8'));
   } catch (e) {
-    return { verdict: 'unreadable', reason: `кэш не читается: ${e.message}` };
+    return { verdict: 'unreadable', reason: `cache unreadable: ${e.message}` };
   }
-  if (!j.ok || !j.text || !j.text.trim()) return { verdict: 'unreadable', reason: j.error || 'пустой текст' };
+  if (!j.ok || !j.text || !j.text.trim()) return { verdict: 'unreadable', reason: j.error || 'empty text' };
   return classify(j.text);
 }
 
-/** Прескрин Job Bank одним вызовом — он сам читает pending-строки из pipeline.md. */
+/** Job Bank prescreen in one call — it reads the pending rows from pipeline.md itself. */
 function screenJobBank() {
   const raw = execFileSync(
     process.execPath,
@@ -102,9 +102,9 @@ function atsLine(r) {
 
 function jbLine(r) {
   const p = r.jb || {};
-  const wage = p.wage ? `${p.wage}/${(p.unit || '').toLowerCase()}` : 'ставка не опубликована';
-  const flags = p.flags?.length ? `\n  флаги: ${p.flags.join(' · ')}` : '';
-  const until = p.until ? ` · до ${p.until}` : '';
+  const wage = p.wage ? `${p.wage}/${(p.unit || '').toLowerCase()}` : 'no rate published';
+  const flags = p.flags?.length ? `\n  flags: ${p.flags.join(' · ')}` : '';
+  const until = p.until ? ` · until ${p.until}` : '';
   return `- **${r.company}** — ${r.title}\n  NOC ${p.noc || '?'} · TEER ${p.teer ?? '?'} · ${p.city || r.location || 'N/A'} · ${wage}${until}${flags}\n  ${r.url}`;
 }
 
@@ -117,7 +117,7 @@ function main() {
 
   let jbMap = null;
   if (WITH_JB && jb.length) {
-    process.stderr.write(`⚙  прескрин Job Bank: ${jb.length} страниц (concurrency ${CONCURRENCY})...\n`);
+    process.stderr.write(`⚙  Job Bank prescreen: ${jb.length} pages (concurrency ${CONCURRENCY})...\n`);
     jbMap = screenJobBank();
     for (const r of jb) r.jb = jbMap[r.url] || null;
   }
@@ -125,14 +125,14 @@ function main() {
   const date = today();
   const g = (v) => ats.filter((r) => r.screen.verdict === v);
   const out = [];
-  out.push(`# Очередь — разбор фильтрами (${date})`);
+  out.push(`# Queue — screened by filter (${date})`);
   out.push('');
-  out.push(`Непроверенных строк в \`data/pipeline.md\`: **${rows.length}** (ATS ${ats.length} · Job Bank ${jb.length}).`);
+  out.push(`Unscreened rows in \`data/pipeline.md\`: **${rows.length}** (ATS ${ats.length} · Job Bank ${jb.length}).`);
   out.push('');
-  out.push('**Отчёт, а не отбор.** Ни одна строка не вычеркнута. `reject` и `fail` — рекомендации');
-  out.push('фильтров, они остаются в очереди и перечислены здесь поимённо.');
+  out.push('**A report, not a selection.** No row has been ruled out. `reject` and `fail` are filter');
+  out.push('recommendations; they stay in the queue and are listed here by name.');
   out.push('');
-  out.push('| Источник | Фильтр | Вердикт | шт |');
+  out.push('| Source | Filter | Verdict | n |');
   out.push('|---|---|---|---|');
   for (const v of ['pass', 'unreadable', 'no-signal', 'reject']) {
     out.push(`| ATS | soft-requirements | \`${v}\` | ${g(v).length} |`);
@@ -144,18 +144,18 @@ function main() {
     }
     const inBand = jb.filter((r) => r.jb && (r.jb.teer === 2 || r.jb.teer === 3)).length;
     out.push('');
-    out.push(`Job Bank в зачётной полосе TEER 2-3: **${inBand}** из ${jb.length}.`);
+    out.push(`Job Bank inside the counting TEER 2-3 band: **${inBand}** of ${jb.length}.`);
   } else if (jb.length) {
     out.push('');
-    out.push(`> ${jb.length} строк Job Bank не разобраны — прескрину нужна сеть. Запусти с \`--jobbank\`.`);
+    out.push(`> ${jb.length} Job Bank rows unscreened — the prescreen needs the network. Run with \`--jobbank\`.`);
   }
   out.push('');
 
-  // Рабочий список идёт первым: ради него скрипт и существует.
+  // The working list comes first: it is what the script exists for.
   const passes = g('pass');
-  out.push(`## ATS — рабочий список: \`pass\` (${passes.length})`);
+  out.push(`## ATS — working list: \`pass\` (${passes.length})`);
   out.push('');
-  out.push('Триггера `required`/`must have` нет, есть сигнал training / asset / preferred.');
+  out.push('No `required`/`must have` trigger, and a training / asset / preferred signal present.');
   out.push('');
   const byBucket = {};
   for (const r of passes) (byBucket[BUCKET_NAMES[bucket(r)]] ||= []).push(r);
@@ -168,16 +168,16 @@ function main() {
 
   if (jbMap) {
     const inBand = jb.filter((r) => r.jb && (r.jb.teer === 2 || r.jb.teer === 3));
-    out.push(`## Job Bank — рабочий список: TEER 2-3 (${inBand.length})`);
+    out.push(`## Job Bank — working list: TEER 2-3 (${inBand.length})`);
     out.push('');
     for (const r of inBand) out.push(jbLine(r));
     out.push('');
   }
 
   for (const [v, note] of [
-    ['unreadable', 'Отказ инструмента, не вердикт по вакансии. Остаются в очереди на общих основаниях.'],
-    ['no-signal', 'Ни триггера, ни сигнала. Предикат про них ничего не говорит.'],
-    ['reject', 'Триггер пережил вырезание оговорок. Оговорка: `required` ловится и в обычной прозе («reports as required»), а не только как планка к кандидату.'],
+    ['unreadable', 'A tool failure, not a verdict on the posting. These stay in the queue like any other row.'],
+    ['no-signal', 'Neither a trigger nor a signal. The predicate says nothing about these.'],
+    ['reject', 'A trigger survived the carve-out cut. Caveat: `required` also occurs in ordinary prose ("reports as required"), not only as a bar set for the candidate.'],
   ]) {
     const list = g(v);
     if (!list.length) continue;
@@ -192,7 +192,7 @@ function main() {
   if (jbMap) {
     const rest = jb.filter((r) => !r.jb || !(r.jb.teer === 2 || r.jb.teer === 3));
     if (rest.length) {
-      out.push(`## Job Bank — вне полосы TEER 2-3 (${rest.length})`);
+      out.push(`## Job Bank — outside the TEER 2-3 band (${rest.length})`);
       out.push('');
       for (const r of rest) out.push(jbLine(r));
       out.push('');
@@ -206,7 +206,7 @@ function main() {
   console.log(`ATS: pass ${g('pass').length} · reject ${g('reject').length} · no-signal ${g('no-signal').length} · unreadable ${g('unreadable').length}`);
   if (jbMap) {
     const inBand = jb.filter((r) => r.jb && (r.jb.teer === 2 || r.jb.teer === 3)).length;
-    console.log(`Job Bank: TEER 2-3 ${inBand} из ${jb.length}`);
+    console.log(`Job Bank: TEER 2-3 ${inBand} of ${jb.length}`);
   }
   console.log(`-> ${path.relative(ROOT, abs)}`);
 }

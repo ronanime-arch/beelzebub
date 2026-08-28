@@ -1,20 +1,21 @@
 #!/usr/bin/env node
 /**
- * queue-geo.mjs — географический срез очереди data/pipeline.md, без ручного грепа.
+ * queue-geo.mjs — geographic slice of the data/pipeline.md queue, without hand-grepping.
  *
- * Зачем это существует (обе ошибки допущены 2026-08-21 при ручной фильтрации):
+ * Why this exists — three mistakes made while filtering by hand:
  *
- *   1. ЛОЖНОЕ ПОПАДАНИЕ. Список городов в grep содержал `Maple` (ради Maple, ON) и
- *      затянул `Maple Ridge (BC)` — другой конец страны. Здесь города матчатся по
- *      границам слова целиком, а провинция проверяется отдельно.
- *   2. ПРОПУСК. Cardinal Health (Vaughan и Mississauga) не попал в срез, потому что в
- *      строке очереди у него локация `2 Locations`. Такие строки раскрываются из кэша
- *      JD — иначе теряются именно ближние вакансии.
- *   3. ЛОЖНАЯ ПРОВИНЦИЯ. Строка Uline с локацией `Ontario` оказалась Ontario, КАЛИФОРНИЯ.
- *      Название провинции в поле локации не доказывает страну — проверяется маркер US.
+ *   1. FALSE HIT. The city list in the grep held `Maple` (for Maple, ON) and pulled in
+ *      `Maple Ridge (BC)` — the other end of the country. Here cities match on whole
+ *      word boundaries, and the province is verified separately.
+ *   2. MISS. A posting covering two nearby cities never made the slice, because its
+ *      queue row reads `2 Locations`. Such rows are expanded from the JD cache —
+ *      otherwise the nearby jobs are exactly the ones lost.
+ *   3. FALSE PROVINCE. A row whose location read `Ontario` turned out to be Ontario,
+ *      CALIFORNIA. A province name in the location field does not prove the country —
+ *      a US marker is checked for.
  *
- * Только чтение. Пишет при --out в output/. Ничего не удаляет, очередь не меняет,
- * ничего не вычёркивает: срез выбирает, чем заняться, и никогда не отвергает остальное
+ * Read-only. Writes to output/ with --out. Deletes nothing, changes no queue row,
+ * rules nothing out: a slice picks what to work on, it never rejects the rest
  * (modes/_custom.md → «Nothing leaves the queue without his word»).
  *
  * Usage:
@@ -47,8 +48,8 @@ const REGIONS = {
     'Barrie', 'Bradford', 'Innisfil'],
 };
 
-// Города, чьё имя совпадает с городом в другой провинции или стране. Матч засчитывается
-// только вместе с онтарийским маркером — иначе Maple Ridge (BC) и Ontario, CA проходят.
+// Cities whose name is shared with a city in another province or country. A match only
+// counts alongside an Ontario marker — otherwise Maple Ridge (BC) and Ontario, CA pass.
 const AMBIGUOUS = new Set(['Maple', 'York', 'Waterloo', 'Cambridge', 'London', 'Windsor', 'Ontario']);
 const US_MARKER = /\b(CA|USA|United States|[A-Z]{2}\s*\d{5}|California|Texas|Illinois|Ohio|Michigan|New York)\b/;
 const ON_MARKER = /\b(ON|Ont\.?|Ontario)\b/;
@@ -57,7 +58,7 @@ function cacheFile(url) {
   return path.join(ROOT, 'batch/ats-jd-cache', `${crypto.createHash('sha1').update(url).digest('hex').slice(0, 12)}.json`);
 }
 
-/** Локация нечитаема из строки очереди и должна раскрываться из кэша JD. */
+/** Location is unreadable from the queue row and must be expanded from the JD cache. */
 function isOpaque(loc) {
   return !loc || /^\d+\s+Locations?$/i.test(loc) || /Mobile Location/i.test(loc)
     || /^(Remote|Canada|Various|Multiple)$/i.test(loc.trim());
@@ -66,7 +67,7 @@ function isOpaque(loc) {
 function citiesIn(text, wanted) {
   const found = [];
   for (const c of wanted) {
-    // Границы слова целиком: `Maple` не должен совпадать внутри `Maple Ridge`.
+    // Whole word boundaries: `Maple` must not match inside `Maple Ridge`.
     const re = new RegExp(`\\b${c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b(?!\\s+(Ridge|Bay|Falls\\s+City))`, 'i');
     if (re.test(text)) found.push(c);
   }
@@ -100,18 +101,18 @@ function main() {
 
   for (const r of rows) {
     let text = r.location;
-    let via = 'строка очереди';
+    let via = 'queue row';
 
     if (isOpaque(r.location)) {
       const f = cacheFile(r.url);
       if (fs.existsSync(f)) {
         try {
           const j = JSON.parse(fs.readFileSync(f, 'utf8'));
-          if (j.ok && j.text) { text = `${j.location || ''} ${j.text}`; via = 'раскрыто из кэша JD'; }
-          else { opaqueUnresolved.push({ ...r, why: j.error || 'кэш без текста' }); continue; }
-        } catch { opaqueUnresolved.push({ ...r, why: 'кэш не читается' }); continue; }
+          if (j.ok && j.text) { text = `${j.location || ''} ${j.text}`; via = 'expanded from JD cache'; }
+          else { opaqueUnresolved.push({ ...r, why: j.error || 'cache holds no text' }); continue; }
+        } catch { opaqueUnresolved.push({ ...r, why: 'cache unreadable' }); continue; }
       } else {
-        opaqueUnresolved.push({ ...r, why: 'нет кэша — прогнать fetch-ats-jds.mjs' });
+        opaqueUnresolved.push({ ...r, why: 'no cache — run fetch-ats-jds.mjs' });
         continue;
       }
     }
@@ -119,15 +120,15 @@ function main() {
     const found = citiesIn(text, wanted);
     if (!found.length) continue;
 
-    // Провинция. Онтарийский маркер обязателен, если город неоднозначен или в тексте
-    // есть американский признак.
+    // Province. An Ontario marker is required when the city is ambiguous, or when the
+    // text carries a US signal.
     const us = US_MARKER.test(text);
     const on = ON_MARKER.test(text);
     const ambiguousOnly = found.every((c) => AMBIGUOUS.has(c));
     if (us && !on) continue;
     if (ambiguousOnly && !on) continue;
 
-    hits.push({ ...r, cities: found, via, note: us && on ? 'в тексте есть и US-маркер — проверить' : null });
+    hits.push({ ...r, cities: found, via, note: us && on ? 'text also carries a US marker — check' : null });
   }
 
   if (asJson) {
@@ -136,21 +137,21 @@ function main() {
   }
 
   const L = [];
-  L.push(`# Очередь — географический срез${region ? `: ${region}` : ''}`);
+  L.push(`# Queue — geographic slice${region ? `: ${region}` : ''}`);
   L.push('');
-  L.push(`Всего pending: ${rows.length} · в срезе: ${hits.length} · нераскрытых локаций: ${opaqueUnresolved.length}`);
+  L.push(`Pending total: ${rows.length} · in slice: ${hits.length} · unresolved locations: ${opaqueUnresolved.length}`);
   L.push('');
-  L.push('Срез выбирает, чем заняться. Он **ничего не отвергает** — всё остальное остаётся в очереди.');
+  L.push('A slice picks what to work on. It **rejects nothing** — everything else stays in the queue.');
   L.push('');
   for (const h of hits) {
-    L.push(`- **${h.company}** | ${h.role} | ${h.cities.join(', ')}${h.via === 'строка очереди' ? '' : ` _(${h.via})_`}${h.note ? ` ⚠️ ${h.note}` : ''}`);
+    L.push(`- **${h.company}** | ${h.role} | ${h.cities.join(', ')}${h.via === 'queue row' ? '' : ` _(${h.via})_`}${h.note ? ` ⚠️ ${h.note}` : ''}`);
     L.push(`  ${h.url}`);
   }
   if (opaqueUnresolved.length) {
     L.push('');
-    L.push('## Локация нечитаема — НЕ значит «не подходит»');
+    L.push('## Location unreadable — this does NOT mean "not a fit"');
     L.push('');
-    L.push('Отказ инструмента, а не вердикт по вакансии. Строки остаются в очереди.');
+    L.push('A tool failure, not a verdict on the posting. These rows stay in the queue.');
     L.push('');
     for (const o of opaqueUnresolved) L.push(`- ${o.company} | ${o.role} | \`${o.location || '—'}\` — ${o.why}`);
   }
@@ -160,7 +161,7 @@ function main() {
   if (dest) {
     fs.mkdirSync(path.dirname(path.resolve(ROOT, dest)), { recursive: true });
     fs.writeFileSync(path.resolve(ROOT, dest), out);
-    console.log(`✅ ${dest} · в срезе ${hits.length}, нераскрытых ${opaqueUnresolved.length}`);
+    console.log(`✅ ${dest} · in slice ${hits.length}, unresolved ${opaqueUnresolved.length}`);
   } else {
     console.log(out);
   }

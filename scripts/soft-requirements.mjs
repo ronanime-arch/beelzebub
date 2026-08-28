@@ -124,7 +124,7 @@ export function bucket(e) {
   if (ONTARIO.test(p)) return 1;
   return 2;
 }
-export const BUCKET_NAMES = ['GTA — без переезда', 'Ontario вне GTA', 'Остальное'];
+export const BUCKET_NAMES = ['GTA — no relocation', 'Ontario outside the GTA', 'Elsewhere'];
 
 // --- CLI ---------------------------------------------------------------------
 // Guarded: importing this file for `classify`/`bucket` must not read the cache.
