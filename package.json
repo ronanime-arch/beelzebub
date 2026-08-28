@@ -1,5 +1,5 @@
 {
-  "name": "beelzebub",
+  "name": "jobsearch-noc-tools",
   "version": "0.1.0",
   "description": "CLI tools for Canadian job postings: NOC/TEER classification, Express Entry eligibility, wage bands, posting liveness, ATS extraction, queue triage",
   "type": "module",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ronanime-arch/beelzebub.git"
+    "url": "git+https://github.com/ronanime-arch/jobsearch-noc-tools.git"
   },
   "keywords": [
     "canada",

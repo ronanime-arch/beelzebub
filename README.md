@@ -1,4 +1,4 @@
-# beelzebub
+# jobsearch-noc-tools
 
 Twenty-two command-line tools for working with Canadian job postings: NOC and TEER classification, Express Entry eligibility, wage bands, ATS extraction, queue triage. No LLM calls, no API keys, no accounts — every one of them answers its question from a page fetch or from data already on disk.
 
@@ -30,7 +30,7 @@ Most of these read the files a [career-ops](https://github.com/santifer/career-o
 
 ```
 cd career-ops
-git clone https://github.com/ronanime-arch/beelzebub tmp && \
+git clone https://github.com/ronanime-arch/jobsearch-noc-tools tmp && \
   cp -r tmp/scripts tmp/lib tmp/templates . && rm -rf tmp
 ```
 
