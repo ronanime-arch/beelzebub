@@ -35,6 +35,10 @@
  * `--from-url` keeps every parameter verbatim and substitutes only `page` — for a query
  * assembled in the browser using filters these flags do not expose.
  *
+ * `--radius` is not a free number. Measured: 5 and 10 are honoured; no other value between 1
+ * and 10 is — Job Bank ignores an unsupported radius silently rather than erroring, so the
+ * count comes back for some other radius and looks legitimate. Above 10 is untested.
+ *
  * `fskl` is the Work location filter, and a `+` before the value means "add to the results",
  * not "narrow them". Measured over a 5 km radius: without it 148 results, `fskl=15141` alone
  * 28, `fskl=+15141` exactly 176 = 148 + 28, with the 148 a strict subset. `15141` is Remote:
@@ -77,6 +81,14 @@ const val = (f, d) => { const i = argv.indexOf(f); return i >= 0 && argv[i + 1] 
 const FROM_URL = val('--from-url');
 const POSTAL = (val('--postal') || '').replace(/\s+/g, '').toUpperCase();
 const RADIUS = val('--radius', '5');
+// Job Bank honours a fixed set of radii, not any number. Measured: 5 and 10 work; no other
+// value between 1 and 10 is accepted — the site silently ignores it and returns a result set
+// for some other radius. Values above 10 are untested. Warn rather than reject: the set may
+// differ elsewhere, and guessing wrong would block a search that would have worked.
+if (!['5', '10'].includes(String(RADIUS))) {
+  console.error(`⚠  --radius ${RADIUS}: only 5 and 10 are confirmed to work. Job Bank ignores`);
+  console.error('   unsupported radii silently, so the result count may not match what you asked for.');
+}
 const PRESCREEN = has('--prescreen');
 const ALL_SOURCES = has('--all-sources');
 const NO_REMOTE = has('--no-remote');

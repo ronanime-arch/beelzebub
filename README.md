@@ -52,7 +52,7 @@ It is a **report, never a gate**. `verdict: fail` means a stated requirement con
 node scripts/jobbank-local.mjs --postal M5V3L9 --radius 10 --prescreen
 ```
 
-`--radius` is in kilometres and defaults to 5; the value is handed to Job Bank as-is, so whatever radii the site itself honours are the ones that work. Remote postings are included by default, because a radius search drops them otherwise; `--no-remote` turns that off. `--all-sources` lifts the filter that hides postings relayed from indeed.com. "Already seen" is judged against your tracker, your reports and this tool's own earlier output, so a posting you have already decided on is not prescreened again.
+`--radius` is in kilometres and defaults to 5. Job Bank honours a fixed set of radii rather than any number: **5 and 10 are confirmed to work, and no other value between 1 and 10 is** — an unsupported radius is ignored silently, so you get a count for some other radius and nothing tells you. Radii above 10 are untested. The script warns when you pass anything other than 5 or 10. Remote postings are included by default, because a radius search drops them otherwise; `--no-remote` turns that off. `--all-sources` lifts the filter that hides postings relayed from indeed.com. "Already seen" is judged against your tracker, your reports and this tool's own earlier output, so a posting you have already decided on is not prescreened again.
 
 **`jobbank-gates.mjs`** — deterministic check of hard gates from your profile against Job Bank's structured fields.
 
