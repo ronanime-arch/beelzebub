@@ -40,6 +40,27 @@ const OUT = outArg === -1
 // --- the predicate ----------------------------------------------------------
 
 // Cut before testing. Each also counts as a positive where noted.
+// ─── The three word lists, and how to change them ────────────────────────────
+//
+// The predicate is: cut the CARVE_OUTS out of the text first, then look for a
+// TRIGGER in what remains, then look for a SIGNAL. Order matters — "no experience
+// required" contains the word `required`, so removing carve-outs first is what
+// stops it rejecting the very postings you are looking for.
+//
+//   CARVE_OUTS  phrases to delete before matching. `signal` names what the phrase
+//               counts as, or null when it counts as nothing:
+//                 { re: /\bnice to have\b/gi, signal: 'preferred' },
+//   TRIGGERS    a hard requirement stated in the text. Keep this list SHORT:
+//                 { label: 'minimum', re: /\bminimum\s+\d+\s+years?\b/gi },
+//   SIGNALS     wording that suggests the bar is soft:
+//                 { label: 'will train', re: /\bwill\s+train\b/gi },
+//
+// Every `re` needs the `g` flag, because the carve-out pass uses .replace() over
+// the whole text. Add `i` unless you mean the match to be case-sensitive.
+//
+// A word that is a requirement in your field may be boilerplate in another. Read
+// the measurements in the comments below before deleting an entry: each one is
+// there because it changed a real result.
 const CARVE_OUTS = [
   { re: /\bno\s+(?:prior\s+|previous\s+)?experience\s+(?:is\s+)?(?:necessary|required|needed)\b/gi, signal: 'no experience required' },
   { re: /\bnot\s+required\b/gi, signal: null },

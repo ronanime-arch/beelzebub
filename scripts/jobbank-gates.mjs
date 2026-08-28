@@ -109,24 +109,35 @@ const PROFILE = {
   // clear TEER 0/1, which need CLB 7: then [2, 3] is the honest band.
   teerAllowed: [0, 1, 2, 3],
 
-  // Languages a posting may require that you do not have. ['french'] is the common
-  // case in Canada. Empty means the language field is reported, never failed.
+  // Languages a posting may demand that you do not have. Matched case-insensitively
+  // against the Languages field, and `bilingual` is always treated as a hit.
+  // e.g. ['french'] in Canada, or ['french', 'spanish']. Empty → the field is
+  // reported, never failed.
   languagesNotSpoken: [],
 
-  // false → a posting requiring a driving licence fails. null → reported only.
+  // Do you hold a licence valid where you are applying?
+  //   false → a posting demanding one fails
+  //   true  → it passes
+  //   null  → reported as a WATCH, never failed  ← default
   hasDrivingLicence: null,
 
-  // false → heavy weight-handling fails. null → reported only.
+  // Can you do heavy weight handling (the field usually reads "up to 23 kg")?
+  //   false → those postings fail · true → they pass · null → WATCH  ← default
   heavyLiftingOk: null,
 
-  // Province codes to rule out, e.g. ['QC']. Empty → every province passes.
+  // Province or territory codes to rule out entirely, matched against the posting's
+  // location. e.g. ['QC'] for a federal Express Entry objective, or ['BC', 'AB'] if
+  // you will not move west. Empty → every province passes.
   provincesExcluded: [],
 
-  // false → a Supervision section raises a WATCH, as a reminder not to claim a
-  // title you have not held. null → the section is reported without comment.
+  // Have you actually held a supervisor title? Set false and a posting with a
+  // Supervision section raises a WATCH — a reminder not to claim a title you have
+  // not held. null → the section is reported without comment.  ← default
   hasSupervisorTitle: null,
 
-  // Years of experience above which a posting is flagged (not failed).
+  // Years of stated experience at or above which a posting is flagged — a WATCH,
+  // never a failure. Set it too low and everything is flagged: postings routinely
+  // ask for 2 years as boilerplate. e.g. 4, or 99 to switch the check off.
   experienceWatchYears: 4,
 };
 

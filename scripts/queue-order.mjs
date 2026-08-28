@@ -41,6 +41,18 @@ const ORIGIN = {
 };
 const ROAD_FACTOR = parseFloat(yml.match(/^road_distance_factor:\s*([\d.]+)/m)[1]);
 
+// Coordinates used to sort by distance from home. This table covers southern Ontario
+// because that is where it was written — REPLACE IT WITH YOUR OWN AREA.
+//
+// Format is `'city name in lower case': [latitude, longitude]`, e.g.
+//   const CITIES = {
+//     calgary: [51.0447, -114.0719], airdrie: [51.2917, -114.0144],
+//   };
+// Any decimal degrees will do; four places is roughly 10 m, far more than enough.
+//
+// A city missing from this table is NOT dropped: it sorts to the end, marked
+// "distance unknown". That is deliberate — an unknown distance is not a reason to
+// bury a posting, only a reason not to claim you know where it is.
 const CITIES = {
   // ON
   mississauga: [43.5890, -79.6441], toronto: [43.6532, -79.3832], 'north york': [43.7615, -79.4111],
